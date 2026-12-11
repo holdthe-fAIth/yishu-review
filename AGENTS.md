@@ -241,7 +241,7 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 
 ## 13. 已知遗留（v4 发布前确认）
 
-1. **真机 DEEP_PAGE_OFFSET 校准记录未填**：`docs/v4-语文与跳转说明.md` 的校准记录表还是占位，需真机验证后补（机型 / B站 版本 / `page=0` 是否为第 1 集 / 结论）。
+1. **真机 DEEP_PAGE_OFFSET 已校准（2026-12-11）**：小米 Xiaomi 2410CRP4CC / Android 17 上实测 B站 App 分P 为 **0 基**（`page=0`=第 1 个分P、`page=3`=第 4 个、`page=5`=第 6 个），`DEEP_PAGE_OFFSET = -1` 正确；修好的构建点集合/函数/语文三处均对准。记录见 `docs/v4-语文与跳转说明.md`。换 B站 版本/机型后仍可能变，重测方法见该文档。
 2. **APK 4.0.0 未打包**：代码已就绪，需在维护者机器上 `pnpm build:apk` 并覆盖安装验收（含真机跳转）。
 3. **语文数据刷新未接入 `refresh-data.yml`**：目前手动 fetch + build + 合并进 `courses.json`。
 4. **数字需随数据刷新同步**：数学专题视频数会随 B站 合集更新（当前 323），`fetch:data` 后要同步 `scripts/verify-data.mjs` 的期望值（否则 verify 会报错）以及 README / 本文件的数字。

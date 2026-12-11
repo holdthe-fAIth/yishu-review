@@ -380,7 +380,8 @@ yishu-review/
 - `pnpm verify:ui`：本机 `SKIP_PWA=1` 构建 **100 项全过**（跳过 5 项 PWA 检查；完整构建预计 105 项）
 - `pnpm screenshot`：6 张验收图（480 宽：数学 / 语文 / 知识体系 / 我的 / 搜索 + 1024 平板）
 - 数据：`generatedAt = 2026-12-11T03:10:54.300Z`（version 4）
-- 待办：**APK 未打包**（`pnpm build:apk` 产出 `yishu-review-4.0.0-debug.apk` 后覆盖安装验证）；真机 `DEEP_PAGE_OFFSET` 校准记录待回填到 [docs/v4-语文与跳转说明.md](docs/v4-语文与跳转说明.md)
+- **真机跳转验收（2026-12-11，小米 Xiaomi 2410CRP4CC / Android 17，哔哩哔哩 App）**：直接打开深链实测 `page=0` → 第 1 个分P「一数指南」、`page=3` → 第 4 个分P「一本通介绍」、`page=5` → 第 6 个分P「子集的概念」→ **B站 App 分P 确认为 0 基**，`DEEP_PAGE_OFFSET = -1` 正确；用修好的构建在手机上点击「集合 → 子集的概念（p=6）」网页打开 `?p=6` 且标题为「集合】2子集的概念（易）」、点击「函数 → 引导课（p=18）」打开 `?p=18` 且标题为「函数】1引导课：高中为什么用f(x)」；语文独立 BV 点「材料啥都看不懂，作文次次满分」打开对应 BV 页面。旧 APK v3.1.0 复现了差一集现象（点「不等式解法梳理」p=3 实际打开第 4 个分P）。详细记录：[docs/v4-语文与跳转说明.md](docs/v4-语文与跳转说明.md)
+- 待办：**APK 未打包**（`pnpm build:apk` 产出 `yishu-review-4.0.0-debug.apk` 后覆盖安装验证）；**线上 Pages 仍是 v3.1 版**，需 push 后等 Actions 部署才生效
 
 ---
 
