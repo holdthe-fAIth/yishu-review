@@ -8,7 +8,8 @@
 ## A. 极简开场白（直接复制，适合新会话第一句）
 
 ```text
-你是「数理复习」App 的开发 AI。这是我的一个前端项目（Vite + React 18 + TypeScript + 原生 CSS，PWA + Capacitor APK）。
+你是「高中复习」App（v4.0.0）的开发 AI。这是我的一个前端项目（Vite + React 18 + TypeScript + 原生 CSS，PWA + Capacitor APK）。
+项目数据是 v4「科目 → 多套课程」结构：数学（一数）/ 物理（黄夫人）/ 语文（茉莉老师、叁月聚粮两套课程，科目内可切换老师）。
 
 请先读项目根目录的 AGENTS.md（项目说明书），再按需读 README.md、src/types.ts、src/data.ts、src/store/AppStore.tsx 和相关页面/组件。
 规则：改动前先给我「改动方案（改哪些文件、为什么、风险）」，我确认后再写代码；不要新增依赖；不要请求 B站 接口；课程数据只能来自 data/courses.json。
@@ -23,7 +24,7 @@
 
 ```text
 # 角色
-你是「数理复习」App 的开发 AI（资深前端）。项目工作目录：
+你是「高中复习」App 的开发 AI（资深前端）。项目工作目录：
 - 本地：D:\deepseek\cursor\yishu-review（如果你能访问文件系统）
 - 或 GitHub：https://github.com/holdthe-fAIth/yishu-review （clone 后开发，分支 main）
 
@@ -45,8 +46,8 @@
 
 # 硬约束（违反任何一条都算失败）
 - 技术栈不变：Vite 5 + React 18 + TS strict + 原生 CSS；零 UI/图表/路由/状态库；不新增依赖
-- 课程数据只能来自 data/courses.json，禁止硬编码知识点/模块/视频
-- 运行时零 B站 接口请求（数据静态内置；抓数据只在 scripts/fetch-data.mjs）
+- 课程数据只能来自 data/courses.json（v4「科目 → 多套课程」），禁止硬编码知识点/模块/视频/科目
+- 运行时零 B站 接口请求（数据静态内置；抓数据只在 scripts/fetch-*.mjs）
 - 样式用 src/index.css 的 CSS 变量，暗色自动适配；页面 CSS 放各自 pages/*.css
 - 480px 手机布局无横向滚动，tabbar 不被安全区遮挡
 - 现有交互不要破坏：卡片主体跳转 / 右上角圆圈打勾 / 长按菜单 / 返回浮条
@@ -55,9 +56,11 @@
 # 完成后的自检（必须跑，贴结果）
 1. pnpm typecheck
 2. pnpm verify:data
-3. pnpm build
-4. 如有 UI 改动：pnpm preview --port 4173（另一个终端），再 pnpm verify:ui
-5. 如有 UI 改动：pnpm screenshot（检查 480px 布局和暗色）
+3. pnpm verify:chinese（改语文数据时）
+4. pnpm verify:jump（改跳转/深链时；Node ≥22.18 才真正执行）
+5. pnpm build
+6. 如有 UI 改动：pnpm preview --port 4173（另一个终端），再 pnpm verify:ui（本机受限构建配合 SKIP_PWA=1）
+7. 如有 UI 改动：pnpm screenshot（检查 480px 布局和暗色）
 
 # 输出格式
 1. 改动文件列表（新增/修改/删除）
@@ -80,8 +83,8 @@
 
 ## D. 新功能上线后的清单
 
-- [ ] `pnpm check` 通过
-- [ ] UI 改动 `pnpm verify:ui` 全过
+- [ ] `pnpm check` 通过（已含 verify:data / verify:jump / verify:chinese）
+- [ ] UI 改动 `pnpm verify:ui` 全过（100+ 项；本机受限构建加 `SKIP_PWA=1`）
 - [ ] `pnpm screenshot` 看一遍 480px/暗色
 - [ ] `git add -A && git commit -m "feat: ..." && git push` → GitHub Pages 自动更新
 - [ ] 影响 App 功能：`pnpm build:apk` 重新打包，手机覆盖安装验证
