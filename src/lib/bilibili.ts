@@ -1,50 +1,26 @@
 import { Capacitor } from '@capacitor/core'
 import { AppLauncher } from '@capacitor/app-launcher'
 import type { PlayTarget } from '../types'
+import {
+  DEEP_PAGE_OFFSET,
+  buildAndroidIntent,
+  buildPlayLinks,
+  type PlayLinks,
+} from './play-links'
+
+export { buildAndroidIntent, buildPlayLinks }
+export type { PlayLinks }
 
 /**
- * ⚠️ 分P 起算点：数据里的 p 从 1 开始（p=2 是合集第 2 个分P）。
- * B站 App 深链 `bilibili://video/{bvid}?page=N` 实测多数版本是 1 基（page=1 第一集）。
+ * ⚠️ 分P 起算点：课程数据里的 p 从 1 开始（p=2 是合集第 2 个分P）；
+ * B站网页版 `?p=` 也是 1 基，但 B站 App 深链 `bilibili://video/{bvid}?page=` 是 **0 基**
+ * （page=0 第一集、page=1 第二集）。两者的换算只在 src/lib/play-links.ts 的
+ * DEEP_PAGE_OFFSET 一处定义，改这一处即可。
  *
- * 真机校准方法（提示词要求）：
- *   1. 在手机上点 page=1 和 page=2 各一次，看打开的是第几集；
- *   2. 如果 page=0 才是第一集（0 基），把 PAGE_OFFSET 改成 -1；
- *   3. 如果 page=1 就是第一集，保持 0。
- * 全站只有这一处偏移量，改这里即可。
+ * 真机校准：打开 `bilibili://video/BV147411K7xu?page=0` 确认是第 1 集、
+ * `?page=1` 是第 2 集 → 保持 -1；若 `page=1` 才是第 1 集 → 改成 0。
  */
-export const PAGE_OFFSET = 0
-
-export interface PlayLinks {
-  /** bilibili:// 深链，唤起 B站 App */
-  deep: string
-  /** 浏览器兜底地址 */
-  web: string
-  /** 实际传给 B站的 page 参数（含偏移） */
-  page?: number
-}
-
-/** 根据跳转目标生成深链 / 网页兜底链接（系统课必须带 page） */
-export function buildPlayLinks(target: PlayTarget): PlayLinks {
-  const page = typeof target.p === 'number' ? target.p + PAGE_OFFSET : undefined
-  const bvid = target.bvid
-  const web =
-    page !== undefined
-      ? `https://www.bilibili.com/video/${bvid}?p=${page}`
-      : `https://www.bilibili.com/video/${bvid}`
-  const deep = page !== undefined ? `bilibili://video/${bvid}?page=${page}` : `bilibili://video/${bvid}`
-  return { deep, web, page }
-}
-
-/** Android Chrome / WebView 里最稳的 intent 方案：失败会自动走 browser_fallback_url */
-export function buildAndroidIntent(target: PlayTarget): { intent: string; web: string } {
-  const { web, page } = buildPlayLinks(target)
-  const path = page !== undefined ? `video/${target.bvid}?page=${page}` : `video/${target.bvid}`
-  const intent =
-    `intent://${path}#Intent;scheme=bilibili;` +
-    `package=tv.danmaku.bili;` +
-    `S.browser_fallback_url=${encodeURIComponent(web)};end`
-  return { intent, web }
-}
+export const PAGE_OFFSET = DEEP_PAGE_OFFSET
 
 /** 是否运行在 Capacitor 原生容器（APK）里 */
 export function isNativeApp(): boolean {
@@ -149,7 +125,12 @@ export interface DeepLinkDiagnostics {
 }
 
 export async function diagnoseBilibiliJump(target: PlayTarget): Promise<DeepLinkDiagnostics> {
-  const { deep, web } = buildPlayLinks(target)
+  const { deep, web, page, deepPage } = buildPlayLinks(target)
+  // 分P 说明：网页版 ?p= 是 1 基，App 深链 ?page= 是 0 基，两者差 1。
+  const pageNote =
+    page !== undefined
+      ? `第 ${page} 分P → App 深链 page=${deepPage}（B站 App 从 0 起算），网页版 ?p=${page}。`
+      : '该视频没有分P，深链和网页版都不带 page 参数。'
   if (!isNativeApp()) {
     return {
       environment: '浏览器 / PWA',
@@ -157,9 +138,10 @@ export async function diagnoseBilibiliJump(target: PlayTarget): Promise<DeepLink
       deepUrl: deep,
       webUrl: web,
       detail:
-        isAndroid()
+        (isAndroid()
           ? '当前是浏览器/PWA 环境，会使用 intent:// 尝试唤起 B站 App（未安装则回退网页版）。若被浏览器拦截，请用系统浏览器打开。'
-          : '当前不是 Android 环境，点视频会打开网页版 B站（桌面端行为）。手机安装 APK 后可直接跳 B站 App。',
+          : '当前不是 Android 环境，点视频会打开网页版 B站（桌面端行为）。手机安装 APK 后可直接跳 B站 App。') +
+        pageNote,
     }
   }
 
@@ -177,8 +159,10 @@ export async function diagnoseBilibiliJump(target: PlayTarget): Promise<DeepLink
     biliInstalled,
     deepUrl: deep,
     webUrl: web,
-    detail: biliInstalled
-      ? '已检测到 B站 App（tv.danmaku.bili）。点视频时会直接打开 B站对应分P；如仍跳浏览器，请把此页截图发给开发者。'
-      : '未检测到 B站 App 包名 tv.danmaku.bili。请确认已安装「哔哩哔哩」；未安装时会打开网页版。',
+    detail:
+      (biliInstalled
+        ? '已检测到 B站 App（tv.danmaku.bili）。点视频时会直接打开 B站对应分P；如仍跳浏览器，请把此页截图发给开发者。'
+        : '未检测到 B站 App 包名 tv.danmaku.bili。请确认已安装「哔哩哔哩」；未安装时会打开网页版。') +
+      pageNote,
   }
 }
