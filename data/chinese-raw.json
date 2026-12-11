@@ -1,0 +1,2479 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-11T03:05:29.368Z",
+ "source": "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list",
+ "ups": [
+  {
+   "mid": 3632310847014973,
+   "name": "茉莉老师讲语文",
+   "space": "https://space.bilibili.com/3632310847014973",
+   "seasons": [
+    {
+     "seasonId": 9658326,
+     "title": "合集·作文55+｜高分宝藏素材",
+     "cover": "https://archive.biliimg.com/bfs/archive/6fa0820142b7037c72e8b54c394b0cd55469755f.jpg",
+     "total": 31,
+     "durationMin": 184,
+     "archives": [
+      {
+       "bvid": "BV15BkkziEUt",
+       "aid": 117721010412986,
+       "title": "用文学史上最动人的三滴眼泪，写出高分作文灵魂",
+       "cover": "https://i1.hdslb.com/bfs/archive/cee885298ffd07d2cf1221d859870fc2d0c1c919.jpg",
+       "duration": 336,
+       "pubdate": 1796290800,
+       "views": 25541
+      },
+      {
+       "bvid": "BV1CMyUzTE6z",
+       "aid": 117682070362695,
+       "title": "从白马少年到洛水惊鸿，写尽高分作文的赤诚与风骨｜曹植",
+       "cover": "https://i2.hdslb.com/bfs/archive/220ed455fe8c81b5b1a3c25d037e09b9bc946875.jpg",
+       "duration": 344,
+       "pubdate": 1795685988,
+       "views": 32900
+      },
+      {
+       "bvid": "BV1oasb6gEk4",
+       "aid": 117641637271931,
+       "title": "以少女之名，重写英雄主义｜作文里的顶级生命力素材",
+       "cover": "https://i1.hdslb.com/bfs/archive/12aa11e27e850b17b614fa8ef9f50ede01b09891.jpg",
+       "duration": 364,
+       "pubdate": 1795166400,
+       "views": 27267
+      },
+      {
+       "bvid": "BV1xFWq63ExB",
+       "aid": 117608502271760,
+       "title": "用文学史上最著名的三场雨，写遍高分作文",
+       "cover": "https://i1.hdslb.com/bfs/archive/310b8f4e291b807d4f3cec4d6a6e6f45f6f55402.jpg",
+       "duration": 307,
+       "pubdate": 1794563417,
+       "views": 294440
+      },
+      {
+       "bvid": "BV1Ew4B66Ekv",
+       "aid": 117568773953175,
+       "title": "迷人又帅气的老祖宗，一出场就是高分作文的帝王级素材｜秦始皇",
+       "cover": "https://i1.hdslb.com/bfs/archive/2e7ba0ad270a782622429e49a639a92f28e400ca.jpg",
+       "duration": 263,
+       "pubdate": 1793957458,
+       "views": 23756
+      },
+      {
+       "bvid": "BV1KVxv6rEP2",
+       "aid": 117529229924902,
+       "title": "有些反面素材，天生就是高分作文的绝佳论据｜阿Q",
+       "cover": "https://i1.hdslb.com/bfs/archive/c2250606f839c9a7c54581553df18fec6b5ebf6f.jpg",
+       "duration": 306,
+       "pubdate": 1793438700,
+       "views": 17751
+      },
+      {
+       "bvid": "BV1Hhsd6dEij",
+       "aid": 117521831171417,
+       "title": "一只哈基米，写透高考作文的三大思辨母题｜薛定谔的猫",
+       "cover": "https://i1.hdslb.com/bfs/archive/1970197d06c14c968ede621b67f525d2f0e81b8a.jpg",
+       "duration": 348,
+       "pubdate": 1793352000,
+       "views": 32667
+      },
+      {
+       "bvid": "BV1mqnt6VEJb",
+       "aid": 117489837021009,
+       "title": "用三场跨越百年的雪，写遍所有高分作文",
+       "cover": "https://i1.hdslb.com/bfs/archive/39c8b7cbe211fd483a54bfcca76a9fc8121a42c1.jpg",
+       "duration": 289,
+       "pubdate": 1792833840,
+       "views": 365662
+      },
+      {
+       "bvid": "BV1knnm6dER7",
+       "aid": 117483780445980,
+       "title": "3个诺奖文学素材，教你写出高分思辨作文",
+       "cover": "https://i2.hdslb.com/bfs/archive/1476493f9e8b4d81ebe6ebc9192cd01e58e4cd41.jpg",
+       "duration": 349,
+       "pubdate": 1792660296,
+       "views": 22122
+      },
+      {
+       "bvid": "BV1uaJ96SETg",
+       "aid": 117449336887247,
+       "title": "普罗米修斯：最适合写进高考作文里的西方神话素材",
+       "cover": "https://i2.hdslb.com/bfs/archive/5c36e18d6ca01386d86e0254df13cc1dd93eba1f.jpg",
+       "duration": 337,
+       "pubdate": 1792143000,
+       "views": 12853
+      },
+      {
+       "bvid": "BV1zdaR6KEAp",
+       "aid": 117358823871767,
+       "title": "简·爱：不漂亮、不富有、不讨好，她凭什么成为顶级作文素材？",
+       "cover": "https://i2.hdslb.com/bfs/archive/8e3b6480dac71b0f09c79dd70a7e3fdefe4d46cf.jpg",
+       "duration": 331,
+       "pubdate": 1790933640,
+       "views": 31181
+      },
+      {
+       "bvid": "BV1ZoaR6vEok",
+       "aid": 117358807160644,
+       "title": "国庆王炸素材合集：一套能写家国/青年/时代的满分人物库",
+       "cover": "https://i1.hdslb.com/bfs/archive/13a3807bd9adcb0be4675d9257036949c1133d4e.jpg",
+       "duration": 460,
+       "pubdate": 1790845500,
+       "views": 104605
+      },
+      {
+       "bvid": "BV16oaw69EK2",
+       "aid": 117325369972174,
+       "title": "历史十大BE美学素材，让作文长出千年回响",
+       "cover": "https://i0.hdslb.com/bfs/archive/82185369ddadd03bf8a64522b440ba72976a660e.jpg",
+       "duration": 513,
+       "pubdate": 1790243369,
+       "views": 204618
+      },
+      {
+       "bvid": "BV1hPY56kEdN",
+       "aid": 117249939673530,
+       "title": "不是摆烂文学，是高分作文里的清醒解药｜卡夫卡",
+       "cover": "https://i0.hdslb.com/bfs/archive/4620043a2d69e86e117c526abfd24e0b31e823c7.jpg",
+       "duration": 295,
+       "pubdate": 1789119600,
+       "views": 15908
+      },
+      {
+       "bvid": "BV1o6tJ69E7t",
+       "aid": 117200715259834,
+       "title": "一个大明首辅，写透半个高考思辨题库｜张居正",
+       "cover": "https://i1.hdslb.com/bfs/archive/bb46a0d4e1dca4a146c715a70eeaf359aae1821c.jpg",
+       "duration": 301,
+       "pubdate": 1788341264,
+       "views": 191318
+      },
+      {
+       "bvid": "BV1ve8q66Es7",
+       "aid": 117132750952042,
+       "title": "一支笔从峡谷杀到考场：上官婉儿这个作文素材真的太能打了",
+       "cover": "https://i1.hdslb.com/bfs/archive/2bfad77035134ad57c6847b115980776a238aac7.jpg",
+       "duration": 310,
+       "pubdate": 1787304089,
+       "views": 21243
+      },
+      {
+       "bvid": "BV1ydgP6mE6C",
+       "aid": 117093056061383,
+       "title": "世界树：从游戏神设定，到作文高分密码",
+       "cover": "https://i2.hdslb.com/bfs/archive/b30e951284926329e94785692766890d163fcb5b.jpg",
+       "duration": 330,
+       "pubdate": 1786698486,
+       "views": 24006
+      },
+      {
+       "bvid": "BV1n5Mk6GEzW",
+       "aid": 117041952463032,
+       "title": "核弹级体育人物素材！不是谁的搭档，是自己的女主角｜孙颖莎",
+       "cover": "https://i0.hdslb.com/bfs/archive/6fd46ee939a3ff3452301deff1df6025de33bc30.jpg",
+       "duration": 287,
+       "pubdate": 1785922200,
+       "views": 17035
+      },
+      {
+       "bvid": "BV1ygGA6jEdw",
+       "aid": 117013448036625,
+       "title": "7月王炸作文素材｜用王虹这个热点人物，写遍成长类高考作文！",
+       "cover": "https://i0.hdslb.com/bfs/archive/933bae49b0bf070d03c68fb7f9c9bf4e0ad6c80b.jpg",
+       "duration": 336,
+       "pubdate": 1785491400,
+       "views": 157313
+      },
+      {
+       "bvid": "BV1wL3M6sE5v",
+       "aid": 116979792879197,
+       "title": "如何写出真正有锋芒的高分作文，从最熟悉的鲁迅说起……",
+       "cover": "https://i1.hdslb.com/bfs/archive/dce0220ece59ce3d59c228e055fbc8b2f9f52f9f.jpg",
+       "duration": 433,
+       "pubdate": 1784970098,
+       "views": 61085
+      },
+      {
+       "bvid": "BV126ga6hEdG",
+       "aid": 116974239620807,
+       "title": "奥德赛啊，你才是高考作文的隐藏外挂....",
+       "cover": "https://i1.hdslb.com/bfs/archive/621d2d2c3ce25ad13242d72cf31d4b2fa623b95a.jpg",
+       "duration": 355,
+       "pubdate": 1784885592,
+       "views": 27323
+      },
+      {
+       "bvid": "BV1smNd6jEXu",
+       "aid": 116934930665484,
+       "title": "一座巴别塔，让你的作文疯狂长出思想的血肉",
+       "cover": "https://i0.hdslb.com/bfs/archive/e5cba229a1262db60fcc20bf0a2f071d31d43a7c.jpg",
+       "duration": 399,
+       "pubdate": 1784368800,
+       "views": 1572881
+      },
+      {
+       "bvid": "BV11uKn6EE6p",
+       "aid": 116934695719975,
+       "title": "作文素材届真·清醒大女主！49岁告夫离婚手撕渣男｜李清照",
+       "cover": "https://i1.hdslb.com/bfs/archive/0ce6be41f88d1b6af91e2861b99d8492c62e2ea6.jpg",
+       "duration": 411,
+       "pubdate": 1784282016,
+       "views": 34246
+      },
+      {
+       "bvid": "BV1YnN76nEQX",
+       "aid": 116894883452444,
+       "title": "杀疯高分作文的女性力量！大观园里最硬的反骨｜林黛玉",
+       "cover": "https://i0.hdslb.com/bfs/archive/e22218c0b6fd4a44cf88ccf14f98f528e8bd26ce.jpg",
+       "duration": 370,
+       "pubdate": 1783674449,
+       "views": 426049
+      },
+      {
+       "bvid": "BV1aYTs6GEPB",
+       "aid": 116854819397202,
+       "title": "核弹级高频素材！一个人撑起半个高考作文题库｜司马迁",
+       "cover": "https://i1.hdslb.com/bfs/archive/fbcd037adfcc377cd52f7d560dc3229710785a67.jpg",
+       "duration": 299,
+       "pubdate": 1783159200,
+       "views": 17431
+      },
+      {
+       "bvid": "BV1qwTx6pEdS",
+       "aid": 116854769131063,
+       "title": "烂大街？不，他是课内最强！阅卷人无法拒绝的满分素材｜苏轼",
+       "cover": "https://i2.hdslb.com/bfs/archive/cf1e9f17aed4ab833b898dfb6796a3a698798239.jpg",
+       "duration": 409,
+       "pubdate": 1783072800,
+       "views": 29906
+      },
+      {
+       "bvid": "BV1f1756SEtc",
+       "aid": 116815829274936,
+       "title": "爱惨了！出卷人宠到极点的白月光作文素材 | 李商隐",
+       "cover": "https://i0.hdslb.com/bfs/archive/8d6d049d19d16c3ecb4041d6ddbc2da0dcfc274e.jpg",
+       "duration": 475,
+       "pubdate": 1782468236,
+       "views": 36948
+      },
+      {
+       "bvid": "BV1hyGt6FE5v",
+       "aid": 116617220460877,
+       "title": "2026高考作文5大押题方向×10个热点素材！",
+       "cover": "https://i0.hdslb.com/bfs/archive/fe69304cf7ec9f4064bd8a24d2663c3b34a5ff34.jpg",
+       "duration": 447,
+       "pubdate": 1780048800,
+       "views": 347109
+      },
+      {
+       "bvid": "BV1u8c7zSEys",
+       "aid": 116061995275665,
+       "title": "1月热点素材速递！妈妈再也不用担心我高考作文没素材写啦！",
+       "cover": "https://i2.hdslb.com/bfs/archive/2804438937dbb6333109cb5f7bf38bbfaab22319.jpg",
+       "duration": 180,
+       "pubdate": 1771380000,
+       "views": 66466
+      },
+      {
+       "bvid": "BV1xUkKBAEqu",
+       "aid": 115903517757766,
+       "title": "高中生狂喜！2026开年热点作文素材“哭哭马”，终于有人讲怎么用了",
+       "cover": "https://i2.hdslb.com/bfs/archive/7d845d830525e419b74635e2073a7d57a29c8afa.jpg",
+       "duration": 193,
+       "pubdate": 1768557600,
+       "views": 25024
+      },
+      {
+       "bvid": "BV1Q4qZB6EHj",
+       "aid": 115745660933321,
+       "title": "【期末急救】2025全年热点作文素材大盘点！",
+       "cover": "https://i1.hdslb.com/bfs/archive/63a141119eff6dfbc809f2854f030ea7c410da67.jpg",
+       "duration": 634,
+       "pubdate": 1766139033,
+       "views": 788046
+      }
+     ]
+    },
+    {
+     "seasonId": 9658447,
+     "title": "合集·作文55+｜万能写作技法",
+     "cover": "https://archive.biliimg.com/bfs/archive/f84bf9ea4f5405ec1e5427a54b156e36ea6b9e50.jpg",
+     "total": 5,
+     "durationMin": 26,
+     "archives": [
+      {
+       "bvid": "BV15R1xzhExo",
+       "aid": 117687992786850,
+       "title": "《阿房宫赋》隐藏用法：四步写出55+作文的思辨深度",
+       "cover": "https://i2.hdslb.com/bfs/archive/fdee71ebb8bc364e03451fb9650ec2d9c9398848.jpg",
+       "duration": 413,
+       "pubdate": 1795857480,
+       "views": 3667
+      },
+      {
+       "bvid": "BV1p54t6DEn9",
+       "aid": 117562314594535,
+       "title": "⚡️高 中 作 文 公 式 化 打 法⚡️",
+       "cover": "https://i0.hdslb.com/bfs/archive/6ee1716a835f57d4cb5967122aa5fed036aa7f67.jpg",
+       "duration": 375,
+       "pubdate": 1793870400,
+       "views": 18096
+      },
+      {
+       "bvid": "BV1qAp36JE8w",
+       "aid": 117416050824823,
+       "title": "高考作文开头到底怎么写？4种万能结构覆盖所有主题",
+       "cover": "https://i1.hdslb.com/bfs/archive/0b6b3d770fe3f143f7c2713d00d048b0e36decdd.jpg",
+       "duration": 295,
+       "pubdate": 1791626998,
+       "views": 28441
+      },
+      {
+       "bvid": "BV1kxe16QEHj",
+       "aid": 117290725089261,
+       "title": "【月考必备】一套让作文告别素材堆砌的高级写法：物象论证",
+       "cover": "https://i1.hdslb.com/bfs/archive/acbaaef3170c01cd709db9b14e7e97b2757175fd.jpg",
+       "duration": 243,
+       "pubdate": 1789809600,
+       "views": 8933
+      },
+      {
+       "bvid": "BV1KFe26bEKu",
+       "aid": 117290691469222,
+       "title": "【月考急救】你的作文缺的不是文采，是画面",
+       "cover": "https://i0.hdslb.com/bfs/archive/77b943e76a6c87c7c2d566c376db8d67a34e5631.jpg",
+       "duration": 246,
+       "pubdate": 1789723800,
+       "views": 12449
+      }
+     ]
+    },
+    {
+     "seasonId": 9658451,
+     "title": "合集·语文130+｜全题型应试技巧",
+     "cover": "https://archive.biliimg.com/bfs/archive/8ccfaa6c410c68dd96e0dbff351201dedb1b829b.jpg",
+     "total": 8,
+     "durationMin": 95,
+     "archives": [
+      {
+       "bvid": "BV1VsyWzJECG",
+       "aid": 117648247492903,
+       "title": "【高中语文】三个字，让阅卷老师给我的赏析题打满分",
+       "cover": "https://i1.hdslb.com/bfs/archive/53882a0985bf34ae6f22880525f783ba348043c8.jpg",
+       "duration": 535,
+       "pubdate": 1795253400,
+       "views": 4578
+      },
+      {
+       "bvid": "BV17jWq68EZg",
+       "aid": 117608116393405,
+       "title": "满分答题步骤直接套，五步通杀所有诗歌鉴赏！",
+       "cover": "https://i2.hdslb.com/bfs/archive/c78fc3ff6506c2cb06be1c4e7dfde281f52ffa1d.jpg",
+       "duration": 790,
+       "pubdate": 1794648000,
+       "views": 16283
+      },
+      {
+       "bvid": "BV1U7YE6JEk2",
+       "aid": 117251734902272,
+       "title": "【一轮复习】学校老师不教的文言文全题型满分邪招！",
+       "cover": "https://i0.hdslb.com/bfs/archive/f600fa57846d9ce2e58061bcc3c89bc28bd6dd7f.jpg",
+       "duration": 962,
+       "pubdate": 1789205880,
+       "views": 13313
+      },
+      {
+       "bvid": "BV1dEtz66E8E",
+       "aid": 117211838550447,
+       "title": "【一轮复习】高中语文“文学类文本”满分答题神技，全都在这里了！",
+       "cover": "https://i0.hdslb.com/bfs/archive/f76193ae06f903ee802ea0369cd80b0eedb22f5e.jpg",
+       "duration": 1029,
+       "pubdate": 1788512700,
+       "views": 9495
+      },
+      {
+       "bvid": "BV11etA69Exr",
+       "aid": 117172563087497,
+       "title": "【开学考必看】高中语文“信息类文本”顶级答题模版，考场直接照着用！",
+       "cover": "https://i0.hdslb.com/bfs/archive/316bada05202a0703f574b1d48e0a5c497a41c05.jpg",
+       "duration": 972,
+       "pubdate": 1787911593,
+       "views": 13315
+      },
+      {
+       "bvid": "BV1Td8X66E6f",
+       "aid": 117161121029880,
+       "title": "约会三大圣地：水族馆，摩天轮，高中语文",
+       "cover": "https://i0.hdslb.com/bfs/archive/e5890e55ddb2574926a24837a8a83fe11ead02a2.jpg",
+       "duration": 542,
+       "pubdate": 1787737130,
+       "views": 4334
+      },
+      {
+       "bvid": "BV1gWuh6hEWa",
+       "aid": 117054015413894,
+       "title": "失去童真是遗憾还是必然？一条视频讲透审题、立意和素材迁移",
+       "cover": "https://i2.hdslb.com/bfs/archive/2551d6ef5a16f36542fb97d06dfde32bf3255714.jpg",
+       "duration": 543,
+       "pubdate": 1786102688,
+       "views": 4706
+      },
+      {
+       "bvid": "BV1K8jJ6GEsM",
+       "aid": 116781804953531,
+       "title": "我押中了全国II卷作文题！一模一样！附最佳立意拆解！",
+       "cover": "https://i1.hdslb.com/bfs/archive/c5aaa3a425516c83299b7090b278425b3c8695d3.jpg",
+       "duration": 355,
+       "pubdate": 1781949136,
+       "views": 4602
+      }
+     ]
+    }
+   ],
+   "series": []
+  },
+  {
+   "mid": 470040839,
+   "name": "叁月聚粮",
+   "space": "https://space.bilibili.com/470040839",
+   "seasons": [
+    {
+     "seasonId": 3395447,
+     "title": "合集·矛盾二分法",
+     "cover": "https://archive.biliimg.com/bfs/archive/7dc59abea17d13cf29d6ddff9a4fd8f317176730.jpg",
+     "total": 111,
+     "durationMin": 1979,
+     "archives": [
+      {
+       "bvid": "BV1Wm421T729",
+       "aid": 1605057505,
+       "title": "一个极变态，但爆破作文46分闭环怪圈的方法",
+       "cover": "https://i0.hdslb.com/bfs/archive/753d32f6e34b7c34927f698e7016973a383348c8.jpg",
+       "duration": 608,
+       "pubdate": 1716674700,
+       "views": 4668632
+      },
+      {
+       "bvid": "BV17E421P7Tt",
+       "aid": 1656164270,
+       "title": "一个很变态，但杀死作文45分循环的思辨方法",
+       "cover": "https://i0.hdslb.com/bfs/archive/e325a0cf4fdc318df17000444b36013abc18a906.jpg",
+       "duration": 632,
+       "pubdate": 1720783800,
+       "views": 377413
+      },
+      {
+       "bvid": "BV1APNVejEJf",
+       "aid": 113968601369416,
+       "title": "【只玩高端的】拿捏思辨本质，作文必将一路开挂",
+       "cover": "https://i1.hdslb.com/bfs/archive/8a1f656eb1d8086364cedafc1e9487bb675f5db4.jpg",
+       "duration": 741,
+       "pubdate": 1739022958,
+       "views": 79578
+      },
+      {
+       "bvid": "BV17PN8enERe",
+       "aid": 113962595124508,
+       "title": "【超绝升华法】帮不了你考满分，但58分绝没问题",
+       "cover": "https://i0.hdslb.com/bfs/archive/d4769139201e4871a66b1e5a291f4dcc832787a1.jpg",
+       "duration": 805,
+       "pubdate": 1738931636,
+       "views": 58449
+      },
+      {
+       "bvid": "BV1smfdYsE6y",
+       "aid": 113888506940378,
+       "title": "这个窍门，将永久改变你“憋尿式”写作困难症",
+       "cover": "https://i1.hdslb.com/bfs/archive/0fb1229fdd24314262792d7305bbe58af1ee24f2.jpg",
+       "duration": 946,
+       "pubdate": 1737801018,
+       "views": 140428
+      },
+      {
+       "bvid": "BV1wDfhYjEK5",
+       "aid": 113871746498969,
+       "title": "会断送你高考作文的，自杀式思维。",
+       "cover": "https://i0.hdslb.com/bfs/archive/9f9ea037e560b6a99cd3f25d55e02903ab75ec52.jpg",
+       "duration": 548,
+       "pubdate": 1737545350,
+       "views": 41561
+      },
+      {
+       "bvid": "BV1oewAePEkF",
+       "aid": 113848728158541,
+       "title": "【从45到55+】路子有点野，但很能搞作文。",
+       "cover": "https://i2.hdslb.com/bfs/archive/ca83aa8312fe10a3659f54ffe71e2fc277e81f6a.jpg",
+       "duration": 553,
+       "pubdate": 1737194019,
+       "views": 39360
+      },
+      {
+       "bvid": "BV1p2cue4EL6",
+       "aid": 113813798060350,
+       "title": "它，九成九低分作文的，雷区。",
+       "cover": "https://i1.hdslb.com/bfs/archive/231f22a19b6cdeee887e00beb714c0b68a67d506.jpg",
+       "duration": 882,
+       "pubdate": 1736661144,
+       "views": 23477
+      },
+      {
+       "bvid": "BV1aVcAeREHM",
+       "aid": 113809503096581,
+       "title": "到底什么才是偷走你语文作文分数的真正凶手！",
+       "cover": "https://i2.hdslb.com/bfs/archive/df410ce37d2409137ba61656bea168661108e1dc.jpg",
+       "duration": 474,
+       "pubdate": 1736595233,
+       "views": 18393
+      },
+      {
+       "bvid": "BV1WxcHebE5C",
+       "aid": 113804268536249,
+       "title": "这个视频送你的潜力，够你作文次次全校传诵了",
+       "cover": "https://i2.hdslb.com/bfs/archive/10cdde32f8bbe014f760c44c378f5ccbf5e9f577.jpg",
+       "duration": 1020,
+       "pubdate": 1736515883,
+       "views": 20481
+      },
+      {
+       "bvid": "BV1vvrDYjEbL",
+       "aid": 113787541655476,
+       "title": "【超强解析】八省联考之后，赶紧避雷原来46分的死鬼写法",
+       "cover": "https://i2.hdslb.com/bfs/archive/5d11c34cebefd0645bdc2c2177f16aa9676ce065.jpg",
+       "duration": 931,
+       "pubdate": 1736260416,
+       "views": 78494
+      },
+      {
+       "bvid": "BV16E66YWEjF",
+       "aid": 113759003608367,
+       "title": "就这“一个字”，是我私藏的满分议论文的变态技巧",
+       "cover": "https://i0.hdslb.com/bfs/archive/4182023d6173f634a36c2ed4b34fa0368adf41c3.jpg",
+       "duration": 884,
+       "pubdate": 1735824932,
+       "views": 41061
+      },
+      {
+       "bvid": "BV1AHChYGEEp",
+       "aid": 113730398520797,
+       "title": "一看就会！一个超变态但解决90%作文素材的方法",
+       "cover": "https://i1.hdslb.com/bfs/archive/2ab903a70d749676c9f0f5f8a7d760aa35b25450.jpg",
+       "duration": 654,
+       "pubdate": 1735388743,
+       "views": 99967
+      },
+      {
+       "bvid": "BV1XABFYsEka",
+       "aid": 113656964581150,
+       "title": "别被困死在46！！这才是作文55+的关键门槛",
+       "cover": "https://i0.hdslb.com/bfs/archive/b4e783f798a564d22d6e81a033148ce2773981ee.jpg",
+       "duration": 721,
+       "pubdate": 1734267711,
+       "views": 88357
+      },
+      {
+       "bvid": "BV1ffqhYWEBX",
+       "aid": 113640371916634,
+       "title": "一次说清，作文怎么从万年46分到56分",
+       "cover": "https://i1.hdslb.com/bfs/archive/cbf30265909de5cbfddcb160b7608df8785ea21a.jpg",
+       "duration": 561,
+       "pubdate": 1734014846,
+       "views": 42722
+      },
+      {
+       "bvid": "BV1Ydz2YbEoD",
+       "aid": 113588781975388,
+       "title": "避雷！！作文50分以下的同学都被这个思维惯性害惨了",
+       "cover": "https://i0.hdslb.com/bfs/archive/36f351be8f48c58be7e147de2ab93adac19a5f98.jpg",
+       "duration": 740,
+       "pubdate": 1733227402,
+       "views": 18087
+      },
+      {
+       "bvid": "BV1Kzz8YTEkM",
+       "aid": 113561015815833,
+       "title": "一点说清，你的废文怎么从46到56",
+       "cover": "https://i2.hdslb.com/bfs/archive/44549626690a592a2e0cba3dbb8d108d6d8ec8ba.jpg",
+       "duration": 453,
+       "pubdate": 1732803946,
+       "views": 62962
+      },
+      {
+       "bvid": "BV1L7ByY9EmH",
+       "aid": 113531940832310,
+       "title": "作文废人做到这3点，同学抢着传阅你的答题卡",
+       "cover": "https://i1.hdslb.com/bfs/archive/167129fdd6c89800b0953ffe659fb96405bc4a6f.jpg",
+       "duration": 835,
+       "pubdate": 1732360350,
+       "views": 23450
+      },
+      {
+       "bvid": "BV1BMDrYjEt5",
+       "aid": 113453004030075,
+       "title": "避雷！！这是一直阻挡你写出55+作文的小丑行为",
+       "cover": "https://i1.hdslb.com/bfs/archive/58dfe13da8c2feea952b6ace71d52fcc6e17c539.jpg",
+       "duration": 574,
+       "pubdate": 1731155691,
+       "views": 202677
+      },
+      {
+       "bvid": "BV1ph14YiEnq",
+       "aid": 113373312189575,
+       "title": "打假！！是什么-为什么-怎么办是写作文最大的谎言。",
+       "cover": "https://i1.hdslb.com/bfs/archive/1c215f9b2f06c5f66b4d05d6c2a5ea454c0f1441.jpg",
+       "duration": 644,
+       "pubdate": 1729939629,
+       "views": 32782
+      },
+      {
+       "bvid": "BV1uvy6Y7EEB",
+       "aid": 113362071454142,
+       "title": "学会这套泄题级的上分思路，作文上55简直稳得要死",
+       "cover": "https://i1.hdslb.com/bfs/archive/3f45853258afd7e3ac55886ed604760f816dbdb6.jpg",
+       "duration": 885,
+       "pubdate": 1729768166,
+       "views": 49508
+      },
+      {
+       "bvid": "BV1zoCoYVEjk",
+       "aid": 113335446080418,
+       "title": "听劝！！作文50分以下的同学千万停止做这件事",
+       "cover": "https://i1.hdslb.com/bfs/archive/73ae67890ec7e0211c177d05336a8c685509281d.jpg",
+       "duration": 568,
+       "pubdate": 1729378800,
+       "views": 120686
+      },
+      {
+       "bvid": "BV11At2evEGs",
+       "aid": 113176934943547,
+       "title": "【硬核干货】这个方法，把你48分作文硬拽上58。",
+       "cover": "https://i2.hdslb.com/bfs/archive/92ece519d6748238d59afbfa2aa4e0511eec5015.jpg",
+       "duration": 536,
+       "pubdate": 1726957500,
+       "views": 119181
+      },
+      {
+       "bvid": "BV16f421v7dC",
+       "aid": 1206407609,
+       "title": "【作文55+】就这一步，让作文升华瞬间变得高级",
+       "cover": "https://i1.hdslb.com/bfs/archive/a90a9e5dd9d9a399f739baef5b334897a7878116.jpg",
+       "duration": 448,
+       "pubdate": 1723980683,
+       "views": 28212
+      },
+      {
+       "bvid": "BV1CS411w7TC",
+       "aid": 1906304291,
+       "title": "论证只会车轱辘话兜圈的乖，姐来救你命了。",
+       "cover": "https://i1.hdslb.com/bfs/archive/8a320131e2bf7caaf3c16dba159d2d8d323463ee.jpg",
+       "duration": 365,
+       "pubdate": 1723728739,
+       "views": 148032
+      },
+      {
+       "bvid": "BV1pz421B7ew",
+       "aid": 1356268423,
+       "title": "【为你改作】从46到56，专属于你的个性化路径",
+       "cover": "https://i2.hdslb.com/bfs/archive/05faa06466056745f1d5a681b8ade0680c09b88a.jpg",
+       "duration": 861,
+       "pubdate": 1723458187,
+       "views": 22941
+      },
+      {
+       "bvid": "BV1vM4m1y7Wj",
+       "aid": 1306327389,
+       "title": "作文少了这一步，你背800个素材都没用",
+       "cover": "https://i1.hdslb.com/bfs/archive/831ad7d6ce9ef9cc0a7465c4e8aa58b54454c364.jpg",
+       "duration": 574,
+       "pubdate": 1721476152,
+       "views": 69762
+      },
+      {
+       "bvid": "BV1yn4y1X78Q",
+       "aid": 1055864499,
+       "title": "46分怪圈作文的两大毒瘤！99%的人都会踩雷",
+       "cover": "https://i2.hdslb.com/bfs/archive/ae96bcf1c38d3d26b8ec2f5b212c727f8c03bcba.jpg",
+       "duration": 799,
+       "pubdate": 1719658800,
+       "views": 57934
+      },
+      {
+       "bvid": "BV1ti421i7Zp",
+       "aid": 1455674881,
+       "title": "一个极变态，但脱离作文46分囚徒困境的方法",
+       "cover": "https://i2.hdslb.com/bfs/archive/17a63d8f252e405b696467c3ea93ef2c6cbf0359.jpg",
+       "duration": 1148,
+       "pubdate": 1718027137,
+       "views": 43927
+      },
+      {
+       "bvid": "BV1sf421D7Rt",
+       "aid": 1205619854,
+       "title": "【全网首发】2024高考作文最强最全解析，没有之一",
+       "cover": "https://i1.hdslb.com/bfs/archive/b5db771535585bd824ff266597b2b90c113a5711.jpg",
+       "duration": 7949,
+       "pubdate": 1717748377,
+       "views": 37931
+      },
+      {
+       "bvid": "BV1kD421g7Tb",
+       "aid": 1505434733,
+       "title": "高考作文十宗罪，怒批一万篇作文后血的教训。",
+       "cover": "https://i2.hdslb.com/bfs/archive/608f1772217a81b9ad71e5fc46ef94edc2416972.jpg",
+       "duration": 797,
+       "pubdate": 1717640100,
+       "views": 60603
+      },
+      {
+       "bvid": "BV1HS411K7pf",
+       "aid": 1905446594,
+       "title": "这三个作文封杀词，千万千万不要再用！",
+       "cover": "https://i1.hdslb.com/bfs/archive/2c56b673cd4447855ac82708f0da25777082dde5.jpg",
+       "duration": 529,
+       "pubdate": 1717241400,
+       "views": 2080461
+      },
+      {
+       "bvid": "BV15142127Qj",
+       "aid": 1555203359,
+       "title": "高端立意｜作文二元思辨和二元大便，仅在一念之差。",
+       "cover": "https://i1.hdslb.com/bfs/archive/4204eed694656c70d777d2fa9e774c2895c0447d.jpg",
+       "duration": 743,
+       "pubdate": 1716808980,
+       "views": 366068
+      },
+      {
+       "bvid": "BV13t421c7dL",
+       "aid": 1753770644,
+       "title": "一个花小钱，装大x的作文高端立意法",
+       "cover": "https://i0.hdslb.com/bfs/archive/f205e211501d22df46ac1f2d4fc6c0fefa1839ff.jpg",
+       "duration": 421,
+       "pubdate": 1714514400,
+       "views": 56585
+      },
+      {
+       "bvid": "BV14t421w7gE",
+       "aid": 1753978693,
+       "title": "就是用了这个，我的作文一个月被老师念八次",
+       "cover": "https://i1.hdslb.com/bfs/archive/1ed363de786abd80deeeac2710dbd4569c20adf3.jpg",
+       "duration": 672,
+       "pubdate": 1714468860,
+       "views": 44814
+      },
+      {
+       "bvid": "BV1Bt421P78T",
+       "aid": 1753360486,
+       "title": "“语文老师，你要是不会呢，换我讲吧”",
+       "cover": "https://i2.hdslb.com/bfs/archive/7ed69557de63f13c81f7d11332e9cfee3ca85b38.jpg",
+       "duration": 302,
+       "pubdate": 1713602577,
+       "views": 37703
+      },
+      {
+       "bvid": "BV1NT42127bq",
+       "aid": 1703217043,
+       "title": "【从40→56】我跟56分的作文到底差哪儿了？？？",
+       "cover": "https://i2.hdslb.com/bfs/archive/04b116a1e2bf782cf17ccfd73c9e9b314e31a15c.jpg",
+       "duration": 788,
+       "pubdate": 1713003180,
+       "views": 80044
+      },
+      {
+       "bvid": "BV1HF4m1F7qr",
+       "aid": 1202121823,
+       "title": "【高能干货】一个能在考场3秒写出高端立意的方法",
+       "cover": "https://i0.hdslb.com/bfs/archive/411a74789faffd8523e57f261522c3563829ee95.jpg",
+       "duration": 397,
+       "pubdate": 1711192001,
+       "views": 94462
+      },
+      {
+       "bvid": "BV15x4y1f7rA",
+       "aid": 1000304952,
+       "title": "掌握这个方法，你的语文老师直接让你上台讲课",
+       "cover": "https://i1.hdslb.com/bfs/archive/e5ad6cbd3544a5c55ba4455bfee4f843fcbe7156.jpg",
+       "duration": 792,
+       "pubdate": 1707225870,
+       "views": 85898
+      },
+      {
+       "bvid": "BV1ot421W7HW",
+       "aid": 1800121510,
+       "title": "一次说清，你的作文怎么从45到55",
+       "cover": "https://i2.hdslb.com/bfs/archive/706496bdf845227658e5be68e2c451fff48db9b9.jpg",
+       "duration": 721,
+       "pubdate": 1706962253,
+       "views": 1066369
+      },
+      {
+       "bvid": "BV1yk4y1Q74u",
+       "aid": 751238498,
+       "title": "这一招，让你作文逼格瞬间从46拽到56",
+       "cover": "https://i0.hdslb.com/bfs/archive/e152b907bfbc3c5f0a5273a4cf4c2d65c6aec8e2.jpg",
+       "duration": 529,
+       "pubdate": 1704974212,
+       "views": 31459
+      },
+      {
+       "bvid": "BV1pw411u7JA",
+       "aid": 325857066,
+       "title": "一看就会！一个很变态单秒杀作文审题的野路子",
+       "cover": "https://i1.hdslb.com/bfs/archive/7cdf12df41c877b3b9a9074f95d4498fa1214c37.jpg",
+       "duration": 481,
+       "pubdate": 1704361795,
+       "views": 45102
+      },
+      {
+       "bvid": "BV17C4y1q7TQ",
+       "aid": 792730135,
+       "title": "【非标题党】这个视频，彻底教会你写出满分作文",
+       "cover": "https://i2.hdslb.com/bfs/archive/2d430fdef8c70d95adb2b23067e9fe2e556d420c.jpg",
+       "duration": 667,
+       "pubdate": 1703330188,
+       "views": 44816
+      },
+      {
+       "bvid": "BV1u94y1A7LP",
+       "aid": 367279645,
+       "title": "高中踩到这个雷，你就会死得很惨。",
+       "cover": "https://i2.hdslb.com/bfs/archive/bebd7f5147d81c28d6e865b7a6f76e1744115711.jpg",
+       "duration": 694,
+       "pubdate": 1702726641,
+       "views": 15714
+      },
+      {
+       "bvid": "BV15Q4y1n7hR",
+       "aid": 705541698,
+       "title": "写作文只会阿吧阿吧怎么办？一招教你躺赢800字！",
+       "cover": "https://i1.hdslb.com/bfs/archive/bb946c7235fe53637c9e4664e2b60605a864299a.jpg",
+       "duration": 617,
+       "pubdate": 1699091586,
+       "views": 28320
+      },
+      {
+       "bvid": "BV1JX4y1e7mY",
+       "aid": 358214699,
+       "title": "一看就会！一个很变态但能解决80%的作文开头",
+       "cover": "https://i0.hdslb.com/bfs/archive/c4bb0e5daa15039c7cbe0972bc1ec9573f0f0a77.jpg",
+       "duration": 371,
+       "pubdate": 1688901324,
+       "views": 754718
+      },
+      {
+       "bvid": "BV1fu4y1d7KD",
+       "aid": 827189034,
+       "title": "2023全国新高考2卷作文解析：人生是旷野，不是轨道",
+       "cover": "https://i2.hdslb.com/bfs/archive/3c576edbe0edb0833fb685724fcba3e37c937d31.jpg",
+       "duration": 427,
+       "pubdate": 1686477600,
+       "views": 86910
+      },
+      {
+       "bvid": "BV16c41137UN",
+       "aid": 272030772,
+       "title": "2023全国新高考I卷作文：当孔子来到AI时代，“故事”自成力量",
+       "cover": "https://i1.hdslb.com/bfs/archive/a9311525cbfde418903da057a42c2c3988a03a4a.jpg",
+       "duration": 665,
+       "pubdate": 1686364200,
+       "views": 38694
+      },
+      {
+       "bvid": "BV17M4y1Y745",
+       "aid": 912079597,
+       "title": "2023全国甲卷作文深度解析：某些人的遮羞布，现在扯还来得及",
+       "cover": "https://i1.hdslb.com/bfs/archive/9920ffcda711d29f52f1fb156149a1b687cac8dd.jpg",
+       "duration": 477,
+       "pubdate": 1686231077,
+       "views": 142038
+      },
+      {
+       "bvid": "BV1Yu41147FZ",
+       "aid": 528512899,
+       "title": "作文的2大雷点，你踩过吗？",
+       "cover": "https://i0.hdslb.com/bfs/archive/6f0c3efb592c5eefab545fd7593b2952f389c490.jpg",
+       "duration": 559,
+       "pubdate": 1683984870,
+       "views": 47348
+      },
+      {
+       "bvid": "BV1Wa4y157MR",
+       "aid": 655620634,
+       "title": "义务教育，12年来，我不敢问啥是“思辨”",
+       "cover": "https://i2.hdslb.com/bfs/archive/35d469ad93758b5819e898ca66fd60e4ef1a0970.jpg",
+       "duration": 656,
+       "pubdate": 1682856326,
+       "views": 564554
+      },
+      {
+       "bvid": "BV1Xj41137Ds",
+       "aid": 437592013,
+       "title": "2招写出高端立意，没手也行",
+       "cover": "https://i0.hdslb.com/bfs/archive/57512ce241e49a01ac50046485814eece9a08a74.jpg",
+       "duration": 405,
+       "pubdate": 1677319706,
+       "views": 199165
+      },
+      {
+       "bvid": "BV14Y411D75F",
+       "aid": 266320295,
+       "title": "这个视频，让你新学期作文怒涨10分。",
+       "cover": "https://i0.hdslb.com/bfs/archive/afa8c99260904e3573c7bf4474e3504df46b8adb.jpg",
+       "duration": 565,
+       "pubdate": 1675514634,
+       "views": 52020
+      },
+      {
+       "bvid": "BV1Q3411X7Ed",
+       "aid": 435994401,
+       "title": "一看就会！473秒无痛逆袭高考作文55+",
+       "cover": "https://i0.hdslb.com/bfs/archive/182b146b397cc3e60f1202c6db95e8ee7596b057.jpg",
+       "duration": 473,
+       "pubdate": 1674817731,
+       "views": 184430
+      },
+      {
+       "bvid": "BV1wv4y1k7nz",
+       "aid": 565789189,
+       "title": "千万避开这5个坑！！高考作文46改到56",
+       "cover": "https://i2.hdslb.com/bfs/archive/403a9a747d69678da4e9c502883f38a51b39b799.jpg",
+       "duration": 1218,
+       "pubdate": 1674702000,
+       "views": 464749
+      },
+      {
+       "bvid": "BV1dR4y187nP",
+       "aid": 350786695,
+       "title": "一看就会！一个很变态但解决80%作文素材的方法",
+       "cover": "https://i0.hdslb.com/bfs/archive/7e0adca8342d1801290014f91380b2c622d1bc2b.jpg",
+       "duration": 608,
+       "pubdate": 1674654522,
+       "views": 1516892
+      },
+      {
+       "bvid": "BV1iY4y1o7TG",
+       "aid": 650861917,
+       "title": "材料啥都看不懂，作文次次满分",
+       "cover": "https://i1.hdslb.com/bfs/archive/ce20fc9e362989de0af0535a10637e099b609e64.jpg",
+       "duration": 458,
+       "pubdate": 1674568320,
+       "views": 243544
+      },
+      {
+       "bvid": "BV1NJtJ6uE99",
+       "aid": 117200614591667,
+       "title": "【作文55+】我们的目标是穿越沼泽，而不是和鳄鱼搏斗！其实鳄鱼不在外界，在心中。",
+       "cover": "https://i2.hdslb.com/bfs/archive/1f01c127c008cc77516799b612cfab1b4444de5b.jpg",
+       "duration": 1103,
+       "pubdate": 1788346800,
+       "views": 81349
+      },
+      {
+       "bvid": "BV1GatC6EEAD",
+       "aid": 117215714149908,
+       "title": "【作文55+】别装了，你不是怀才不遇，你是根本不配。。。",
+       "cover": "https://i2.hdslb.com/bfs/archive/1746bce8cd581e1128e52170357f060db505bd01.jpg",
+       "duration": 1179,
+       "pubdate": 1788606000,
+       "views": 67787
+      },
+      {
+       "bvid": "BV16uYb6vEDQ",
+       "aid": 117241030969203,
+       "title": "【安徽A10】逆袭，就是做对一件事——敢打破惯性！",
+       "cover": "https://i1.hdslb.com/bfs/archive/16095a33ad949c6c093d920b588c3ee6a0301963.jpg",
+       "duration": 1112,
+       "pubdate": 1788956364,
+       "views": 79914
+      },
+      {
+       "bvid": "BV1jcYu6gERP",
+       "aid": 117247154719709,
+       "title": "【作文55+】对他人的期待是不是一种微妙的暴力？是。是对自己的暴力！",
+       "cover": "https://i0.hdslb.com/bfs/archive/fca76232068437e76c53af4d93a92acca25a840c.jpg",
+       "duration": 1219,
+       "pubdate": 1789050035,
+       "views": 69462
+      },
+      {
+       "bvid": "BV1r3Y96gEdd",
+       "aid": 117257204140937,
+       "title": "【作文55+】无论卦象吉凶都敢去做的人，才有资格问天意！天意，就是我本意。",
+       "cover": "https://i0.hdslb.com/bfs/archive/bc16d5d34520e672561da4926c347fefbad6bd73.jpg",
+       "duration": 1070,
+       "pubdate": 1789207200,
+       "views": 93413
+      },
+      {
+       "bvid": "BV165Y96MEYu",
+       "aid": 117257371913022,
+       "title": "【作文55+】“我的枕头是麦穗做的，砸进去的眼泪，会在早春发芽。”",
+       "cover": "https://i0.hdslb.com/bfs/archive/c94bf0ca7edaf6689356eccd3b4a1de3bf220d18.jpg",
+       "duration": 886,
+       "pubdate": 1789268400,
+       "views": 877768
+      },
+      {
+       "bvid": "BV1hHeJ6bETx",
+       "aid": 117274971210732,
+       "title": "【作文55+】被审判过太多次就会失去做一切事的勇气...好累啊...",
+       "cover": "https://i1.hdslb.com/bfs/archive/d9ad4f3bf4d7bc96535b554265adcee37d103184.jpg",
+       "duration": 810,
+       "pubdate": 1789474377,
+       "views": 51933
+      },
+      {
+       "bvid": "BV1uDe16vEtc",
+       "aid": 117290456583128,
+       "title": "【作文55+】当弱者道德绑架强者，你作为强者会怎么思考？",
+       "cover": "https://i2.hdslb.com/bfs/archive/64bb6d44ef9263acf50ad1cab6b4395e12cec4fb.jpg",
+       "duration": 1407,
+       "pubdate": 1789725600,
+       "views": 59460
+      },
+      {
+       "bvid": "BV1peeb6GEYR",
+       "aid": 117297117201510,
+       "title": "【作文55+】不要走在我的前后...请走在我的身边，做我的朋友。",
+       "cover": "https://i2.hdslb.com/bfs/archive/1f45076563c1dbbbef7b3b164d742e0b83e10a23.jpg",
+       "duration": 1237,
+       "pubdate": 1789812155,
+       "views": 653091
+      },
+      {
+       "bvid": "BV139eB6nEDu",
+       "aid": 117303610051380,
+       "title": "【作文55+】为离家近照顾小狗，放弃一本选择大专，值得吗？",
+       "cover": "https://i1.hdslb.com/bfs/archive/e14b4b004db813e5f96956743823b19b3bf7eda6.jpg",
+       "duration": 1104,
+       "pubdate": 1789911233,
+       "views": 47655
+      },
+      {
+       "bvid": "BV1jshn6vE6m",
+       "aid": 117315538520399,
+       "title": "【作文55+】其实人的寿命只有一天，活过今天才会解锁明天～明天的烦恼算什么？！",
+       "cover": "https://i0.hdslb.com/bfs/archive/33bc42195b029ea3e97860cb4fed8cd47a55f0e3.jpg",
+       "duration": 848,
+       "pubdate": 1790161200,
+       "views": 110098
+      },
+      {
+       "bvid": "BV1buag6fELb",
+       "aid": 117329564339633,
+       "title": "【作文55+】如果相逢的尽头是别离，那么相逢的意义是什么？",
+       "cover": "https://i0.hdslb.com/bfs/archive/10341c18814db9f75909c7a8a0b59777ccbdb861.jpg",
+       "duration": 1263,
+       "pubdate": 1790307459,
+       "views": 145075
+      },
+      {
+       "bvid": "BV1ryaa65EvY",
+       "aid": 117343321590831,
+       "title": "【作文55+】孩子的痛苦被质疑蔑视，大人的痛苦被嘲笑漠视，人类真可怜啊...",
+       "cover": "https://i0.hdslb.com/bfs/archive/953f72b79ce589ef01c694934939941d47668565.jpg",
+       "duration": 1305,
+       "pubdate": 1790517185,
+       "views": 175329
+      },
+      {
+       "bvid": "BV1dAaZ6MEsW",
+       "aid": 117359243167508,
+       "title": "【作文 55+】人在面对巨大幸福会突然变得胆小，抓住幸福比忍耐痛苦更需要勇气…",
+       "cover": "https://i2.hdslb.com/bfs/archive/071695eee1c2ac9ae8406c79b06e3d55c708face.jpg",
+       "duration": 1278,
+       "pubdate": 1790760078,
+       "views": 55361
+      },
+      {
+       "bvid": "BV12LYN6VEEf",
+       "aid": 117363437537250,
+       "title": "【作文55+】人生的标准答案？小时候老师就教过：“自己写自己的，不要东张西望”",
+       "cover": "https://i2.hdslb.com/bfs/archive/b83e8a9f1318b046745718f027552fed0a7bf621.jpg",
+       "duration": 1343,
+       "pubdate": 1790824553,
+       "views": 55910
+      },
+      {
+       "bvid": "BV1Wta26pEaV",
+       "aid": 117370551075604,
+       "title": "【作文55+】刻舟求剑的楚国人好傻，湖中央掉下的剑，怎么能在原地找到？其实每个人都是楚国人...",
+       "cover": "https://i0.hdslb.com/bfs/archive/abce41949889743426b4ff2de45759d3a1a0a637.jpg",
+       "duration": 1489,
+       "pubdate": 1790932631,
+       "views": 177670
+      },
+      {
+       "bvid": "BV1rtHv64EJZ",
+       "aid": 117376204997693,
+       "title": "【作文55+】湖南联考你不当人！“三明治”题目完全看不懂？带你三步写出满分！",
+       "cover": "https://i1.hdslb.com/bfs/archive/1dbcdc5b21418d1dd5bb0d1eac248a471c169bbb.jpg",
+       "duration": 1422,
+       "pubdate": 1791018942,
+       "views": 204715
+      },
+      {
+       "bvid": "BV1qcHj6AEks",
+       "aid": 117381808589409,
+       "title": "【作文55+】意识到自己不重要时，你会悄悄退场吗？",
+       "cover": "https://i0.hdslb.com/bfs/archive/a7545f35be8387950d27e949f6ce24eb9fc7bc3c.jpg",
+       "duration": 1093,
+       "pubdate": 1791104533,
+       "views": 110976
+      },
+      {
+       "bvid": "BV18QHW63E4V",
+       "aid": 117387462443814,
+       "title": "【作文55+】靠近你就靠近了痛苦，远离你就远离了幸福。",
+       "cover": "https://i1.hdslb.com/bfs/archive/b0418d34e81ea74f6ac36116bfcab813e7514728.jpg",
+       "duration": 1238,
+       "pubdate": 1791190760,
+       "views": 157578
+      },
+      {
+       "bvid": "BV1YXHD6xEzH",
+       "aid": 117404944436082,
+       "title": "【作文55+】原谅原生家庭的伤害，究竟是放过童年的自己，还是背叛童年的自己？",
+       "cover": "https://i1.hdslb.com/bfs/archive/982e3a2a3f4fd8919b1ac3a3203c381dc1f354f7.jpg",
+       "duration": 1702,
+       "pubdate": 1791457624,
+       "views": 58834
+      },
+      {
+       "bvid": "BV1DipG61EVB",
+       "aid": 117417107786576,
+       "title": "【作文55+】过度的珍惜是一种挥霍，去挥霍和珍惜难道是同一件事吗？",
+       "cover": "https://i2.hdslb.com/bfs/archive/6a04ef0681cbf7e70cedcbb729989591001a40a2.jpg",
+       "duration": 1033,
+       "pubdate": 1791643074,
+       "views": 127890
+      },
+      {
+       "bvid": "BV1fRpJ62EAJ",
+       "aid": 117422845724198,
+       "title": "【作文55+】我能够抵挡一切，除了诱惑。",
+       "cover": "https://i0.hdslb.com/bfs/archive/68495b51b0a652247aafce1031b4b2fa2f129756.jpg",
+       "duration": 1425,
+       "pubdate": 1791730712,
+       "views": 114525
+      },
+      {
+       "bvid": "BV18AJX6SEBd",
+       "aid": 117449974352295,
+       "title": "【作文55+】短暂的陪伴，到底是奖励还是惩罚？",
+       "cover": "https://i0.hdslb.com/bfs/archive/4ad788476c08e7c897d330fe949a32190ade769b.jpg",
+       "duration": 1396,
+       "pubdate": 1792144726,
+       "views": 48377
+      },
+      {
+       "bvid": "BV1sQJz6zEe1",
+       "aid": 117457977083597,
+       "title": "【作文55+】能通过考试就获得的东西，和天上掉馅饼有什么区别？",
+       "cover": "https://i1.hdslb.com/bfs/archive/2f3c9ae261ac071ca0f1db73ebcb6eb6ce0c20e1.jpg",
+       "duration": 1639,
+       "pubdate": 1792290600,
+       "views": 36298
+      },
+      {
+       "bvid": "BV1J1nq6fEGQ",
+       "aid": 117477455433189,
+       "title": "【作文55+】命运会反复出题，直到你给出不同的答案。",
+       "cover": "https://i0.hdslb.com/bfs/archive/b390e9eac68183581e5d20df42f1b94fa252ef92.jpg",
+       "duration": 1400,
+       "pubdate": 1792584000,
+       "views": 47837
+      },
+      {
+       "bvid": "BV1vhn163Es9",
+       "aid": 117483109351647,
+       "title": "【作文55+】一个选择自杀的人，是想开了，还是没想开呢？",
+       "cover": "https://i2.hdslb.com/bfs/archive/516cdf0368f020dfccc0e7031b30d8f4582e8611.jpg",
+       "duration": 1470,
+       "pubdate": 1792670400,
+       "views": 76241
+      },
+      {
+       "bvid": "BV16Qn86rEPb",
+       "aid": 117490239671387,
+       "title": "【作文55+】每天睁开眼，是多活了一天，还是少活了一天？",
+       "cover": "https://i1.hdslb.com/bfs/archive/48e220f8e753657de5e1b87c1671ea203db2e2bf.jpg",
+       "duration": 1272,
+       "pubdate": 1792759242,
+       "views": 47946
+      },
+      {
+       "bvid": "BV1RYHM6MEVd",
+       "aid": 117496497571399,
+       "title": "【作文55+】“生活给了我多少风雪，我就能够遇到多少春天。”",
+       "cover": "https://i1.hdslb.com/bfs/archive/83d95b288fa78bed73efd51844a77ef6e9d5f45e.jpg",
+       "duration": 1213,
+       "pubdate": 1792854473,
+       "views": 58047
+      },
+      {
+       "bvid": "BV1JoxM64EGn",
+       "aid": 117513341897571,
+       "title": "【作文55+】绊脚石和垫脚石的区别，在于你抬脚的高度。",
+       "cover": "https://i0.hdslb.com/bfs/archive/92dd64448586d8b636c77fd03fa54fa3ee915180.jpg",
+       "duration": 1094,
+       "pubdate": 1793111567,
+       "views": 73113
+      },
+      {
+       "bvid": "BV1ZGx76jESG",
+       "aid": 117518727646647,
+       "title": "【作文55+】宏大的世界，真的可以稀释痛苦吗？",
+       "cover": "https://i2.hdslb.com/bfs/archive/bbb39942a82a20a9a15b8c5f71ea0518701e5dd6.jpg",
+       "duration": 1301,
+       "pubdate": 1793193975,
+       "views": 38926
+      },
+      {
+       "bvid": "BV1WLxv6gEMY",
+       "aid": 117529280318583,
+       "title": "【作文55+】我生怕自己并非美玉，故而不敢加以刻苦琢磨，却又害怕自己是块美玉...",
+       "cover": "https://i0.hdslb.com/bfs/archive/bd802226edac8bb2d0ed139ae174ec1d603c4de8.jpg",
+       "duration": 1526,
+       "pubdate": 1793355169,
+       "views": 170806
+      },
+      {
+       "bvid": "BV12Cxk6PExk",
+       "aid": 117534850354204,
+       "title": "【作文55+】人们说笨鸟先飞，但懂得先飞的又怎么是笨鸟？",
+       "cover": "https://i1.hdslb.com/bfs/archive/329a88d57112111ac083739419368ce597864343.jpg",
+       "duration": 1472,
+       "pubdate": 1793439640,
+       "views": 99302
+      },
+      {
+       "bvid": "BV1hYxJ6kEdT",
+       "aid": 117536779732824,
+       "title": "【作文55+】如果你的父母职业低微，你是否愿意同学知道？",
+       "cover": "https://i0.hdslb.com/bfs/archive/e583f418baeefdf7774081ec6d02721a73b8a59c.jpg",
+       "duration": 1763,
+       "pubdate": 1793500200,
+       "views": 105638
+      },
+      {
+       "bvid": "BV1Wk4G6jEh6",
+       "aid": 117552265038948,
+       "title": "【作文55+】先苦不一定后甜，但先甜一定甜到了～",
+       "cover": "https://i1.hdslb.com/bfs/archive/0c5f0efe08061a1e3d28c6ee134f47d1e470c9dd.jpg",
+       "duration": 1258,
+       "pubdate": 1793705451,
+       "views": 258224
+      },
+      {
+       "bvid": "BV1ki4b6sE35",
+       "aid": 117563639990555,
+       "title": "【作文 55+】问汝平生功业，学士、硕士、骑士。。",
+       "cover": "https://i1.hdslb.com/bfs/archive/3122204688c50795c0a2bf436d04fa7577703566.jpg",
+       "duration": 1417,
+       "pubdate": 1793879044,
+       "views": 34169
+      },
+      {
+       "bvid": "BV12k4q6pEVf",
+       "aid": 117569059032356,
+       "title": "【作文55+】画地为牢，惩罚的是别人还是自己？",
+       "cover": "https://i2.hdslb.com/bfs/archive/71ae97f0052ae975b00c972101f0aa50fd7eac3a.jpg",
+       "duration": 1683,
+       "pubdate": 1793961746,
+       "views": 149206
+      },
+      {
+       "bvid": "BV11g4E6aEpN",
+       "aid": 117574511627058,
+       "title": "【满分作文】你现在恐惧的一切事情，都是你三年级在校门口忘带的红领巾",
+       "cover": "https://i2.hdslb.com/bfs/archive/5973114feb3f6e3aa2760bc76861d485ed59cc34.jpg",
+       "duration": 1303,
+       "pubdate": 1794044991,
+       "views": 66974
+      },
+      {
+       "bvid": "BV14Z4s69EDx",
+       "aid": 117578571713952,
+       "title": "【满分作文】正义会迟到不会缺席，但，迟到的正义还算是正义吗？",
+       "cover": "https://i1.hdslb.com/bfs/archive/4e4c4ccd497b1c421a086ff2c73dfd7160672bbb.jpg",
+       "duration": 1389,
+       "pubdate": 1794107030,
+       "views": 58689
+      },
+      {
+       "bvid": "BV14NWu6PE3x",
+       "aid": 117591876046036,
+       "title": "【作文 55+】掌声和嘘声，本质都是噪声。",
+       "cover": "https://i0.hdslb.com/bfs/archive/9772a64b2814796df55362e0264490860256c1e2.jpg",
+       "duration": 1502,
+       "pubdate": 1794309938,
+       "views": 316489
+      },
+      {
+       "bvid": "BV1vYWR6kEBT",
+       "aid": 117603217572386,
+       "title": "【满分作文】人这一生拿眼泪当阿拉丁神灯的次数是有限的。",
+       "cover": "https://i1.hdslb.com/bfs/archive/50578462cf91bc0664e3daf7b22ae2157153b3ea.jpg",
+       "duration": 1407,
+       "pubdate": 1794483013,
+       "views": 100074
+      },
+      {
+       "bvid": "BV1ntWi6PEx2",
+       "aid": 117608653392588,
+       "title": "【作文55+】没有天赋的人生，从一开始就被浪费了吗？",
+       "cover": "https://i2.hdslb.com/bfs/archive/f7d623e6f21e5ce38cd55e43194f77da1338ee10.jpg",
+       "duration": 1512,
+       "pubdate": 1794566699,
+       "views": 43835
+      },
+      {
+       "bvid": "BV1XTsG6pEgC",
+       "aid": 117614089079969,
+       "title": "【作文 55+】茶要泡开了才好喝，人要想开了才好过，但茶泡久了会苦，人想多了会哭",
+       "cover": "https://i1.hdslb.com/bfs/archive/633edb66152a9f74ede569457cf8e7dcd08ad3e7.jpg",
+       "duration": 1855,
+       "pubdate": 1794648873,
+       "views": 402830
+      },
+      {
+       "bvid": "BV1UtsE6AEhu",
+       "aid": 117618249828994,
+       "title": "【满分作文】一路走来，没有敌人，全是老师。",
+       "cover": "https://i2.hdslb.com/bfs/archive/ff62bf67556271f0e301887f27251c9b06290723.jpg",
+       "duration": 1657,
+       "pubdate": 1794712401,
+       "views": 63078
+      },
+      {
+       "bvid": "BV1nwsz6rEPK",
+       "aid": 117631101174661,
+       "title": "【作文 55+】熟悉会滋生轻视，待人如初是一个伪命题吗？",
+       "cover": "https://i2.hdslb.com/bfs/archive/5b069837ad6c4ba2fe695ee11e82a1f71efca7df.jpg",
+       "duration": 1488,
+       "pubdate": 1794913200,
+       "views": 94653
+      },
+      {
+       "bvid": "BV1GqsS6tEx6",
+       "aid": 117637107419042,
+       "title": "【满分作文】成为一个平静的人，需要流多少眼泪？",
+       "cover": "https://i0.hdslb.com/bfs/archive/62c483c03c9f54c0f67fdad08154c6391424ae69.jpg",
+       "duration": 1711,
+       "pubdate": 1795086000,
+       "views": 58616
+      },
+      {
+       "bvid": "BV1ExyazDE6G",
+       "aid": 117653381317913,
+       "title": "【满分作文】如果词不达意的话，那么表达的意义是什么？",
+       "cover": "https://i1.hdslb.com/bfs/archive/51bb6ef69e29b8dd42e46c592029a9784127e401.jpg",
+       "duration": 1928,
+       "pubdate": 1795255200,
+       "views": 46546
+      },
+      {
+       "bvid": "BV1VZygzJEVf",
+       "aid": 117658229935276,
+       "title": "【满分作文】我太需要一场世俗意义的胜利了，来恢复少年心气。",
+       "cover": "https://i2.hdslb.com/bfs/archive/f1377f56c571dec1d6231ca3ec6824ab3eddc4ff.jpg",
+       "duration": 1643,
+       "pubdate": 1795322386,
+       "views": 142478
+      },
+      {
+       "bvid": "BV1TKyrzxEcg",
+       "aid": 117675879566227,
+       "title": "【作文55+】一吨铁和一吨棉花一样重，可痛苦怎么能被比较呢？",
+       "cover": "https://i0.hdslb.com/bfs/archive/cbf74cf4c0f7f606e024659ff4f05e9f0e23a4ef.jpg",
+       "duration": 1288,
+       "pubdate": 1795606200,
+       "views": 60059
+      },
+      {
+       "bvid": "BV1FW14zrE8c",
+       "aid": 117687606903640,
+       "title": "【满分作文】20岁想看的风景到了60岁再看，还有意义吗？",
+       "cover": "https://i1.hdslb.com/bfs/archive/a10323473b5b192cf322aa20f71ccd47ac359fc7.jpg",
+       "duration": 2085,
+       "pubdate": 1795777200,
+       "views": 53088
+      },
+      {
+       "bvid": "BV11z1uziEB3",
+       "aid": 117694368057806,
+       "title": "【作文55+】严苛的训练几乎要了我的命，失败羞辱恨意...这些黑色生命力才是真正的动力源泉",
+       "cover": "https://i1.hdslb.com/bfs/archive/70925b7754523f43fd9dc0d1ad711a765cb53df2.jpg",
+       "duration": 1344,
+       "pubdate": 1795873945,
+       "views": 71550
+      },
+      {
+       "bvid": "BV1gHkrztEDL",
+       "aid": 117721782028674,
+       "title": "【作文55+】爱，是给出连自己都没有的东西。但是，没有的东西要怎么给呢？",
+       "cover": "https://i2.hdslb.com/bfs/archive/1f201569b5a482e5c25ef09ee3b4a5d5e1db4916.jpg",
+       "duration": 1347,
+       "pubdate": 1796295600,
+       "views": 60405
+      },
+      {
+       "bvid": "BV1T6ksz3E6Z",
+       "aid": 117727587010217,
+       "title": "【满分作文】明月高悬独不照我和明月高悬不独照我，哪个更痛苦？",
+       "cover": "https://i1.hdslb.com/bfs/archive/c3145a1a2c1d1225cb4ae3380a9584b01591635e.jpg",
+       "duration": 1235,
+       "pubdate": 1796380881,
+       "views": 58294
+      },
+      {
+       "bvid": "BV16kCwzeEsV",
+       "aid": 117733928797098,
+       "title": "【作文 55+】螃蟹被蒸时会嚼点姜丝，它只是觉得不舒服，以为吃点东西就好了...",
+       "cover": "https://i2.hdslb.com/bfs/archive/32a06060030a9370ca49e764ec7c9a3c5f9b8b60.jpg",
+       "duration": 1636,
+       "pubdate": 1796477564,
+       "views": 44301
+      },
+      {
+       "bvid": "BV1sqCBzCEry",
+       "aid": 117756443754960,
+       "title": "【满分作文】“爱，是自爱者的盈余流动。”",
+       "cover": "https://i2.hdslb.com/bfs/archive/90f7e372a746dd3438157f459e25ad4877915a5e.jpg",
+       "duration": 1568,
+       "pubdate": 1796821232,
+       "views": 16289
+      }
+     ]
+    },
+    {
+     "seasonId": 8196888,
+     "title": "合集·人物素材100节｜叁月精品",
+     "cover": "https://archive.biliimg.com/bfs/archive/6ecb0cbbc0cd46447a6e7f596b22e148bc710ccc.jpg",
+     "total": 40,
+     "durationMin": 288,
+     "archives": [
+      {
+       "bvid": "BV1JJV36KEoY",
+       "aid": 116662938372825,
+       "title": "小众强势素材！阅卷人究极偏爱的“白月光”式小人物｜堂吉柯德",
+       "cover": "https://i1.hdslb.com/bfs/archive/1ed0136f8c0a2d735209aa53c23100ee0c62c505.jpg",
+       "duration": 450,
+       "pubdate": 1780135525,
+       "views": 3557755
+      },
+      {
+       "bvid": "BV14yLG6RECK",
+       "aid": 116583783467825,
+       "title": "核弹级冷门作文素材！“臭名昭著”的法官女王｜金斯伯格",
+       "cover": "https://i1.hdslb.com/bfs/archive/8e9465e5ecccff38c3f44910ffe23785e7564414.jpg",
+       "duration": 496,
+       "pubdate": 1778927504,
+       "views": 3269942
+      },
+      {
+       "bvid": "BV1V9aN6WEPY",
+       "aid": 117325655182031,
+       "title": "作文不敢批判怕“断头”？那就让孔乙己替你开口｜课本素材顶级用法",
+       "cover": "https://i0.hdslb.com/bfs/archive/03326aaafd1e02085a084c2feda210ccb50d3ed6.jpg",
+       "duration": 384,
+       "pubdate": 1790248076,
+       "views": 2348742
+      },
+      {
+       "bvid": "BV18wGz6tEGL",
+       "aid": 116623612576936,
+       "title": "杀疯作文的小众极致BE美学！东晋第一疯批拽姐｜谢道韫",
+       "cover": "https://i2.hdslb.com/bfs/archive/e6d95faa22d8034dc044deaf3170437e5d167a27.jpg",
+       "duration": 390,
+       "pubdate": 1779535390,
+       "views": 1502540
+      },
+      {
+       "bvid": "BV1VuoXBjEeM",
+       "aid": 116464916892509,
+       "title": "小众，但超万能的颠覆式戏剧性人物素材｜斯嘉丽",
+       "cover": "https://i0.hdslb.com/bfs/archive/ee235dc2e4527e77a305d85621e7c6869d11b622.jpg",
+       "duration": 491,
+       "pubdate": 1777113783,
+       "views": 1296331
+      },
+      {
+       "bvid": "BV1p85q6EE7J",
+       "aid": 116578347714814,
+       "title": "新高考阅卷人必偏爱的素材：“土”素材的反差小众点｜少女冠军的脆弱",
+       "cover": "https://i0.hdslb.com/bfs/archive/2125f1568938573b6819a5546aa5b63777e8df7d.jpg",
+       "duration": 371,
+       "pubdate": 1778844826,
+       "views": 363571
+      },
+      {
+       "bvid": "BV152dcBKE2c",
+       "aid": 116532982056016,
+       "title": "封神哲思金句｜用加缪的夏天，精准狙击2026红色主题热门考点",
+       "cover": "https://i2.hdslb.com/bfs/archive/43d4d193d2994d98cb66b401c5014e0608b500ba.jpg",
+       "duration": 249,
+       "pubdate": 1778152390,
+       "views": 622361
+      },
+      {
+       "bvid": "BV1Xa3M6kEae",
+       "aid": 116979541216048,
+       "title": "课本里top1封神素材！被嘲笑了一百年的“怨妇”｜祥林嫂",
+       "cover": "https://i0.hdslb.com/bfs/archive/445b757366816c9f55f1295663aa2a9fed92780b.jpg",
+       "duration": 390,
+       "pubdate": 1784966286,
+       "views": 1042154
+      },
+      {
+       "bvid": "BV1zw9iBKE4z",
+       "aid": 116494881065993,
+       "title": "一个小众且高端的素材届“鼻祖级大佬”｜李贽",
+       "cover": "https://i0.hdslb.com/bfs/archive/fa8df7a0902525adcc2ad1065f9216ef1cf2f58f.jpg",
+       "duration": 465,
+       "pubdate": 1777588200,
+       "views": 208120
+      },
+      {
+       "bvid": "BV16Go7B4EHF",
+       "aid": 116459279747893,
+       "title": "一个轻松拿捏阅卷人的草根传奇作文素材——张雪",
+       "cover": "https://i1.hdslb.com/bfs/archive/755def5b7b4d097adbba791a604136556486e6f8.jpg",
+       "duration": 529,
+       "pubdate": 1777027723,
+       "views": 334194
+      },
+      {
+       "bvid": "BV1TmEy69E4r",
+       "aid": 116737160774707,
+       "title": "封神反差素材！她设计了国徽，却被八卦情史绑架了百年｜林徽因",
+       "cover": "https://i2.hdslb.com/bfs/archive/aadd77b3efee1acff85766436778b40c0dca3cca.jpg",
+       "duration": 452,
+       "pubdate": 1781267865,
+       "views": 539984
+      },
+      {
+       "bvid": "BV1aBGt6PEdZ",
+       "aid": 116617287566075,
+       "title": "用一个清北选手偷偷珍藏的文坛巨匠小众素材，盘活你的作文成绩！",
+       "cover": "https://i1.hdslb.com/bfs/archive/d0d805cce598d84189e2184b9a8595bcb4cd5bfe.jpg",
+       "duration": 334,
+       "pubdate": 1779441360,
+       "views": 190221
+      },
+      {
+       "bvid": "BV1Kc7p6XEgq",
+       "aid": 116821533460755,
+       "title": "小众且极具张力的作文素材！爱借高利贷装x的十九世纪假名媛鼻祖｜包法利夫人",
+       "cover": "https://i0.hdslb.com/bfs/archive/e513cb7f08db83ebc1ece77f92d607b8709cc87a.jpg",
+       "duration": 450,
+       "pubdate": 1782555403,
+       "views": 233577
+      },
+      {
+       "bvid": "BV1mV7k6LEzm",
+       "aid": 116697264623377,
+       "title": "期末保命素材！阅卷人拍案叫绝的“真·核弹级大佬”｜奥本海默",
+       "cover": "https://i0.hdslb.com/bfs/archive/b87a412c9ca3a1865133bbd188c5e9bf9cc36ef7.jpg",
+       "duration": 351,
+       "pubdate": 1780659043,
+       "views": 330918
+      },
+      {
+       "bvid": "BV1BPMw6oE7U",
+       "aid": 116861496789262,
+       "title": "一个夯到爆的小众素材！被“荡妇羞辱”千年的大唐女王｜鱼玄机",
+       "cover": "https://i0.hdslb.com/bfs/archive/40c45a7cdea704e74140a30e1062d99deddfed2f.jpg",
+       "duration": 559,
+       "pubdate": 1783165043,
+       "views": 278793
+      },
+      {
+       "bvid": "BV1ttN761E2N",
+       "aid": 116895000889896,
+       "title": "真·王“炸”巨佬作文素材！这一个中国人，顶两个钱学森",
+       "cover": "https://i0.hdslb.com/bfs/archive/11737a0d17c7f881eb829a97f85d773bfc4df48e.jpg",
+       "duration": 435,
+       "pubdate": 1783676518,
+       "views": 720472
+      },
+      {
+       "bvid": "BV1pUNd61EYf",
+       "aid": 116934913887034,
+       "title": "杀疯满分作文的高能大女主！硬刚皇权的北魏权贵狠女",
+       "cover": "https://i0.hdslb.com/bfs/archive/2905bb3d34913e27c469d121c3bbea4075eaa40d.jpg",
+       "duration": 517,
+       "pubdate": 1784285357,
+       "views": 94493
+      },
+      {
+       "bvid": "BV1ctKP6AE79",
+       "aid": 116940634983169,
+       "title": "狠戳阅卷人心窝子的催泪素材｜一个“村妇”的野心",
+       "cover": "https://i0.hdslb.com/bfs/archive/4d215a15ead45006dd9d5617b4f4b4c11ce145cb.jpg",
+       "duration": 468,
+       "pubdate": 1784372971,
+       "views": 81613
+      },
+      {
+       "bvid": "BV1pagv6eEaQ",
+       "aid": 116974508050803,
+       "title": "女版霍去病，绝版作文素材｜13岁救下一座城，她才是真正的少女英雄主义！",
+       "cover": "https://i2.hdslb.com/bfs/archive/d20fe39b806ce7c14666f4d942b382c72ce671fe.jpg",
+       "duration": 441,
+       "pubdate": 1784889578,
+       "views": 220132
+      },
+      {
+       "bvid": "BV1H7GN6JEFj",
+       "aid": 117014270052727,
+       "title": "听好了，我不是“邻家女孩”，我是规则本身｜王虹",
+       "cover": "https://i0.hdslb.com/bfs/archive/a8dee2e0a966588664fe3b546582711ee3ebfbf8.jpg",
+       "duration": 329,
+       "pubdate": 1785496304,
+       "views": 316588
+      },
+      {
+       "bvid": "BV1Q93D6tEPw",
+       "aid": 117023329747857,
+       "title": "魏晋态度一哥：皇帝来了靠边站，打铁说唱我在行～｜嵇康",
+       "cover": "https://i0.hdslb.com/bfs/archive/f0ce4b78a96b0c75e3411802a0010b6159dae101.jpg",
+       "duration": 415,
+       "pubdate": 1785639600,
+       "views": 271727
+      },
+      {
+       "bvid": "BV1zguG64Ept",
+       "aid": 117059736372868,
+       "title": "怪胎？天才？异类？教研员点名要求背诵的王炸作文素材|张爱玲",
+       "cover": "https://i2.hdslb.com/bfs/archive/aacc9ecd9779bae2b513b218906342ea238929af.jpg",
+       "duration": 419,
+       "pubdate": 1786190117,
+       "views": 321043
+      },
+      {
+       "bvid": "BV12Jum6TEMS",
+       "aid": 117064970800071,
+       "title": "满分浓度100%的小众作文素材！甩了海明威，孤身赴战场的“硬女”",
+       "cover": "https://i0.hdslb.com/bfs/archive/471a4a9600b3df3911419310f6199008aaa3b422.jpg",
+       "duration": 350,
+       "pubdate": 1786270199,
+       "views": 683315
+      },
+      {
+       "bvid": "BV19D8m6BE21",
+       "aid": 117138958388701,
+       "title": "让作文思辨，疯狂长出血肉｜81岁，张赞英终于不再是谁的妻子。",
+       "cover": "https://i2.hdslb.com/bfs/archive/8e1f8ef3d907bc695a9d281c0aaf9d3b49aea39f.jpg",
+       "duration": 465,
+       "pubdate": 1787398950,
+       "views": 443326
+      },
+      {
+       "bvid": "BV1Es8t6RE6P",
+       "aid": 117144998186257,
+       "title": "风流？狂女？宰相？上官婉儿带你作文素材狂上55+！",
+       "cover": "https://i0.hdslb.com/bfs/archive/5c266b38b4049695ed66b099340fa09e9fd17bef.jpg",
+       "duration": 469,
+       "pubdate": 1787491027,
+       "views": 237929
+      },
+      {
+       "bvid": "BV1vAtH6ZEX8",
+       "aid": 117184441419800,
+       "title": "“想亲遍男人的嘴？”民国第一“疯批”作家｜丁玲到底有多“敢”！",
+       "cover": "https://i2.hdslb.com/bfs/archive/3709c4819c719aa41572cff20943b9a280392b2a.jpg",
+       "duration": 443,
+       "pubdate": 1788092814,
+       "views": 65604
+      },
+      {
+       "bvid": "BV1ZstV66EJo",
+       "aid": 117196168629126,
+       "title": "把万千少女和阅卷人都钓成翘嘴的，野心家素材｜《红与黑》",
+       "cover": "https://i0.hdslb.com/bfs/archive/0a850b9520567fed6f4d657a43b45205fc50bb6e.jpg",
+       "duration": 461,
+       "pubdate": 1788271903,
+       "views": 164453
+      },
+      {
+       "bvid": "BV1tqeA65EpB",
+       "aid": 117281279511078,
+       "title": "古希腊掌管小众素材的神｜奥德修斯",
+       "cover": "https://i2.hdslb.com/bfs/archive/148bb61dc6d8479072d28d25bde1f7f3f63db589.jpg",
+       "duration": 526,
+       "pubdate": 1789570492,
+       "views": 80608
+      },
+      {
+       "bvid": "BV1XHeG6LEUB",
+       "aid": 117286346165252,
+       "title": "小众怪诞素材！“忧郁男神”一哥｜卡夫卡",
+       "cover": "https://i0.hdslb.com/bfs/archive/0125844b72c6921d415db30c176eafb9b8b14634.jpg",
+       "duration": 545,
+       "pubdate": 1789647805,
+       "views": 88856
+      },
+      {
+       "bvid": "BV1W2hE6kEy7",
+       "aid": 117314464844888,
+       "title": "这，就是阅卷老师0秒给满分的顶级满分素材｜沙海里出了真精卫：殷玉珍",
+       "cover": "https://i0.hdslb.com/bfs/archive/184cc14fa7798dc5e5d40be9fdf42eeb5d6f67de.jpg",
+       "duration": 380,
+       "pubdate": 1790076866,
+       "views": 464606
+      },
+      {
+       "bvid": "BV1qMhd6PEK2",
+       "aid": 117336560504482,
+       "title": "极具宿命感的小众作文素材｜俄耳甫斯的回头",
+       "cover": "https://i1.hdslb.com/bfs/archive/89b42e1f9c54ffd3c1037aba1ff05a6166f3ef12.jpg",
+       "duration": 523,
+       "pubdate": 1790416800,
+       "views": 221261
+      },
+      {
+       "bvid": "BV1amaH6YEGN",
+       "aid": 117353807546242,
+       "title": "作文素材的顶级时髦精！爱美这件事，哥认真了一辈子｜王尔德",
+       "cover": "https://i2.hdslb.com/bfs/archive/551bee60d7070581c3fa48a9509512932318f8f7.jpg",
+       "duration": 506,
+       "pubdate": 1790686800,
+       "views": 79138
+      },
+      {
+       "bvid": "BV1XGpw6HESr",
+       "aid": 117393602906023,
+       "title": "阅卷人超爱看的反差小众素材，平凡人物的不凡瞬间｜“药神”与“厨师”",
+       "cover": "https://i2.hdslb.com/bfs/archive/51e44655800839084b7ddf059dbfcbaa77c69a74.jpg",
+       "duration": 423,
+       "pubdate": 1791284614,
+       "views": 132743
+      },
+      {
+       "bvid": "BV1ETpB6aE5G",
+       "aid": 117433029429235,
+       "title": "莫比乌斯环｜一个高级意象，一组万能句模，轻松写出满分思辨金句",
+       "cover": "https://i2.hdslb.com/bfs/archive/05bc11a8049e9c0fe81f8f712cc1fe6de23b20de.jpg",
+       "duration": 341,
+       "pubdate": 1791892800,
+       "views": 762386
+      },
+      {
+       "bvid": "BV1CtnJ67E33",
+       "aid": 117467338770418,
+       "title": "顶级魅魔女主！把阅卷人迷得团团转的高分素材｜薛宝钗",
+       "cover": "https://i0.hdslb.com/bfs/archive/fcfabfa2957da350572281f51d7eaaa1754c490f.jpg",
+       "duration": 463,
+       "pubdate": 1792409660,
+       "views": 107316
+      },
+      {
+       "bvid": "BV1rrnA6eEmQ",
+       "aid": 117473059866525,
+       "title": "小众惊艳满分素材，藏在伍尔夫“一间属于自己的房间”里",
+       "cover": "https://i1.hdslb.com/bfs/archive/a3b7fe46bd4a025b10fb3f728112dee3ec108f12.jpg",
+       "duration": 431,
+       "pubdate": 1792496915,
+       "views": 59245
+      },
+      {
+       "bvid": "BV19gnd6vEi9",
+       "aid": 117506765228921,
+       "title": "满分素材里更适合中国宝宝体质的“居里夫人”｜王贞仪",
+       "cover": "https://i2.hdslb.com/bfs/archive/07d56e261db83b7cadae51dad0dc028c8ed40b92.jpg",
+       "duration": 399,
+       "pubdate": 1793016000,
+       "views": 75600
+      },
+      {
+       "bvid": "BV12k13zGE3k",
+       "aid": 117695173364112,
+       "title": "作文素材顶级魅魔！尼采为她发疯？弗洛伊德为她心碎？姐眼里只有野心",
+       "cover": "https://i1.hdslb.com/bfs/archive/a3a486c4d5def40ae5534f86feda6dba33cce1bc.jpg",
+       "duration": 427,
+       "pubdate": 1795919400,
+       "views": 51579
+      },
+      {
+       "bvid": "BV1HkCPzGEJ4",
+       "aid": 117734834703127,
+       "title": "想批判又怕写“断头”小作文？让狂人为你发声｜课本用到极致",
+       "cover": "https://i2.hdslb.com/bfs/archive/1d1e748181dd18f6ead8896bf76c8f528bfa167e.jpg",
+       "duration": 427,
+       "pubdate": 1796524200,
+       "views": 24556
+      },
+      {
+       "bvid": "BV1DjCFzCEgE",
+       "aid": 117750555018641,
+       "title": "以一打十的冷门作文素材，“玫瑰杀手”报废一夫多妻制｜郑毓秀",
+       "cover": "https://i0.hdslb.com/bfs/archive/de6414327b38c34a57a068e312881ce5c1a7dee3.jpg",
+       "duration": 322,
+       "pubdate": 1796731191,
+       "views": 19621
+      }
+     ]
+    },
+    {
+     "seasonId": 9353475,
+     "title": "合集·故事二分法",
+     "cover": "https://archive.biliimg.com/bfs/archive/ccda5bb33a0ed3422539757007425975a77212c3.jpg",
+     "total": 2,
+     "durationMin": 24,
+     "archives": [
+      {
+       "bvid": "BV17ZnT6uE3d",
+       "aid": 117459789022267,
+       "title": "【初中记叙文】爆改“妈妈背我去医院“土素材，喜提满分作文！！",
+       "cover": "https://i2.hdslb.com/bfs/archive/e5a7f0cb47bbede9598de86d8106150378b8a465.jpg",
+       "duration": 995,
+       "pubdate": 1792294495,
+       "views": 147585
+      },
+      {
+       "bvid": "BV1ZtHg6JEqo",
+       "aid": 117499332922428,
+       "title": "【满分记叙文】“事实上，我有三个母亲。”",
+       "cover": "https://i1.hdslb.com/bfs/archive/9ce8bc03c8e59bfc48cc43fa704e6ea6d558e97a.jpg",
+       "duration": 473,
+       "pubdate": 1792897851,
+       "views": 50824
+      }
+     ]
+    },
+    {
+     "seasonId": 8079367,
+     "title": "合集·高考冲刺100讲",
+     "cover": "https://archive.biliimg.com/bfs/archive/77f407b4e5435a7746440eee8819233d28d72c0d.jpg",
+     "total": 28,
+     "durationMin": 541,
+     "archives": [
+      {
+       "bvid": "BV1aZRJB2Exk",
+       "aid": 116522529849996,
+       "title": "【作文新玩法】“你见识到外面社会的厉害了？”不！我的厉害无需任何定义！",
+       "cover": "https://i2.hdslb.com/bfs/archive/e37766dd6ac7e7b514aa20c5efc9dbcf1b9ff6d8.jpg",
+       "duration": 968,
+       "pubdate": 1777992981,
+       "views": 1272186
+      },
+      {
+       "bvid": "BV1STRwBdEq6",
+       "aid": 116510685398836,
+       "title": "【深圳二模】“粒子加速器”啥玩意？？一个很变态但解决80%作文审题立意的方法",
+       "cover": "https://i1.hdslb.com/bfs/archive/5b8e39b7a8b0a7b50eb26155512868de5d3705ee.jpg",
+       "duration": 1363,
+       "pubdate": 1777812298,
+       "views": 118519
+      },
+      {
+       "bvid": "BV1st9eB6ESh",
+       "aid": 116493756990621,
+       "title": "【广州二模】清北班必教的作文顶级焚决！拿捏高分思辨的本质：矛盾感",
+       "cover": "https://i2.hdslb.com/bfs/archive/258afb4d9a277cb8bd370502368fafb70da77ffa.jpg",
+       "duration": 1418,
+       "pubdate": 1777554129,
+       "views": 137978
+      },
+      {
+       "bvid": "BV1Ah9FB6EMk",
+       "aid": 116335329674246,
+       "title": "【成都二模】高考最新风向：难题情景化！如何破解低分诅咒？｜要“冗余设计”还是“破釜沉舟”？",
+       "cover": "https://i2.hdslb.com/bfs/archive/8166bfd785fbc143b3f797e9be58fa65d44ed744.jpg",
+       "duration": 1124,
+       "pubdate": 1775136339,
+       "views": 74786
+      },
+      {
+       "bvid": "BV1A29MBaEbN",
+       "aid": 116340648050730,
+       "title": "【南京盐城二模】井底之蛙难道是我的原罪？｜作文满分的唯一正道：精准切割矛盾，去伪存真",
+       "cover": "https://i1.hdslb.com/bfs/archive/5e5bcd33dd36b6f25b229b49ffc6edd0a780b6d9.jpg",
+       "duration": 937,
+       "pubdate": 1775217699,
+       "views": 181203
+      },
+      {
+       "bvid": "BV1s5DTB9Eyj",
+       "aid": 116346335592597,
+       "title": "【作文55+】没素材？没思路？给你一个被清北班垄断的作文思辨术！！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/4f2fb73cd3bf909588a1543a2a0d8982bd6c8f94.jpg",
+       "duration": 1328,
+       "pubdate": 1775304599,
+       "views": 74236
+      },
+      {
+       "bvid": "BV1kmDyBdEQw",
+       "aid": 116386433139409,
+       "title": "【高考作文押题】今年是马年，所以高考要考“骐骥驰骋”...",
+       "cover": "https://i1.hdslb.com/bfs/archive/a6c12f94dfc713e5e5a23566cb83768ccd2380c1.jpg",
+       "duration": 1223,
+       "pubdate": 1775916553,
+       "views": 203727
+      },
+      {
+       "bvid": "BV1MhD9BbExR",
+       "aid": 116391516572836,
+       "title": "【南昌一模】涉嫌泄题！不被抓进去的那种｜这是改过3000篇作文后私藏的满分密码",
+       "cover": "https://i2.hdslb.com/bfs/archive/a4d388fa70f3f8c9ebe396e5cbc8d68913d38529.jpg",
+       "duration": 1234,
+       "pubdate": 1775993827,
+       "views": 95000
+      },
+      {
+       "bvid": "BV1KhQGBGEvy",
+       "aid": 116403327862316,
+       "title": "【苏北七市二模】邪修技巧！热门考点“传统文化”如何写出创新神级立意？",
+       "cover": "https://i0.hdslb.com/bfs/archive/960c5c71c1e1792376cc41ce0373b2b85878fad9.jpg",
+       "duration": 1270,
+       "pubdate": 1776174059,
+       "views": 67690
+      },
+      {
+       "bvid": "BV18kdLBNEg1",
+       "aid": 116420759259879,
+       "title": "【T8二次联考】清北班必教的作文顶级意识！超高分思辨的本质：制造矛盾",
+       "cover": "https://i1.hdslb.com/bfs/archive/4951be28346210b2ea18bde11b3b59b2d56dcb8d.jpg",
+       "duration": 1310,
+       "pubdate": 1776440235,
+       "views": 148749
+      },
+      {
+       "bvid": "BV1PWdHBkE6H",
+       "aid": 116425607939240,
+       "title": "【福建质检】“回忆总是美丽的？”题目都看不懂咋办？听懂这个技巧，高考作文55+稳了！",
+       "cover": "https://i1.hdslb.com/bfs/archive/c38c368c646d39abdd45d14ca5496708c2d60aa5.jpg",
+       "duration": 1517,
+       "pubdate": 1776514045,
+       "views": 79447
+      },
+      {
+       "bvid": "BV1T7dHB2EpG",
+       "aid": 116425675049703,
+       "title": "【福建质检】“被”字有意思？放屁。“不被”的人生才爽翻了！",
+       "cover": "https://i2.hdslb.com/bfs/archive/af34406ea328ef83d841ec5ec8fe205913f63189.jpg",
+       "duration": 1552,
+       "pubdate": 1776564000,
+       "views": 76605
+      },
+      {
+       "bvid": "BV1tmdSBfEqQ",
+       "aid": 116441982435381,
+       "title": "【重庆康德二诊】高考超级大热点！每三道就考一道的命题重灾区：AI人工智能",
+       "cover": "https://i0.hdslb.com/bfs/archive/0710aa5ccfb04e74a6c4ab326f6e5c1a84c227c3.jpg",
+       "duration": 1575,
+       "pubdate": 1776774060,
+       "views": 92749
+      },
+      {
+       "bvid": "BV1VDoXBEEBo",
+       "aid": 116466611456950,
+       "title": "【佛山二模】难哭了！“牛皮糖”是什么鬼？高考遇到偏难怪的题的绝杀：制造矛盾",
+       "cover": "https://i0.hdslb.com/bfs/archive/9f2501de993e3b7403dfee4fc754e0fbc0e04c1c.jpg",
+       "duration": 1477,
+       "pubdate": 1777169340,
+       "views": 79942
+      },
+      {
+       "bvid": "BV1jsAPzYEoP",
+       "aid": 116267113515937,
+       "title": "【湖南九校】26高考作文明牌押题！稳上55+！红色主题如何干翻平庸46分立意？",
+       "cover": "https://i2.hdslb.com/bfs/archive/aea720cad10bc4c57b4872d653a153ba737075ff.jpg",
+       "duration": 1086,
+       "pubdate": 1774095697,
+       "views": 169366
+      },
+      {
+       "bvid": "BV1N1wtzVEMh",
+       "aid": 116227586393873,
+       "title": "【武汉三调】二元思辨老掉牙作文如何写出新意？超高分作文的本质：制造矛盾二分",
+       "cover": "https://i2.hdslb.com/bfs/archive/34d141e98cfc0992fb5d1809575b343554dcdf08.jpg",
+       "duration": 1024,
+       "pubdate": 1773492508,
+       "views": 91244
+      },
+      {
+       "bvid": "BV1STw1zAEJi",
+       "aid": 116255503812290,
+       "title": "【广州一模】难到哭哭？撕开包装不过陈题滥调，甩开学校46怪圈思路才能成大佬！！",
+       "cover": "https://i1.hdslb.com/bfs/archive/f41ed98cdaac06991c39c0de0c5fe2793ad0aeaa.jpg",
+       "duration": 1302,
+       "pubdate": 1773918487,
+       "views": 89088
+      },
+      {
+       "bvid": "BV16JPYzpELt",
+       "aid": 116187170080070,
+       "title": "【江南十校】史上最难！想“被看见”，怕“被定义”？算个屁！我要人生“自定义”！",
+       "cover": "https://i1.hdslb.com/bfs/archive/5048add4389bcf5fc45842d629972cc9f3abb8ed.jpg",
+       "duration": 1417,
+       "pubdate": 1772875684,
+       "views": 198152
+      },
+      {
+       "bvid": "BV1XBPWzEE2Q",
+       "aid": 116181868479179,
+       "title": "【深圳一模】把全年级难哭的题？用这个方法，帮你成为碾压式第一的语文大佬（再菜也能听懂）",
+       "cover": "https://i2.hdslb.com/bfs/archive/c0c13004a4125d7bcf2bed5633a1227eadd0c065.jpg",
+       "duration": 1290,
+       "pubdate": 1772794981,
+       "views": 108792
+      },
+      {
+       "bvid": "BV1fAR9BHEjh",
+       "aid": 116544692555681,
+       "title": "【作文必押题】2026长征胜利90周年！即便出题人避嫌都必考的超大大大热点！",
+       "cover": "https://i1.hdslb.com/bfs/archive/f86fe1380db2b8f628f23366c7ce72f9aefe1ca3.jpg",
+       "duration": 892,
+       "pubdate": 1778331134,
+       "views": 906310
+      },
+      {
+       "bvid": "BV1Bp576HEoq",
+       "aid": 116550363317965,
+       "title": "万字锐评炸裂高考2分神作《止战之殇》！谁都不能说一个根本不屑高分的作文很烂。",
+       "cover": "https://i2.hdslb.com/bfs/archive/185b5cf7244e9346d662727fc6092c947cb47535.jpg",
+       "duration": 738,
+       "pubdate": 1778417846,
+       "views": 2347085
+      },
+      {
+       "bvid": "BV1FxLz6XEBZ",
+       "aid": 116601550539001,
+       "title": "只用一题就能弄透，你的作文怎么从45飞升55。",
+       "cover": "https://i2.hdslb.com/bfs/archive/670cfbb7539c343bd3b5469771bf671465d058d6.jpg",
+       "duration": 968,
+       "pubdate": 1779198825,
+       "views": 84565
+      },
+      {
+       "bvid": "BV13HLL6MEvU",
+       "aid": 116586568484164,
+       "title": "【作文新玩法】“我偏要成为野草！”一次性揭秘作文从42到52超绝思辨魔法！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/24ebd6a3be76e0a1d3159de65fc6e716e2fbbf71.jpg",
+       "duration": 771,
+       "pubdate": 1778986440,
+       "views": 543784
+      },
+      {
+       "bvid": "BV167LG6VEyK",
+       "aid": 116584018347459,
+       "title": "一招终结作文42低分瓶颈！杀死作文三大低分问题！降维打击再捞10分～",
+       "cover": "https://i0.hdslb.com/bfs/archive/6235551d9a800a4e116e3f19fe3af2f80180b1b5.jpg",
+       "duration": 989,
+       "pubdate": 1778936700,
+       "views": 68816
+      },
+      {
+       "bvid": "BV1G7Lm6cEpy",
+       "aid": 116606868917204,
+       "title": "【作文拿捏55+】十分钟速通高分作文顶级意识：矛盾二分",
+       "cover": "https://i2.hdslb.com/bfs/archive/3743bf364d84300b5b8cf9ac00d2a9c0b51618b1.jpg",
+       "duration": 919,
+       "pubdate": 1779280189,
+       "views": 152013
+      },
+      {
+       "bvid": "BV1ynGa6wEay",
+       "aid": 116619216946806,
+       "title": "【绝杀审题】“幸福是拥有苹果的时候只想苹果”？胡说！拒绝死板歌颂，实现立意自由！",
+       "cover": "https://i2.hdslb.com/bfs/archive/05cb82f42086839eaed51aa7d98c46f56dc6418f.jpg",
+       "duration": 914,
+       "pubdate": 1779589080,
+       "views": 783061
+      },
+      {
+       "bvid": "BV1AgG26KEjf",
+       "aid": 116646916129454,
+       "title": "【王炸立意】“可以成为更烂的自己吗？”凭啥不行！作文56分和46分仅在这一念之差！",
+       "cover": "https://i2.hdslb.com/bfs/archive/24e2ac85b131e9d92a8052afe6a86233a2c5cc97.jpg",
+       "duration": 894,
+       "pubdate": 1779890936,
+       "views": 214349
+      },
+      {
+       "bvid": "BV1HdVa6wETo",
+       "aid": 116658072980042,
+       "title": "【作文55+】“如果事与愿违，坚持是否还有意义？”最后时刻，我的坚持就是意义！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/86c057d02bc6cfbd6d2018ebc9a13e815dac9d3f.jpg",
+       "duration": 932,
+       "pubdate": 1780061289,
+       "views": 221197
+      }
+     ]
+    },
+    {
+     "seasonId": 2072012,
+     "title": "合集·叁月聚粮句模本",
+     "cover": "https://archive.biliimg.com/bfs/archive/4a14ff0957d8b4c84779898a6662ade45d4a9761.png",
+     "total": 38,
+     "durationMin": 316,
+     "archives": [
+      {
+       "bvid": "BV1ve411H7cL",
+       "aid": 241295538,
+       "title": "【作文55+】一个比较万能的作文结尾模型",
+       "cover": "https://i1.hdslb.com/bfs/archive/dfff8807709498374ea3eb4f4ec365f8c9b6a417.jpg",
+       "duration": 281,
+       "pubdate": 1705322309,
+       "views": 544851
+      },
+      {
+       "bvid": "BV1R6421T7Eg",
+       "aid": 1400664929,
+       "title": "【句模本】一个狗进100篇作文都用不烂的作文素材",
+       "cover": "https://i1.hdslb.com/bfs/archive/a2e1f048028a7caf79d0e59c9c293a9b4c224de6.jpg",
+       "duration": 458,
+       "pubdate": 1707637852,
+       "views": 199449
+      },
+      {
+       "bvid": "BV1wc411x7nS",
+       "aid": 284040739,
+       "title": "【作文55+】一个让阅卷老师拍案叫绝的作文素材",
+       "cover": "https://i1.hdslb.com/bfs/archive/dfff8807709498374ea3eb4f4ec365f8c9b6a417.jpg",
+       "duration": 388,
+       "pubdate": 1705744218,
+       "views": 134545
+      },
+      {
+       "bvid": "BV1ze4112714",
+       "aid": 238621273,
+       "title": "【作文55必备】一个万能的作文分论点公式",
+       "cover": "https://i0.hdslb.com/bfs/archive/f640c253e99853c8acf840f0b4262a76dad31ae1.jpg",
+       "duration": 225,
+       "pubdate": 1704894149,
+       "views": 423125
+      },
+      {
+       "bvid": "BV1SQ4y1j7CD",
+       "aid": 708550574,
+       "title": "【句模本】这是一段开头结尾都能用的挺拽的话",
+       "cover": "https://i1.hdslb.com/bfs/archive/dfff8807709498374ea3eb4f4ec365f8c9b6a417.jpg",
+       "duration": 199,
+       "pubdate": 1704803199,
+       "views": 548377
+      },
+      {
+       "bvid": "BV1TQ4y1E7QE",
+       "aid": 708305513,
+       "title": "这段开头，硬狗三年，躺赢考场",
+       "cover": "https://i1.hdslb.com/bfs/archive/a23bda54a07f283c223b72c9b473442a0c2c64f9.jpg",
+       "duration": 273,
+       "pubdate": 1704453035,
+       "views": 211232
+      },
+      {
+       "bvid": "BV1VukJYoEeT",
+       "aid": 113668238872390,
+       "title": "一个忒变态，但绝对秒杀80%作文素材的方法",
+       "cover": "https://i2.hdslb.com/bfs/archive/8552b44fb12d8ebcbc57f87182c65958aef2e928.jpg",
+       "duration": 403,
+       "pubdate": 1734439815,
+       "views": 50058
+      },
+      {
+       "bvid": "BV1qUkYYqEV2",
+       "aid": 113693840902436,
+       "title": "二元思辨万能凑字大法！提高深度真的很easy",
+       "cover": "https://i0.hdslb.com/bfs/archive/f902af3fd55e1dcc786c92c931fa27a48ff4a06f.jpg",
+       "duration": 404,
+       "pubdate": 1734830486,
+       "views": 59247
+      },
+      {
+       "bvid": "BV1WCFxezEHG",
+       "aid": 113905753919073,
+       "title": "这个55+句模，让呆板作文瞬间营造出“哲思感”",
+       "cover": "https://i1.hdslb.com/bfs/archive/4d7f03d0ab972c25e097aa010e26bf5c8af2f447.jpg",
+       "duration": 560,
+       "pubdate": 1738064235,
+       "views": 57552
+      },
+      {
+       "bvid": "BV1U5wjesEjn",
+       "aid": 113838259177003,
+       "title": "嘘...这是一条学霸们背着你偷偷用的55+作文满分素材",
+       "cover": "https://i0.hdslb.com/bfs/archive/80eeccaf2d67232b0c3435bd9ec52cfe7859e11e.jpg",
+       "duration": 592,
+       "pubdate": 1737034580,
+       "views": 62340
+      },
+      {
+       "bvid": "BV1ibcBehEGa",
+       "aid": 113832387153096,
+       "title": "一个超绝55+思辨素材，从此告别思维卡壳！！",
+       "cover": "https://i1.hdslb.com/bfs/archive/ee4f0997cf013c6274024f1259424b1fe0c1dded.jpg",
+       "duration": 477,
+       "pubdate": 1736945060,
+       "views": 62597
+      },
+      {
+       "bvid": "BV194q6YTECV",
+       "aid": 113628644639010,
+       "title": "10条万能高级起范儿破题句，背了就能用！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/1b7d0c7bbd448cd9c38f72272803b9a78bb61bcb.jpg",
+       "duration": 270,
+       "pubdate": 1733835664,
+       "views": 386748
+      },
+      {
+       "bvid": "BV1rGioYZEzw",
+       "aid": 113600526090501,
+       "title": "一个嘎嘎猛的高逼格作文开头结尾",
+       "cover": "https://i0.hdslb.com/bfs/archive/a802b1d469e9e79c75a981c311dc69977a00c348.jpg",
+       "duration": 399,
+       "pubdate": 1733406972,
+       "views": 131391
+      },
+      {
+       "bvid": "BV1Gnz5YPEPi",
+       "aid": 113549389137408,
+       "title": "一组硬控阅卷人500秒的55+超万能作文素材",
+       "cover": "https://i1.hdslb.com/bfs/archive/19a6ae30f9ae7f8ff145a5e5e2c7d60cb2aadeaf.jpg",
+       "duration": 513,
+       "pubdate": 1732626733,
+       "views": 3306820
+      },
+      {
+       "bvid": "BV1qXS2YoEAb",
+       "aid": 113418577117465,
+       "title": "课本骗了你一千年！陶渊明就是个彻头彻尾的拽哥",
+       "cover": "https://i1.hdslb.com/bfs/archive/90ffd7ff9cc9fa7ebbe289b661166d65fb653a2b.jpg",
+       "duration": 505,
+       "pubdate": 1730630257,
+       "views": 145966
+      },
+      {
+       "bvid": "BV1eMShYkEXU",
+       "aid": 113390525678034,
+       "title": "你背的作文万能模板或许都是不能模板。。。",
+       "cover": "https://i0.hdslb.com/bfs/archive/f9687d44daf5c1e6d75d3ca532e2f95f7bd7ead7.jpg",
+       "duration": 360,
+       "pubdate": 1730202461,
+       "views": 69650
+      },
+      {
+       "bvid": "BV1ygxseYEGd",
+       "aid": 113225974678401,
+       "title": "这10个高级替换词，爆改low味46分作文！",
+       "cover": "https://i1.hdslb.com/bfs/archive/f592dcfb47bd62189e8b52eea154b7a85ae1bc1b.jpg",
+       "duration": 263,
+       "pubdate": 1727691603,
+       "views": 103863
+      },
+      {
+       "bvid": "BV1aftQeaEhY",
+       "aid": 113164184194283,
+       "title": "这个结尾，用3步带你成为作文逼格大佬",
+       "cover": "https://i2.hdslb.com/bfs/archive/7be6e8b8364caa8399e0f9c1ac7ddfb03e96db01.jpg",
+       "duration": 422,
+       "pubdate": 1726748866,
+       "views": 93144
+      },
+      {
+       "bvid": "BV11b4217763",
+       "aid": 1806592194,
+       "title": "【作文55+】什么？你装b只会写“xx说”？！",
+       "cover": "https://i2.hdslb.com/bfs/archive/d5de475b444429230aba87c326dc71264cc5515d.jpg",
+       "duration": 278,
+       "pubdate": 1724848200,
+       "views": 504517
+      },
+      {
+       "bvid": "BV1dG4119718",
+       "aid": 405576022,
+       "title": "日本核污水倒进作文，本来也不想讲，但真忍不住了。",
+       "cover": "https://i2.hdslb.com/bfs/archive/4da0f087d20bc82057bd2169bfcddc2a7bf0c300.jpg",
+       "duration": 163,
+       "pubdate": 1693699689,
+       "views": 73900
+      },
+      {
+       "bvid": "BV1Sx4y1R7VL",
+       "aid": 998588706,
+       "title": "这段炫技，硬狗了三年，躺赢考场。",
+       "cover": "https://i2.hdslb.com/bfs/archive/977e1841a65ea9178ce3d310d9b4553512764de8.jpg",
+       "duration": 222,
+       "pubdate": 1689597394,
+       "views": 1298770
+      },
+      {
+       "bvid": "BV1hR4y1b7Kw",
+       "aid": 351064957,
+       "title": "说的就是你！标题留到打铃才写？3个绝杀作文惊艳标题的方法",
+       "cover": "https://i2.hdslb.com/bfs/archive/84f8c61586433b131c49bebceb91edb7f9326aca.jpg",
+       "duration": 438,
+       "pubdate": 1675082180,
+       "views": 1261443
+      },
+      {
+       "bvid": "BV1v2R7BjEfP",
+       "aid": 116504980883389,
+       "title": "清北选手私藏的小众高级作文素材！一个视频榨干“川剧女王”田蔓莎",
+       "cover": "https://i1.hdslb.com/bfs/archive/811fe53b2d96297d92c5bf3cfec7849dbc2b1418.jpg",
+       "duration": 425,
+       "pubdate": 1777725200,
+       "views": 158654
+      },
+      {
+       "bvid": "BV1JPfqBHEef",
+       "aid": 116119507569916,
+       "title": "再也不想背素材！手把手教你“口水话整容术”，废话瞬间变金句",
+       "cover": "https://i2.hdslb.com/bfs/archive/a95d3f90142348bc129b0b2f7e8732b64ee321e7.jpg",
+       "duration": 1171,
+       "pubdate": 1771843394,
+       "views": 329266
+      },
+      {
+       "bvid": "BV1FYZoBgERb",
+       "aid": 116110363984213,
+       "title": "不死记硬背？7分钟全会！《重返狼群》热点作文素材！",
+       "cover": "https://i1.hdslb.com/bfs/archive/7e014cb0874426b407e4f2f8582a047bb63828c9.jpg",
+       "duration": 457,
+       "pubdate": 1771722000,
+       "views": 52887
+      },
+      {
+       "bvid": "BV1s5fVB4Ew3",
+       "aid": 116104424850036,
+       "title": "【满分素材】缺素材？找课文！把《庖丁解牛》写进作文，一刀即封神！",
+       "cover": "https://i1.hdslb.com/bfs/archive/19d1b4bf1ed40945dc7e91903d7d5456e638a339.jpg",
+       "duration": 498,
+       "pubdate": 1771635900,
+       "views": 79899
+      },
+      {
+       "bvid": "BV1MkZqBaEcC",
+       "aid": 116098905146935,
+       "title": "【58分神文】苏北四市惊现《寻找属于自己的龙场》巅峰神作！普通考生也能借鉴，抄出满分范文！",
+       "cover": "https://i2.hdslb.com/bfs/archive/63afb91bb6cbd872cabaeaf1c7bec363126f1e26.jpg",
+       "duration": 709,
+       "pubdate": 1771549440,
+       "views": 109660
+      },
+      {
+       "bvid": "BV1hxZ9B7EBA",
+       "aid": 116091003077134,
+       "title": "【2026春晚考点】含“机”量超高的春晚，居然蕴藏这么多高考抢分考点！！",
+       "cover": "https://i1.hdslb.com/bfs/archive/ae8b0bc0bcad14c4e2954a964a76de8573f48466.jpg",
+       "duration": 689,
+       "pubdate": 1771408411,
+       "views": 215247
+      },
+      {
+       "bvid": "BV1VZcLzXEx1",
+       "aid": 116062733533465,
+       "title": "【万能素材】一例万用的小众人物素材——红衣侠女贺娇龙",
+       "cover": "https://i2.hdslb.com/bfs/archive/aa98829e9c317686abdd93b725f4211fa5359e8c.jpg",
+       "duration": 923,
+       "pubdate": 1770976879,
+       "views": 101494
+      },
+      {
+       "bvid": "BV1vdcbzhEDY",
+       "aid": 116052348374025,
+       "title": "【满分素材】一个小众，但极具戏剧性的超万能素材",
+       "cover": "https://i1.hdslb.com/bfs/archive/645d01e5f17a0cc760a4a36f0c534adee7f9d1d5.jpg",
+       "duration": 818,
+       "pubdate": 1770818508,
+       "views": 153474
+      },
+      {
+       "bvid": "BV15UFtzWE7Y",
+       "aid": 116030688987265,
+       "title": "【热点素材】官媒点赞赵露思助农！娱乐明星到底能否写进作文素材？",
+       "cover": "https://i1.hdslb.com/bfs/archive/6ba532ab978fb1d3606db8d26d36a9c3e7780457.jpg",
+       "duration": 1458,
+       "pubdate": 1770516300,
+       "views": 69925
+      },
+      {
+       "bvid": "BV1hLUWBgEqh",
+       "aid": 115593508291909,
+       "title": "暴改土素材！！作文素材邪修大法",
+       "cover": "https://i0.hdslb.com/bfs/archive/53fcce93ae057191e13d94210d1ba2f9b3581c33.jpg",
+       "duration": 467,
+       "pubdate": 1763817189,
+       "views": 24746
+      },
+      {
+       "bvid": "BV1uDxEzHEg6",
+       "aid": 115327790746716,
+       "title": "【作文时评】鸡排哥的爆火也许是造神的不幸。",
+       "cover": "https://i2.hdslb.com/bfs/archive/e78f5c048a081892025e00a6b2cb8b9799cba48d.jpg",
+       "duration": 222,
+       "pubdate": 1759762577,
+       "views": 34042
+      },
+      {
+       "bvid": "BV1sinzz9EAK",
+       "aid": 115287995254271,
+       "title": "【作文55+】什么？你装b只会写“xx说“！？",
+       "cover": "https://i2.hdslb.com/bfs/archive/2ca4214fa805f2df5353d77327b728a85a661dc7.jpg",
+       "duration": 250,
+       "pubdate": 1759155486,
+       "views": 35228
+      },
+      {
+       "bvid": "BV1quYKzjEWD",
+       "aid": 115157686554012,
+       "title": "【万能句模】30秒写出杀疯考场的顶级文笔",
+       "cover": "https://i0.hdslb.com/bfs/archive/91201c00c09dbe0cd858e645c523767cb51c9878.jpg",
+       "duration": 373,
+       "pubdate": 1757167160,
+       "views": 88110
+      },
+      {
+       "bvid": "BV1mERDYNEhB",
+       "aid": 114280674430698,
+       "title": "一个嘎嘎猛用了作文超绝上55+的思维武器",
+       "cover": "https://i1.hdslb.com/bfs/archive/33fe3ed50daa7c10dd2df986f62e5e15cc9a56f5.jpg",
+       "duration": 852,
+       "pubdate": 1743811200,
+       "views": 31999
+      },
+      {
+       "bvid": "BV1AcfKYCE3k",
+       "aid": 114268141782376,
+       "title": "重启思辨：你绝不可能靠模板公式拿作文高分",
+       "cover": "https://i0.hdslb.com/bfs/archive/4d71c20610472d01fa0ff00961344f45c0e8fd67.jpg",
+       "duration": 663,
+       "pubdate": 1743593655,
+       "views": 46467
+      },
+      {
+       "bvid": "BV1wc41137XB",
+       "aid": 271902488,
+       "title": "说最后几天写不成考场字体的人睁眼看看",
+       "cover": "https://i0.hdslb.com/bfs/archive/c98a81fd5b43d1a8437843a3a7ca92a42565d95a.jpg",
+       "duration": 869,
+       "pubdate": 1685795903,
+       "views": 106474
+      }
+     ]
+    }
+   ],
+   "series": [
+    {
+     "seriesId": 4157613,
+     "title": "直播回放",
+     "total": 2,
+     "cover": "https://i2.hdslb.com/bfs/archive/5fc7e92926b3bcc71fb393721c024ea3b308c79d.jpg"
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "mid": 470040839,
+   "type": "series",
+   "id": 4157613,
+   "title": "直播回放",
+   "reason": "series（直播回放/系列）类型，不纳入系统课或专题课"
+  }
+ ],
+ "errors": []
+}

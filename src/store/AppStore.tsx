@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoCheckUpdate: true,
   updateUrl: '',
   activeSubject: 'math',
+  activeCourses: {},
 }
 
 export function createDefaultState(): AppState {
@@ -28,7 +29,7 @@ export function createDefaultState(): AppState {
 
 /**
  * 旧版 key 迁移：`s:{p}` / `t:{seasonId}:{bvid}` 都是数学；
- * 新版统一带科目前缀（`math:s:2`、`physics:s:BV...`）。
+ * 新版统一带科目前缀（`math:s:2`、`physics:s:BV...`），v4 新增语文后 key 规则不变。
  */
 function migrateDoneKey(key: string): string {
   if (key.startsWith('s:')) return `math:${key}`
@@ -38,6 +39,22 @@ function migrateDoneKey(key: string): string {
 
 function isThemeMode(value: unknown): value is Settings['theme'] {
   return value === 'light' || value === 'dark' || value === 'auto'
+}
+
+/**
+ * 规范化「科目 → 当前课程」设置：
+ * 旧版本 localStorage 没有该字段 → 补默认 {}；只保留 string 值。
+ * 失效的课程 id 不在这里删（数据可能后续更新），读取时由 `getSubject()` 回退第一套课。
+ */
+function sanitizeActiveCourses(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  for (const [subjectId, courseId] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof subjectId !== 'string' || !subjectId) continue
+    if (typeof courseId !== 'string' || !courseId) continue
+    out[subjectId] = courseId
+  }
+  return out
 }
 
 function sanitizeDone(raw: unknown): Record<string, DoneEntry> {
@@ -99,6 +116,7 @@ export function normalizeState(raw: unknown): AppState {
         typeof settings.activeSubject === 'string' && settings.activeSubject
           ? settings.activeSubject
           : DEFAULT_SETTINGS.activeSubject,
+      activeCourses: sanitizeActiveCourses(settings.activeCourses),
     },
   }
 }

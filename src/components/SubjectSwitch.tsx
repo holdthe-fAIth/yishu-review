@@ -1,4 +1,4 @@
-import { SUBJECT_VIEWS } from '../data'
+import { SUBJECTS } from '../data'
 import { Segmented, type SegmentedItem } from './Segmented'
 
 interface SubjectSwitchProps {
@@ -7,11 +7,11 @@ interface SubjectSwitchProps {
   className?: string
 }
 
-/** 一级科目切换：数学 / 物理 */
+/** 一级科目切换：数学 / 物理 / 语文（按数据里的科目顺序） */
 export function SubjectSwitch({ value, onChange, className = '' }: SubjectSwitchProps) {
-  const items: SegmentedItem[] = SUBJECT_VIEWS.map((subject) => ({
-    key: subject.info.id,
-    label: subject.info.name,
+  const items: SegmentedItem[] = SUBJECTS.map((subject) => ({
+    key: subject.id,
+    label: subject.name,
   }))
   return (
     <Segmented

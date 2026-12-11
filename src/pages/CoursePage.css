@@ -21,8 +21,11 @@
   white-space: nowrap;
 }
 
-/* 一级科目切换：数学 / 物理 */
+/* 一级科目切换（数学 / 物理 / 语文）+ 二级老师切换（语文两套课），上下排 */
 .cp-subject {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding: 0 0 10px;
 }
 

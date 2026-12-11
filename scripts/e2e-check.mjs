@@ -21,15 +21,32 @@ const APP_URL = process.env.APP_URL || 'http://127.0.0.1:4173/'
 const STORAGE_KEY = 'yishu-review:state:v1'
 
 const DATA = JSON.parse(readFileSync(join(root, 'data', 'courses.json'), 'utf8'))
-const MATH = DATA.subjects.find((subject) => subject.id === 'math')
-const PHYSICS = DATA.subjects.find((subject) => subject.id === 'physics')
+// v4：科目 → 多套课程（老师）；math/physics 各 1 套，chinese 有 moli / sanyue 两套
+const subjectById = (id) => DATA.subjects.find((subject) => subject.id === id)
+const MATH_SUBJECT = subjectById('math')
+const PHYSICS_SUBJECT = subjectById('physics')
+const CHINESE_SUBJECT = subjectById('chinese')
+const MATH = MATH_SUBJECT.courses[0]
+const PHYSICS = PHYSICS_SUBJECT.courses[0]
+const MOLI = CHINESE_SUBJECT.courses.find((course) => course.id === 'moli')
+const SANYUE = CHINESE_SUBJECT.courses.find((course) => course.id === 'sanyue')
 const MODULE_NAMES = MATH.systemCourse.modules.map((module) => module.name)
 const TOPIC_COUNT = MATH.topics.length
 const KP_COUNT = MATH.systemCourse.kpCount
+const MATH_MODULE_COUNT = MATH.systemCourse.modules.length
 const PHYSICS_KP_COUNT = PHYSICS.systemCourse.kpCount
 const PHYSICS_MODULE_COUNT = PHYSICS.systemCourse.modules.length
 const PHYSICS_FIRST_MODULE = PHYSICS.systemCourse.modules[0]
 const PHYSICS_FIRST_ITEM = PHYSICS_FIRST_MODULE.items[0]
+const MOLI_MODULE_COUNT = MOLI.systemCourse.modules.length
+const SANYUE_MODULE_COUNT = SANYUE.systemCourse.modules.length
+const MOLI_KP_COUNT = MOLI.systemCourse.kpCount
+const SANYUE_KP_COUNT = SANYUE.systemCourse.kpCount
+const MOLI_FIRST_ITEM = MOLI.systemCourse.modules[0].items[0]
+const SANYUE_TOPIC = SANYUE.topics[0]
+
+/** 本机验收可用 VITE_DISABLE_PWA=1 构建（无 manifest/SW），用 SKIP_PWA=1 跳过 PWA 段。 */
+const SKIP_PWA = process.env.SKIP_PWA === '1'
 
 let passed = 0
 let failed = 0
@@ -140,16 +157,16 @@ async function main() {
         viewport: [window.innerWidth, window.innerHeight],
       }
     })()`)
-    check('24 个模块全部渲染', home.modules === 24, `实际 ${home.modules}`)
+    check(`${MATH_MODULE_COUNT} 个模块全部渲染`, home.modules === MATH_MODULE_COUNT, `实际 ${home.modules}`)
     check(
       '模块顺序与 courses.json 完全一致',
       JSON.stringify(home.titles) === JSON.stringify(MODULE_NAMES),
-      home.titles.length === 24 ? '顺序一致' : '数量不一致',
+      home.titles.length === MATH_MODULE_COUNT ? '顺序一致' : '数量不一致',
     )
     check('默认展开第一个模块（2 张卡片）', home.cards === 2, `实际 ${home.cards}`)
-    check('App 名称已改为「数理复习」', home.title === '数理复习', home.title)
+    check('App 名称已改为「高中复习」', home.title === '高中复习', home.title)
     check(
-      '课程页显示 194 个知识点，且没有总进度卡',
+      '课程页显示全部数学知识点，且没有总进度卡',
       home.subtitle.includes(`${KP_COUNT} 个知识点`) && !home.hasHero && home.hasContinue,
       `hero=${home.hasHero} continue=${home.hasContinue}`,
     )
@@ -283,8 +300,8 @@ async function main() {
       noHScroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
       pageText: document.querySelector('.page')?.innerText ?? '',
     }))()`)
-    check('24 个模块行', knowledge.rows === 24, `实际 ${knowledge.rows}`)
-    check('顶部显示已完成 2 / 194', knowledge.hero.includes('已完成 2 / 194'), knowledge.hero.replace(/\s+/g, ' ').slice(0, 60))
+    check(`${MATH_MODULE_COUNT} 个模块行`, knowledge.rows === MATH_MODULE_COUNT, `实际 ${knowledge.rows}`)
+    check(`顶部显示已完成 2 / ${KP_COUNT}`, knowledge.hero.includes(`已完成 2 / ${KP_COUNT}`), knowledge.hero.replace(/\s+/g, ' ').slice(0, 60))
     check('最弱模块区块已移除', !knowledge.pageText.includes('最弱模块'))
     check('知识体系页无横向滚动', knowledge.noHScroll)
 
@@ -327,8 +344,8 @@ async function main() {
       firstTab: document.querySelector('.cp-tab .cp-tab__title')?.textContent ?? '',
     }))()`)
     check('专题课有 7 个合集 tab', topicView.tabs === TOPIC_COUNT, `实际 ${topicView.tabs}`)
-    check('默认合集 13 条视频卡片', topicView.cards === 13, `实际 ${topicView.cards}`)
-    check('合集标题正确（新高考一轮复习）', topicView.firstTab.includes('新高考一轮复习'))
+    check(`默认合集 ${MATH.topics[0].videos.length} 条视频卡片`, topicView.cards === MATH.topics[0].videos.length, `实际 ${topicView.cards}`)
+    check(`合集标题正确（${MATH.topics[0].title}）`, topicView.firstTab.includes(MATH.topics[0].title))
 
     /* ---------------- 8. 搜索 + 难度筛选 ---------------- */
     section('8) 搜索 + 难度筛选（Phase 5）')
@@ -376,7 +393,7 @@ async function main() {
       noHScroll: document.documentElement.scrollWidth <= window.innerWidth + 1,
     }))()`)
     check('3 张统计卡', mine.stats === 3, `实际 ${mine.stats}`)
-    check('24 行模块完成率条形图', mine.bars === 24, `实际 ${mine.bars}`)
+    check(`${MATH_MODULE_COUNT} 行模块完成率条形图`, mine.bars === MATH_MODULE_COUNT, `实际 ${mine.bars}`)
     check('数据管理入口齐全', ['导出 JSON', '导入 JSON', '重置所有进度'].every((label) => mine.text.includes(label)))
     check(
       '设置项齐全（确认跳转 / 返回提醒 / 主题 / 已学排后 / 自动检查更新）',
@@ -400,7 +417,7 @@ async function main() {
       `selected=${calendarPanel.selected} records=${calendarPanel.records}`,
     )
     check('内容更新相关入口齐全', mine.text.includes('检查内容更新') && mine.text.includes('内容更新源'))
-    check('数据版本信息可见', /v3|数据版本/.test(mine.text))
+    check('数据版本信息可见', /v4|数据版本/.test(mine.text))
     check('我的页无横向滚动', mine.noHScroll)
 
     // 主题切换
@@ -430,8 +447,8 @@ async function main() {
       `done=${Object.keys(afterReset?.done ?? {}).length}`,
     )
 
-    /* ---------------- 11. 194 张卡片一个不少 ---------------- */
-    section('11) 194 个知识点卡片完整性')
+    /* ---------------- 11. 数学知识点卡片一个不少 ---------------- */
+    section(`11) ${KP_COUNT} 个知识点卡片完整性`)
     await cdp.evaluate(`document.querySelectorAll('.tabbar__item')[0]?.click(); true`)
     await sleep(600)
     await cdp.evaluate(`(() => {
@@ -446,7 +463,7 @@ async function main() {
     })()`)
     await sleep(900)
     const allCards = await cdp.evaluate(`document.querySelectorAll('.cp-card').length`)
-    check('展开全部模块后卡片总数 = 194', allCards === 194, `实际 ${allCards}`)
+    check(`展开全部模块后卡片总数 = ${KP_COUNT}`, allCards === KP_COUNT, `实际 ${allCards}`)
 
     /* ---------------- 12. v2 新功能 ---------------- */
     section('12) v2 新功能（发布时间 / 已学排后 / 学习时间表 / 内容更新 / B站诊断）')
@@ -741,7 +758,7 @@ async function main() {
     }))()`)
     check(
       '全部完成后刷新默认全部收起',
-      allDoneView.modules === 24 && allDoneView.open === 0 && allDoneView.cards === 0,
+      allDoneView.modules === MATH_MODULE_COUNT && allDoneView.open === 0 && allDoneView.cards === 0,
       `modules=${allDoneView.modules} open=${allDoneView.open} cards=${allDoneView.cards}`,
     )
     check(
@@ -788,10 +805,10 @@ async function main() {
       migrated.keys.join(','),
     )
     check(
-      '旧数据默认选中数学，科目切换显示数学/物理',
+      '旧数据默认选中数学，科目切换显示数学/物理/语文',
       migrated.active === 'math' &&
         migrated.selected === '数学' &&
-        JSON.stringify(migrated.tabs) === JSON.stringify(['数学', '物理']),
+        JSON.stringify(migrated.tabs) === JSON.stringify(['数学', '物理', '语文']),
       `active=${migrated.active} selected=${migrated.selected} tabs=${migrated.tabs.join('/')}`,
     )
     check(
@@ -806,8 +823,8 @@ async function main() {
       `document.querySelector('.k-hero')?.innerText ?? ''`,
     )
     check(
-      '迁移后知识体系仍显示 1/194',
-      migratedKnowledgeHero.includes('已完成 1 / 194'),
+      `迁移后知识体系仍显示 1/${KP_COUNT}`,
+      migratedKnowledgeHero.includes(`已完成 1 / ${KP_COUNT}`),
       migratedKnowledgeHero.replace(/\s+/g, ' ').slice(0, 50),
     )
     await cdp.evaluate(`document.querySelectorAll('.tabbar__item')[0]?.click(); true`)
@@ -892,8 +909,8 @@ async function main() {
       physicsDone.keys.join(','),
     )
     check(
-      '物理模块进度变为 1/15，课程页无总进度卡',
-      physicsDone.moduleCount.includes('1/15') && !physicsDone.hasHero,
+      '物理模块进度变为 1/模块内条数，课程页无总进度卡',
+      physicsDone.moduleCount.includes(`1/${PHYSICS_FIRST_MODULE.items.length}`) && !physicsDone.hasHero,
       `count=${physicsDone.moduleCount} hero=${physicsDone.hasHero}`,
     )
 
@@ -928,6 +945,97 @@ async function main() {
         backToMath.continueHint.includes('初高衔接'),
       `${backToMath.modules} 模块 / hero=${backToMath.hasHero} / ${backToMath.continueHint}`,
     )
+
+    // 语文科目：一个科目下两位老师（茉莉老师 / 叁月聚粮）
+    await cdp.evaluate(
+      `[...document.querySelectorAll('.cp-subject .segmented__item')].find((btn) => btn.textContent?.trim() === '语文')?.click(); true`,
+    )
+    await sleep(800)
+    const chineseMoliView = await cdp.evaluate(`(() => {
+      const state = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}) || '{}')
+      const teacherTabs = [...document.querySelectorAll('.cp-subject .segmented--sm .segmented__item')]
+      return {
+        subtitle: document.querySelector('.page-subtitle')?.textContent ?? '',
+        modules: document.querySelectorAll('.cp-module').length,
+        teacherTabs: teacherTabs.map((btn) => btn.textContent?.trim() ?? ''),
+        selectedTeacher: teacherTabs.find((btn) => btn.getAttribute('aria-selected') === 'true')?.textContent?.trim() ?? '',
+        activeSubject: state.settings?.activeSubject,
+        activeCourse: state.settings?.activeCourses?.chinese ?? '',
+      }
+    })()`)
+    check(
+      '语文：默认茉莉老师，老师切换显示 茉莉老师/叁月聚粮',
+      chineseMoliView.subtitle.includes('茉莉老师') &&
+        chineseMoliView.subtitle.includes('高中语文') &&
+        chineseMoliView.subtitle.includes(`${MOLI_KP_COUNT} 个知识点`) &&
+        chineseMoliView.modules === MOLI_MODULE_COUNT &&
+        JSON.stringify(chineseMoliView.teacherTabs) === JSON.stringify(['茉莉老师', '叁月聚粮']) &&
+        chineseMoliView.selectedTeacher === '茉莉老师' &&
+        chineseMoliView.activeSubject === 'chinese' &&
+        (chineseMoliView.activeCourse === '' || chineseMoliView.activeCourse === 'moli'),
+      `modules=${chineseMoliView.modules} teachers=${chineseMoliView.teacherTabs.join('/')} active=${chineseMoliView.activeSubject}/${chineseMoliView.activeCourse}`,
+    )
+
+    // 语文独立 BV：不带 page 参数，pending key 带 chinese: 前缀
+    await cdp.evaluate(`(() => {
+      window.__opened = []
+      window.open = (url) => { window.__opened.push(url); return null }
+      document.querySelector('.cp-module .cp-card')?.click()
+      return true
+    })()`)
+    await sleep(550)
+    const chineseJump = await cdp.evaluate(`(() => {
+      const state = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}) || '{}')
+      return { opened: window.__opened ?? [], pending: state.pending ?? null }
+    })()`)
+    check(
+      '语文独立BV跳转：网页版不带 p 参数，pending 用 chinese: 前缀',
+      chineseJump.opened.length === 1 &&
+        chineseJump.opened[0] === `https://www.bilibili.com/video/${MOLI_FIRST_ITEM.bvid}` &&
+        chineseJump.pending?.key === `chinese:s:${MOLI_FIRST_ITEM.bvid}`,
+      `${chineseJump.opened[0] ?? ''} pending=${JSON.stringify(chineseJump.pending)}`,
+    )
+
+    await cdp.evaluate(
+      `[...document.querySelectorAll('.cp-subject .segmented--sm .segmented__item')].find((btn) => btn.textContent?.trim() === '叁月聚粮')?.click(); true`,
+    )
+    await sleep(800)
+    const chineseSanyueView = await cdp.evaluate(`(() => {
+      const state = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}) || '{}')
+      return {
+        subtitle: document.querySelector('.page-subtitle')?.textContent ?? '',
+        modules: document.querySelectorAll('.cp-module').length,
+        activeCourse: state.settings?.activeCourses?.chinese ?? '',
+        hasTopicTab: Boolean(document.querySelector('.cp-seg .segmented__item')),
+      }
+    })()`)
+    check(
+      '切到叁月聚粮：11 个模块 / 191 知识点，activeCourses 记住选择',
+      chineseSanyueView.subtitle.includes('叁月聚粮') &&
+        chineseSanyueView.subtitle.includes(`${SANYUE_KP_COUNT} 个知识点`) &&
+        chineseSanyueView.modules === SANYUE_MODULE_COUNT &&
+        chineseSanyueView.activeCourse === 'sanyue',
+      `modules=${chineseSanyueView.modules} active=${chineseSanyueView.activeCourse} ${chineseSanyueView.subtitle.replace(/\s+/g, ' ').slice(0, 50)}`,
+    )
+    check('叁月聚粮有专题合集，显示系统课/专题课切换', chineseSanyueView.hasTopicTab)
+
+    await cdp.evaluate(`document.querySelectorAll('.cp-seg .segmented__item')[1]?.click(); true`)
+    await sleep(650)
+    const chineseTopics = await cdp.evaluate(`(() => ({
+      tabs: document.querySelectorAll('.cp-tab').length,
+      cards: document.querySelectorAll('.cp-card').length,
+    }))()`)
+    check(
+      '语文专题课：高考冲刺100讲 1 个合集 / 28 条视频',
+      chineseTopics.tabs === SANYUE.topics.length &&
+        chineseTopics.cards === SANYUE_TOPIC.videos.length,
+      `${chineseTopics.tabs} 合集 / ${chineseTopics.cards} 卡片`,
+    )
+
+    await cdp.evaluate(
+      `[...document.querySelectorAll('.cp-subject .segmented__item')].find((btn) => btn.textContent?.trim() === '数学')?.click(); true`,
+    )
+    await sleep(700)
 
     // 跨科目搜索：数学页面也能搜到物理知识点
     await cdp.evaluate(`document.querySelector('.page-head .icon-btn')?.click(); true`)
@@ -1022,7 +1130,7 @@ async function main() {
       tablet.columns === 3,
       `columns=${tablet.columns}`,
     )
-    check('平板横屏仍显示数理复习课程页', tablet.title === '数理复习', tablet.title)
+    check('平板横屏仍显示高中复习课程页', tablet.title === '高中复习', tablet.title)
 
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1280,
@@ -1072,6 +1180,9 @@ async function main() {
 
     /* ---------------- 13. PWA ---------------- */
     section('13) PWA（manifest / Service Worker / 离线打开）')
+    if (SKIP_PWA) {
+      console.log('  - 已跳过：本次构建用 VITE_DISABLE_PWA=1 禁用了 PWA（SKIP_PWA=1）')
+    } else {
     const pwa = await cdp.evaluate(`(async () => {
       const link = document.querySelector('link[rel="manifest"]')
       const manifest = link ? await fetch(link.href).then((r) => r.json()).catch(() => null) : null
@@ -1119,7 +1230,7 @@ async function main() {
     const offlineText = await cdp.evaluate(`document.body.innerText.slice(0, 160)`)
     check(
       '离线状态仍能打开 App（PWA 离线缓存生效）',
-      offlineLoaded && offlineText.includes('数理复习'),
+      offlineLoaded && offlineText.includes('高中复习'),
       offlineText.replace(/\s+/g, ' ').slice(0, 60),
     )
     await cdp.send('Network.emulateNetworkConditions', {
@@ -1128,6 +1239,8 @@ async function main() {
       downloadThroughput: -1,
       uploadThroughput: -1,
     })
+
+    }
 
     /* ---------------- 14. 运行时零 B站接口请求 / 无 console 报错 ---------------- */
     section('14) 运行时请求与 console 检查')

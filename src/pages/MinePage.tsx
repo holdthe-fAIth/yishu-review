@@ -15,13 +15,14 @@ import {
 import { Segmented, type SegmentedItem } from '../components/Segmented'
 import { Sheet } from '../components/Sheet'
 import { SubjectSwitch } from '../components/SubjectSwitch'
+import { TeacherSwitch } from '../components/TeacherSwitch'
 import { useToast } from '../components/Toast'
 import { APP_VERSION } from '../config'
 import {
   DATA_GENERATED_AT,
   DATA_SOURCE,
   DATA_VERSION,
-  SUBJECT_VIEWS,
+  SUBJECT_SUMMARIES,
   TOTAL_TOPICS,
   TOTAL_TOPIC_VIDEOS,
   getSubject,
@@ -93,7 +94,9 @@ function StudyRecordRow({ record }: { record: StudyRecord }) {
           </i>
           <b>{record.name}</b>
         </span>
-        <span className="m-rec__group">{record.groupName}</span>
+        <span className="m-rec__group">
+          {record.courseName} · {record.groupName}
+        </span>
       </span>
       <span className="m-rec__dur">{record.durationText}</span>
     </li>
@@ -127,7 +130,10 @@ export function MinePage() {
   const { state, settings, updateSettings, replaceState, reset } = useApp()
   const { showToast } = useToast()
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const subject = getSubject(settings.activeSubject)
+  const subject = getSubject(
+    settings.activeSubject,
+    settings.activeCourses[settings.activeSubject],
+  )
 
   /** 待确认覆盖的导入数据（解析成功后才弹 Sheet） */
   const [pendingImport, setPendingImport] = useState<AppState | null>(null)
@@ -495,6 +501,15 @@ export function MinePage() {
           value={subject.info.id}
           onChange={(subjectId) => updateSettings({ activeSubject: subjectId })}
         />
+        <TeacherSwitch
+          courses={subject.courses}
+          value={subject.course.id}
+          onChange={(courseId) =>
+            updateSettings({
+              activeCourses: { ...settings.activeCourses, [subject.info.id]: courseId },
+            })
+          }
+        />
       </div>
       <section className="card m-bars">
         {stats.map((stat) => (
@@ -697,18 +712,19 @@ export function MinePage() {
         <div className="m-about__row">
           <span>数据来源</span>
           <b>
-            {SUBJECT_VIEWS.map(
-              (subjectView) =>
-                `${subjectView.info.up.name}（B站 mid ${subjectView.info.up.mid}）`,
+            {SUBJECT_SUMMARIES.map((summary) =>
+              summary.courses
+                .map((course) => `${course.up.name}（B站 mid ${course.up.mid}）`)
+                .join('、'),
             ).join(' · ')}
           </b>
         </div>
         <div className="m-about__row">
           <span>课程数据</span>
           <b>
-            {SUBJECT_VIEWS.map(
-              (subjectView) =>
-                `${subjectView.info.name} ${subjectView.totalModules} 模块 / ${subjectView.totalKp} 知识点`,
+            {SUBJECT_SUMMARIES.map(
+              (summary) =>
+                `${summary.info.name} ${summary.totalModules} 模块 / ${summary.totalKp} 知识点`,
             ).join(' · ')}
             <br />
             {TOTAL_TOPICS} 个专题合集 / {TOTAL_TOPIC_VIDEOS} 条视频

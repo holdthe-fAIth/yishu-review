@@ -113,19 +113,12 @@ function tagsOf(title) {
 }
 
 function mathSubjectOf(current) {
-  if (Array.isArray(current.subjects)) {
-    const math = current.subjects.find((subject) => subject.id === 'math')
-    if (math) return math
-    throw new Error('当前 courses.json 缺少数学科目')
+  if (!Array.isArray(current.subjects)) {
+    throw new Error('当前 courses.json 不是 v4（缺少 subjects 数组），已中止')
   }
-  // 兼容旧 v2 数据
-  return {
-    id: 'math',
-    name: '数学',
-    up: current.up,
-    systemCourse: current.systemCourse,
-    topics: current.topics,
-  }
+  const math = current.subjects.find((subject) => subject.id === 'math')
+  if (!math?.courses?.length) throw new Error('当前 courses.json 缺少数学科目/课程')
+  return math
 }
 
 async function fetchSeasonsList() {
@@ -257,9 +250,9 @@ async function main() {
   })
 
   const systemItems = modules.flatMap((module) => module.items)
-  const physics = {
-    id: 'physics',
-    name: '物理',
+  const physicsCourse = {
+    id: 'huangfuren',
+    name: '黄夫人',
     up: {
       mid: MID,
       name: '黄夫人',
@@ -275,12 +268,17 @@ async function main() {
     },
     topics,
   }
+  const physics = {
+    id: 'physics',
+    name: '物理',
+    courses: [physicsCourse],
+  }
 
   const extras = (current.subjects ?? []).filter(
     (subject) => subject.id !== 'math' && subject.id !== 'physics',
   )
   const next = {
-    version: 3,
+    version: 4,
     generatedAt: new Date().toISOString(),
     subjects: [math, physics, ...extras],
   }

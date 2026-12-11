@@ -4,6 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // GitHub Pages 等子路径部署：VITE_BASE=/仓库名/ pnpm build
 const base = process.env.VITE_BASE || '/'
+// 本机没有完整 Chromium/网络环境时，设置 VITE_DISABLE_PWA=1 可跳过 PWA service worker 生成，
+// 只用于本地预览/自动化验收；线上构建不要设置这个变量。
+const disablePwa = process.env.VITE_DISABLE_PWA === '1'
 const appBase = base.endsWith('/') ? base : `${base}/`
 const isRoot = appBase === '/'
 // PWA 在子路径部署时用相对 start_url / scope，scope 会落在仓库子路径下
@@ -14,7 +17,7 @@ export default defineConfig({
   base: appBase,
   plugins: [
     react(),
-    VitePWA({
+    ...(disablePwa ? [] : [VitePWA({
       // 手动在 main.tsx 里注册（Capacitor APK 内不注册，浏览器 PWA 内注册）
       injectRegister: null,
       registerType: 'autoUpdate',
@@ -26,10 +29,10 @@ export default defineConfig({
         'icons/maskable-512.png',
       ],
       manifest: {
-        name: '数理复习 · 高中数学 + 高中物理',
-        short_name: '数理复习',
+        name: '高中复习 · 数学 + 物理 + 语文',
+        short_name: '高中复习',
         description:
-          '数理复习：一数与黄夫人的高中数学/高中物理视频知识体系与复习打勾进度本，点知识点直接跳 B站 App，看完回来一键打勾。',
+          '高中复习：一数数学 + 黄夫人物理 + 茉莉老师/叁月聚粮语文的视频知识体系与复习打勾进度本，点知识点直接跳 B站 App，看完回来一键打勾。',
         lang: 'zh-CN',
         theme_color: '#FB7299',
         background_color: '#F6F7F8',
@@ -61,7 +64,7 @@ export default defineConfig({
           },
         ],
       },
-    }),
+    })]),
   ],
   // 允许通过局域网 IP / 临时内网穿透域名访问，方便手机真机安装 PWA
   server: {

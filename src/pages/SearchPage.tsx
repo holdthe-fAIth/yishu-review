@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ALL_SYSTEM_ITEMS,
   ALL_TOPIC_VIDEOS,
+  COURSE_VIEW_BY_KEY,
   TOTAL_KP,
   TOTAL_TOPIC_VIDEOS,
-  getSubject,
   moduleChar,
   moduleColor,
   topicGradient,
@@ -64,13 +64,15 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
       (item) =>
         item.name.toLowerCase().includes(keyword) ||
         item.moduleName.toLowerCase().includes(keyword) ||
-        item.subjectName.toLowerCase().includes(keyword),
+        item.subjectName.toLowerCase().includes(keyword) ||
+        item.courseName.toLowerCase().includes(keyword),
     ).map((item) => ({ kind: 'system', item }))
     const topicResults: SearchResult[] = ALL_TOPIC_VIDEOS.filter(
       (video) =>
         video.title.toLowerCase().includes(keyword) ||
         video.topicTitle.toLowerCase().includes(keyword) ||
-        video.subjectName.toLowerCase().includes(keyword),
+        video.subjectName.toLowerCase().includes(keyword) ||
+        video.courseName.toLowerCase().includes(keyword),
     ).map((video) => ({ kind: 'topic', video }))
 
     let merged = [...systemResults, ...topicResults]
@@ -186,7 +188,9 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
                       <div className="search-result__info">
                         <div className="search-result__title">{item.name}</div>
                         <div className="search-result__meta">
-                          <span>{item.subjectName} · {item.moduleName}</span>
+                          <span>
+                            {item.subjectName} · {item.courseName} · {item.moduleName}
+                          </span>
                           {item.no ? <span>第 {item.no} 讲</span> : null}
                           <LevelTag level={item.level} difficulty={item.difficulty} />
                         </div>
@@ -203,9 +207,11 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
               }
 
               const { video } = result
-              const topicIndex = getSubject(video.subjectId).topics.findIndex(
-                (topic) => topic.seasonId === video.seasonId,
-              )
+              // 按 `${subjectId}:${courseId}` 反查课程视图，取合集原始下标决定主题色
+              const topicIndex =
+                COURSE_VIEW_BY_KEY.get(
+                  `${video.subjectId}:${video.courseId}`,
+                )?.topics.findIndex((topic) => topic.seasonId === video.seasonId) ?? -1
               const gradient = topicGradient(Math.max(0, topicIndex))
               return (
                 <li key={`t-${video.key}`} className="search-result">
@@ -231,7 +237,9 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
                     <div className="search-result__info">
                       <div className="search-result__title">{video.title}</div>
                       <div className="search-result__meta">
-                        <span>{video.subjectName} · 专题 · {video.topicTitle}</span>
+                        <span>
+                          {video.subjectName} · {video.courseName} · 专题 · {video.topicTitle}
+                        </span>
                       </div>
                     </div>
                   </button>

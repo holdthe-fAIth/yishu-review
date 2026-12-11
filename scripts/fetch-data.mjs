@@ -98,17 +98,17 @@ async function fetchSeasonVideos(seasonId) {
 async function main() {
   console.log('读取现有 courses.json（保留人工整理的模块分组）...')
   const current = JSON.parse(readFileSync(join(root, 'data', 'courses.json'), 'utf8'))
-  const math =
-    current.subjects?.find((subject) => subject.id === 'math') ??
-    {
-      id: 'math',
-      name: '数学',
-      up: current.up,
-      systemCourse: current.systemCourse,
-      topics: current.topics,
-    }
-  const physics = current.subjects?.find((subject) => subject.id === 'physics')
-  if (!math?.systemCourse?.modules) throw new Error('现有数据缺少数学系统课，已中止')
+  // v4 结构：subjects[].courses[]。数学科目下第一套课程 = 一数（yishu）
+  const mathSubject = Array.isArray(current.subjects)
+    ? current.subjects.find((subject) => subject.id === 'math')
+    : undefined
+  const math = mathSubject?.courses?.[0]
+  if (!math?.systemCourse?.modules) {
+    throw new Error('现有数据缺少数学系统课（需要 v4 courses[] 结构），已中止')
+  }
+  const physics = Array.isArray(current.subjects)
+    ? current.subjects.find((subject) => subject.id === 'physics')
+    : undefined
 
   console.log('抓取系统课分P列表...')
   const view = await api(`https://api.bilibili.com/x/web-interface/view?bvid=${SYSTEM_BVID}`)
@@ -213,9 +213,9 @@ async function main() {
   }
   if (seriesChecked > 0) console.log(`  已识别 ${seriesChecked} 个多P合集视频（显示为「N 讲」）`)
 
-  const mathSubject = {
-    id: 'math',
-    name: math.name ?? '数学',
+  const mathCourse = {
+    id: math.id ?? 'yishu',
+    name: math.name ?? '一数',
     up: math.up ?? {
       mid: MID,
       name: '一数',
@@ -232,13 +232,18 @@ async function main() {
     },
     topics,
   }
+  const mathSubjectOut = {
+    id: 'math',
+    name: mathSubject?.name ?? '数学',
+    courses: [mathCourse],
+  }
   const extras = (current.subjects ?? []).filter(
     (subject) => subject.id !== 'math' && subject.id !== 'physics',
   )
   const next = {
-    version: 3,
+    version: 4,
     generatedAt: new Date().toISOString(),
-    subjects: [mathSubject, ...(physics ? [physics] : []), ...extras],
+    subjects: [mathSubjectOut, ...(physics ? [physics] : []), ...extras],
   }
 
   mkdirSync(join(root, 'public', 'data'), { recursive: true })

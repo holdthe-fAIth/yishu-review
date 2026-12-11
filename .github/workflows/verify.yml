@@ -39,5 +39,11 @@ jobs:
       - name: Verify course data
         run: pnpm verify:data
 
+      - name: Verify Chinese subject data (raw → subject 交叉核对)
+        run: pnpm verify:chinese
+
+      - name: Verify jump links (Node < 22.18 自动跳过)
+        run: pnpm verify:jump
+
       - name: Build PWA
         run: pnpm build

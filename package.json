@@ -1,15 +1,15 @@
 {
   "name": "yishu-review",
   "private": true,
-  "version": "3.1.0",
+  "version": "4.0.0",
   "license": "MIT",
   "type": "module",
-  "description": "数理复习 · 高中数学 + 高中物理目录型进度本（点知识点跳 B站 App，看完回来一键打勾；支持学习日历、内容更新、发布时间提示）",
+  "description": "高中复习 · 数学/物理/语文目录型进度本：一数数学、黄夫人物理、茉莉老师/叁月聚粮语文（点知识点跳 B站 App，看完回来一键打勾；支持学习日历、内容更新、发布时间提示）",
   "scripts": {
     "dev": "node scripts/copy-data.mjs && vite",
     "build": "node scripts/copy-data.mjs && tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "check": "node scripts/copy-data.mjs && tsc --noEmit && node scripts/verify-data.mjs && vite build",
+    "check": "node scripts/copy-data.mjs && tsc --noEmit && node scripts/verify-data.mjs && node scripts/verify-jump.mjs && node scripts/verify-chinese.mjs && vite build",
     "preview": "vite preview",
     "fetch:data": "node scripts/fetch-data.mjs",
     "fetch:physics": "node scripts/fetch-physics.mjs",
@@ -18,7 +18,11 @@
     "verify:data": "node scripts/verify-data.mjs",
     "verify:ui": "node scripts/e2e-check.mjs",
     "screenshot": "node scripts/screenshot.mjs",
-    "build:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1"
+    "build:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1",
+    "fetch:chinese": "node scripts/fetch-chinese.mjs",
+    "build:chinese": "node scripts/build-chinese-subject.mjs",
+    "verify:chinese": "node scripts/verify-chinese.mjs",
+    "verify:jump": "node scripts/verify-jump.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.3",

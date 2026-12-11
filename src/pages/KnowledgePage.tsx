@@ -4,6 +4,7 @@ import { CheckIcon, ChevronDownIcon, ClockIcon } from '../components/Icons'
 import { normalizeLevel } from '../components/LevelTag'
 import { ProgressRing } from '../components/ProgressRing'
 import { SubjectSwitch } from '../components/SubjectSwitch'
+import { TeacherSwitch } from '../components/TeacherSwitch'
 import {
   DATA_GENERATED_AT,
   getSubject,
@@ -36,7 +37,10 @@ interface ChipRow extends FlatSystemItem {
 export function KnowledgePage() {
   const { state, settings, updateSettings } = useApp()
   const { play } = useJump()
-  const subject = getSubject(settings.activeSubject)
+  const subject = getSubject(
+    settings.activeSubject,
+    settings.activeCourses[settings.activeSubject],
+  )
 
   const progress = useMemo(
     () => totalSystemProgress(subject, state.done),
@@ -100,6 +104,12 @@ export function KnowledgePage() {
     updateSettings({ activeSubject: subjectId })
   }
 
+  function handleTeacherChange(courseId: string) {
+    updateSettings({
+      activeCourses: { ...settings.activeCourses, [subject.info.id]: courseId },
+    })
+  }
+
   /** 点 chip 直接深链跳 B站对应分P/视频（打勾在 course 页卡片热区 / 返回浮条） */
   function jumpToItem(moduleName: string, item: FlatSystemItem) {
     play({
@@ -118,7 +128,7 @@ export function KnowledgePage() {
         <div>
           <h1 className="page-title">知识体系</h1>
           <p className="page-subtitle">
-            {subject.info.up.name} · {subject.totalModules} 个模块 · {subject.totalKp}{' '}
+            {subject.course.up.name} · {subject.totalModules} 个模块 · {subject.totalKp}{' '}
             个知识点 · 内容更新于 {DATA_GENERATED_AT.slice(0, 10)}
           </p>
         </div>
@@ -126,6 +136,11 @@ export function KnowledgePage() {
 
       <div className="k-subject">
         <SubjectSwitch value={subject.info.id} onChange={handleSubjectChange} />
+        <TeacherSwitch
+          courses={subject.courses}
+          value={subject.course.id}
+          onChange={handleTeacherChange}
+        />
       </div>
 
       <section className="card k-hero">

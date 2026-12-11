@@ -1,0 +1,2784 @@
+{
+ "id": "chinese",
+ "name": "语文",
+ "courses": [
+  {
+   "id": "moli",
+   "name": "茉莉老师",
+   "up": {
+    "mid": 3632310847014973,
+    "name": "茉莉老师讲语文",
+    "space": "https://space.bilibili.com/3632310847014973"
+   },
+   "systemCourse": {
+    "id": "moli",
+    "title": "茉莉老师 · 高中语文",
+    "subtitle": "作文素材 · 写作技法 · 全题型应试 · 44 个知识点",
+    "kpCount": 44,
+    "durationMin": 305,
+    "modules": [
+     {
+      "id": "moli-01",
+      "name": "文学意象与名句素材",
+      "count": 12,
+      "durationMin": 71,
+      "items": [
+       {
+        "bvid": "BV1smNd6jEXu",
+        "no": 1,
+        "name": "一座巴别塔，让你的作文疯狂长出思想的血肉",
+        "difficulty": "",
+        "level": "",
+        "duration": 399,
+        "durationText": "06:39",
+        "pubdate": 1784368800
+       },
+       {
+        "bvid": "BV126ga6hEdG",
+        "no": 2,
+        "name": "奥德赛啊，你才是高考作文的隐藏外挂....",
+        "difficulty": "",
+        "level": "",
+        "duration": 355,
+        "durationText": "05:55",
+        "pubdate": 1784885592
+       },
+       {
+        "bvid": "BV1ydgP6mE6C",
+        "no": 3,
+        "name": "世界树：从游戏神设定，到作文高分密码",
+        "difficulty": "",
+        "level": "",
+        "duration": 330,
+        "durationText": "05:30",
+        "pubdate": 1786698486
+       },
+       {
+        "bvid": "BV16oaw69EK2",
+        "no": 4,
+        "name": "历史十大BE美学素材，让作文长出千年回响",
+        "difficulty": "",
+        "level": "",
+        "duration": 513,
+        "durationText": "08:33",
+        "pubdate": 1790243369
+       },
+       {
+        "bvid": "BV1uaJ96SETg",
+        "no": 5,
+        "name": "普罗米修斯：最适合写进高考作文里的西方神话素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 337,
+        "durationText": "05:37",
+        "pubdate": 1792143000
+       },
+       {
+        "bvid": "BV1knnm6dER7",
+        "no": 6,
+        "name": "3个诺奖文学素材，教你写出高分思辨作文",
+        "difficulty": "",
+        "level": "",
+        "duration": 349,
+        "durationText": "05:49",
+        "pubdate": 1792660296
+       },
+       {
+        "bvid": "BV1mqnt6VEJb",
+        "no": 7,
+        "name": "用三场跨越百年的雪，写遍所有高分作文",
+        "difficulty": "",
+        "level": "",
+        "duration": 289,
+        "durationText": "04:49",
+        "pubdate": 1792833840
+       },
+       {
+        "bvid": "BV1Hhsd6dEij",
+        "no": 8,
+        "name": "一只哈基米，写透高考作文的三大思辨母题｜薛定谔的猫",
+        "difficulty": "",
+        "level": "",
+        "duration": 348,
+        "durationText": "05:48",
+        "pubdate": 1793352000
+       },
+       {
+        "bvid": "BV1KVxv6rEP2",
+        "no": 9,
+        "name": "有些反面素材，天生就是高分作文的绝佳论据｜阿Q",
+        "difficulty": "",
+        "level": "",
+        "duration": 306,
+        "durationText": "05:06",
+        "pubdate": 1793438700
+       },
+       {
+        "bvid": "BV1xFWq63ExB",
+        "no": 10,
+        "name": "用文学史上最著名的三场雨，写遍高分作文",
+        "difficulty": "",
+        "level": "",
+        "duration": 307,
+        "durationText": "05:07",
+        "pubdate": 1794563417
+       },
+       {
+        "bvid": "BV1oasb6gEk4",
+        "no": 11,
+        "name": "以少女之名，重写英雄主义｜作文里的顶级生命力素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 364,
+        "durationText": "06:04",
+        "pubdate": 1795166400
+       },
+       {
+        "bvid": "BV15BkkziEUt",
+        "no": 12,
+        "name": "用文学史上最动人的三滴眼泪，写出高分作文灵魂",
+        "difficulty": "",
+        "level": "",
+        "duration": 336,
+        "durationText": "05:36",
+        "pubdate": 1796290800
+       }
+      ]
+     },
+     {
+      "id": "moli-02",
+      "name": "人物素材精选",
+      "count": 13,
+      "durationMin": 75,
+      "items": [
+       {
+        "bvid": "BV1f1756SEtc",
+        "no": 1,
+        "name": "爱惨了！出卷人宠到极点的白月光作文素材 | 李商隐",
+        "difficulty": "",
+        "level": "",
+        "duration": 475,
+        "durationText": "07:55",
+        "pubdate": 1782468236
+       },
+       {
+        "bvid": "BV1qwTx6pEdS",
+        "no": 2,
+        "name": "烂大街？不，他是课内最强！阅卷人无法拒绝的满分素材｜苏轼",
+        "difficulty": "",
+        "level": "",
+        "duration": 409,
+        "durationText": "06:49",
+        "pubdate": 1783072800
+       },
+       {
+        "bvid": "BV1aYTs6GEPB",
+        "no": 3,
+        "name": "核弹级高频素材！一个人撑起半个高考作文题库｜司马迁",
+        "difficulty": "",
+        "level": "",
+        "duration": 299,
+        "durationText": "04:59",
+        "pubdate": 1783159200
+       },
+       {
+        "bvid": "BV1YnN76nEQX",
+        "no": 4,
+        "name": "杀疯高分作文的女性力量！大观园里最硬的反骨｜林黛玉",
+        "difficulty": "",
+        "level": "",
+        "duration": 370,
+        "durationText": "06:10",
+        "pubdate": 1783674449
+       },
+       {
+        "bvid": "BV11uKn6EE6p",
+        "no": 5,
+        "name": "作文素材届真·清醒大女主！49岁告夫离婚手撕渣男｜李清照",
+        "difficulty": "",
+        "level": "",
+        "duration": 411,
+        "durationText": "06:51",
+        "pubdate": 1784282016
+       },
+       {
+        "bvid": "BV1wL3M6sE5v",
+        "no": 6,
+        "name": "如何写出真正有锋芒的高分作文，从最熟悉的鲁迅说起……",
+        "difficulty": "",
+        "level": "",
+        "duration": 433,
+        "durationText": "07:13",
+        "pubdate": 1784970098
+       },
+       {
+        "bvid": "BV1n5Mk6GEzW",
+        "no": 7,
+        "name": "核弹级体育人物素材！不是谁的搭档，是自己的女主角｜孙颖莎",
+        "difficulty": "",
+        "level": "",
+        "duration": 287,
+        "durationText": "04:47",
+        "pubdate": 1785922200
+       },
+       {
+        "bvid": "BV1ve8q66Es7",
+        "no": 8,
+        "name": "一支笔从峡谷杀到考场：上官婉儿这个作文素材真的太能打了",
+        "difficulty": "",
+        "level": "",
+        "duration": 310,
+        "durationText": "05:10",
+        "pubdate": 1787304089
+       },
+       {
+        "bvid": "BV1o6tJ69E7t",
+        "no": 9,
+        "name": "一个大明首辅，写透半个高考思辨题库｜张居正",
+        "difficulty": "",
+        "level": "",
+        "duration": 301,
+        "durationText": "05:01",
+        "pubdate": 1788341264
+       },
+       {
+        "bvid": "BV1hPY56kEdN",
+        "no": 10,
+        "name": "不是摆烂文学，是高分作文里的清醒解药｜卡夫卡",
+        "difficulty": "",
+        "level": "",
+        "duration": 295,
+        "durationText": "04:55",
+        "pubdate": 1789119600
+       },
+       {
+        "bvid": "BV1zdaR6KEAp",
+        "no": 11,
+        "name": "简·爱：不漂亮、不富有、不讨好，她凭什么成为顶级作文素材？",
+        "difficulty": "",
+        "level": "",
+        "duration": 331,
+        "durationText": "05:31",
+        "pubdate": 1790933640
+       },
+       {
+        "bvid": "BV1Ew4B66Ekv",
+        "no": 12,
+        "name": "迷人又帅气的老祖宗，一出场就是高分作文的帝王级素材｜秦始皇",
+        "difficulty": "",
+        "level": "",
+        "duration": 263,
+        "durationText": "04:23",
+        "pubdate": 1793957458
+       },
+       {
+        "bvid": "BV1CMyUzTE6z",
+        "no": 13,
+        "name": "从白马少年到洛水惊鸿，写尽高分作文的赤诚与风骨｜曹植",
+        "difficulty": "",
+        "level": "",
+        "duration": 344,
+        "durationText": "05:44",
+        "pubdate": 1795685988
+       }
+      ]
+     },
+     {
+      "id": "moli-03",
+      "name": "热点素材与考前盘点",
+      "count": 6,
+      "durationMin": 38,
+      "items": [
+       {
+        "bvid": "BV1Q4qZB6EHj",
+        "no": 1,
+        "name": "【期末急救】2025全年热点作文素材大盘点！",
+        "difficulty": "",
+        "level": "",
+        "duration": 634,
+        "durationText": "10:34",
+        "pubdate": 1766139033
+       },
+       {
+        "bvid": "BV1xUkKBAEqu",
+        "no": 2,
+        "name": "高中生狂喜！2026开年热点作文素材“哭哭马”，终于有人讲怎么用了",
+        "difficulty": "",
+        "level": "",
+        "duration": 193,
+        "durationText": "03:13",
+        "pubdate": 1768557600
+       },
+       {
+        "bvid": "BV1u8c7zSEys",
+        "no": 3,
+        "name": "1月热点素材速递！妈妈再也不用担心我高考作文没素材写啦！",
+        "difficulty": "",
+        "level": "",
+        "duration": 180,
+        "durationText": "03:00",
+        "pubdate": 1771380000
+       },
+       {
+        "bvid": "BV1hyGt6FE5v",
+        "no": 4,
+        "name": "2026高考作文5大押题方向×10个热点素材！",
+        "difficulty": "",
+        "level": "",
+        "duration": 447,
+        "durationText": "07:27",
+        "pubdate": 1780048800
+       },
+       {
+        "bvid": "BV1ygGA6jEdw",
+        "no": 5,
+        "name": "7月王炸作文素材｜用王虹这个热点人物，写遍成长类高考作文！",
+        "difficulty": "",
+        "level": "",
+        "duration": 336,
+        "durationText": "05:36",
+        "pubdate": 1785491400
+       },
+       {
+        "bvid": "BV1ZoaR6vEok",
+        "no": 6,
+        "name": "国庆王炸素材合集：一套能写家国/青年/时代的满分人物库",
+        "difficulty": "",
+        "level": "",
+        "duration": 460,
+        "durationText": "07:40",
+        "pubdate": 1790845500
+       }
+      ]
+     },
+     {
+      "id": "moli-04",
+      "name": "写作技法精讲",
+      "count": 5,
+      "durationMin": 26,
+      "items": [
+       {
+        "bvid": "BV1KFe26bEKu",
+        "no": 1,
+        "name": "【月考急救】你的作文缺的不是文采，是画面",
+        "difficulty": "",
+        "level": "",
+        "duration": 246,
+        "durationText": "04:06",
+        "pubdate": 1789723800
+       },
+       {
+        "bvid": "BV1kxe16QEHj",
+        "no": 2,
+        "name": "【月考必备】一套让作文告别素材堆砌的高级写法：物象论证",
+        "difficulty": "",
+        "level": "",
+        "duration": 243,
+        "durationText": "04:03",
+        "pubdate": 1789809600
+       },
+       {
+        "bvid": "BV1qAp36JE8w",
+        "no": 3,
+        "name": "高考作文开头到底怎么写？4种万能结构覆盖所有主题",
+        "difficulty": "",
+        "level": "",
+        "duration": 295,
+        "durationText": "04:55",
+        "pubdate": 1791626998
+       },
+       {
+        "bvid": "BV1p54t6DEn9",
+        "no": 4,
+        "name": "⚡️高 中 作 文 公 式 化 打 法⚡️",
+        "difficulty": "",
+        "level": "",
+        "duration": 375,
+        "durationText": "06:15",
+        "pubdate": 1793870400
+       },
+       {
+        "bvid": "BV15R1xzhExo",
+        "no": 5,
+        "name": "《阿房宫赋》隐藏用法：四步写出55+作文的思辨深度",
+        "difficulty": "",
+        "level": "",
+        "duration": 413,
+        "durationText": "06:53",
+        "pubdate": 1795857480
+       }
+      ]
+     },
+     {
+      "id": "moli-05",
+      "name": "全题型应试技巧",
+      "count": 8,
+      "durationMin": 95,
+      "items": [
+       {
+        "bvid": "BV1K8jJ6GEsM",
+        "no": 1,
+        "name": "我押中了全国II卷作文题！一模一样！附最佳立意拆解！",
+        "difficulty": "",
+        "level": "",
+        "duration": 355,
+        "durationText": "05:55",
+        "pubdate": 1781949136
+       },
+       {
+        "bvid": "BV1gWuh6hEWa",
+        "no": 2,
+        "name": "失去童真是遗憾还是必然？一条视频讲透审题、立意和素材迁移",
+        "difficulty": "",
+        "level": "",
+        "duration": 543,
+        "durationText": "09:03",
+        "pubdate": 1786102688
+       },
+       {
+        "bvid": "BV1Td8X66E6f",
+        "no": 3,
+        "name": "约会三大圣地：水族馆，摩天轮，高中语文",
+        "difficulty": "",
+        "level": "",
+        "duration": 542,
+        "durationText": "09:02",
+        "pubdate": 1787737130
+       },
+       {
+        "bvid": "BV11etA69Exr",
+        "no": 4,
+        "name": "【开学考必看】高中语文“信息类文本”顶级答题模版，考场直接照着用！",
+        "difficulty": "",
+        "level": "",
+        "duration": 972,
+        "durationText": "16:12",
+        "pubdate": 1787911593
+       },
+       {
+        "bvid": "BV1dEtz66E8E",
+        "no": 5,
+        "name": "【一轮复习】高中语文“文学类文本”满分答题神技，全都在这里了！",
+        "difficulty": "",
+        "level": "",
+        "duration": 1029,
+        "durationText": "17:09",
+        "pubdate": 1788512700
+       },
+       {
+        "bvid": "BV1U7YE6JEk2",
+        "no": 6,
+        "name": "【一轮复习】学校老师不教的文言文全题型满分邪招！",
+        "difficulty": "",
+        "level": "",
+        "duration": 962,
+        "durationText": "16:02",
+        "pubdate": 1789205880
+       },
+       {
+        "bvid": "BV17jWq68EZg",
+        "no": 7,
+        "name": "满分答题步骤直接套，五步通杀所有诗歌鉴赏！",
+        "difficulty": "",
+        "level": "",
+        "duration": 790,
+        "durationText": "13:10",
+        "pubdate": 1794648000
+       },
+       {
+        "bvid": "BV1VsyWzJECG",
+        "no": 8,
+        "name": "【高中语文】三个字，让阅卷老师给我的赏析题打满分",
+        "difficulty": "",
+        "level": "",
+        "duration": 535,
+        "durationText": "08:55",
+        "pubdate": 1795253400
+       }
+      ]
+     }
+    ]
+   },
+   "topics": []
+  },
+  {
+   "id": "sanyue",
+   "name": "叁月聚粮",
+   "up": {
+    "mid": 470040839,
+    "name": "叁月聚粮",
+    "space": "https://space.bilibili.com/470040839"
+   },
+   "systemCourse": {
+    "id": "sanyue",
+    "title": "叁月聚粮 · 高中作文",
+    "subtitle": "矛盾二分法 · 人物与句模素材 · 高考冲刺 · 191 个知识点",
+    "kpCount": 191,
+    "durationMin": 2607,
+    "modules": [
+     {
+      "id": "sanyue-01",
+      "name": "审题立意与思辨",
+      "count": 15,
+      "durationMin": 144,
+      "items": [
+       {
+        "bvid": "BV1iY4y1o7TG",
+        "no": 1,
+        "name": "材料啥都看不懂，作文次次满分",
+        "difficulty": "",
+        "level": "",
+        "duration": 458,
+        "durationText": "07:38",
+        "pubdate": 1674568320
+       },
+       {
+        "bvid": "BV1Q3411X7Ed",
+        "no": 2,
+        "name": "一看就会！473秒无痛逆袭高考作文55+",
+        "difficulty": "",
+        "level": "",
+        "duration": 473,
+        "durationText": "07:53",
+        "pubdate": 1674817731
+       },
+       {
+        "bvid": "BV14Y411D75F",
+        "no": 3,
+        "name": "这个视频，让你新学期作文怒涨10分。",
+        "difficulty": "",
+        "level": "",
+        "duration": 565,
+        "durationText": "09:25",
+        "pubdate": 1675514634
+       },
+       {
+        "bvid": "BV1Xj41137Ds",
+        "no": 4,
+        "name": "2招写出高端立意，没手也行",
+        "difficulty": "",
+        "level": "",
+        "duration": 405,
+        "durationText": "06:45",
+        "pubdate": 1677319706
+       },
+       {
+        "bvid": "BV1Wa4y157MR",
+        "no": 5,
+        "name": "义务教育，12年来，我不敢问啥是“思辨”",
+        "difficulty": "",
+        "level": "",
+        "duration": 656,
+        "durationText": "10:56",
+        "pubdate": 1682856326
+       },
+       {
+        "bvid": "BV15Q4y1n7hR",
+        "no": 6,
+        "name": "写作文只会阿吧阿吧怎么办？一招教你躺赢800字！",
+        "difficulty": "",
+        "level": "",
+        "duration": 617,
+        "durationText": "10:17",
+        "pubdate": 1699091586
+       },
+       {
+        "bvid": "BV17C4y1q7TQ",
+        "no": 7,
+        "name": "【非标题党】这个视频，彻底教会你写出满分作文",
+        "difficulty": "",
+        "level": "",
+        "duration": 667,
+        "durationText": "11:07",
+        "pubdate": 1703330188
+       },
+       {
+        "bvid": "BV1pw411u7JA",
+        "no": 8,
+        "name": "一看就会！一个很变态单秒杀作文审题的野路子",
+        "difficulty": "",
+        "level": "",
+        "duration": 481,
+        "durationText": "08:01",
+        "pubdate": 1704361795
+       },
+       {
+        "bvid": "BV1HF4m1F7qr",
+        "no": 9,
+        "name": "【高能干货】一个能在考场3秒写出高端立意的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 397,
+        "durationText": "06:37",
+        "pubdate": 1711192001
+       },
+       {
+        "bvid": "BV1Bt421P78T",
+        "no": 10,
+        "name": "“语文老师，你要是不会呢，换我讲吧”",
+        "difficulty": "",
+        "level": "",
+        "duration": 302,
+        "durationText": "05:02",
+        "pubdate": 1713602577
+       },
+       {
+        "bvid": "BV14t421w7gE",
+        "no": 11,
+        "name": "就是用了这个，我的作文一个月被老师念八次",
+        "difficulty": "",
+        "level": "",
+        "duration": 672,
+        "durationText": "11:12",
+        "pubdate": 1714468860
+       },
+       {
+        "bvid": "BV13t421c7dL",
+        "no": 12,
+        "name": "一个花小钱，装大x的作文高端立意法",
+        "difficulty": "",
+        "level": "",
+        "duration": 421,
+        "durationText": "07:01",
+        "pubdate": 1714514400
+       },
+       {
+        "bvid": "BV15142127Qj",
+        "no": 13,
+        "name": "高端立意｜作文二元思辨和二元大便，仅在一念之差。",
+        "difficulty": "",
+        "level": "",
+        "duration": 743,
+        "durationText": "12:23",
+        "pubdate": 1716808980
+       },
+       {
+        "bvid": "BV1WxcHebE5C",
+        "no": 14,
+        "name": "这个视频送你的潜力，够你作文次次全校传诵了",
+        "difficulty": "",
+        "level": "",
+        "duration": 1020,
+        "durationText": "17:00",
+        "pubdate": 1736515883
+       },
+       {
+        "bvid": "BV1APNVejEJf",
+        "no": 15,
+        "name": "【只玩高端的】拿捏思辨本质，作文必将一路开挂",
+        "difficulty": "",
+        "level": "",
+        "duration": 741,
+        "durationText": "12:21",
+        "pubdate": 1739022958
+       }
+      ]
+     },
+     {
+      "id": "sanyue-02",
+      "name": "结构与素材技法",
+      "count": 11,
+      "durationMin": 122,
+      "items": [
+       {
+        "bvid": "BV1dR4y187nP",
+        "no": 1,
+        "name": "一看就会！一个很变态但解决80%作文素材的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 608,
+        "durationText": "10:08",
+        "pubdate": 1674654522
+       },
+       {
+        "bvid": "BV1JX4y1e7mY",
+        "no": 2,
+        "name": "一看就会！一个很变态但能解决80%的作文开头",
+        "difficulty": "",
+        "level": "",
+        "duration": 371,
+        "durationText": "06:11",
+        "pubdate": 1688901324
+       },
+       {
+        "bvid": "BV15x4y1f7rA",
+        "no": 3,
+        "name": "掌握这个方法，你的语文老师直接让你上台讲课",
+        "difficulty": "",
+        "level": "",
+        "duration": 792,
+        "durationText": "13:12",
+        "pubdate": 1707225870
+       },
+       {
+        "bvid": "BV1vM4m1y7Wj",
+        "no": 4,
+        "name": "作文少了这一步，你背800个素材都没用",
+        "difficulty": "",
+        "level": "",
+        "duration": 574,
+        "durationText": "09:34",
+        "pubdate": 1721476152
+       },
+       {
+        "bvid": "BV1CS411w7TC",
+        "no": 5,
+        "name": "论证只会车轱辘话兜圈的乖，姐来救你命了。",
+        "difficulty": "",
+        "level": "",
+        "duration": 365,
+        "durationText": "06:05",
+        "pubdate": 1723728739
+       },
+       {
+        "bvid": "BV16f421v7dC",
+        "no": 6,
+        "name": "【作文55+】就这一步，让作文升华瞬间变得高级",
+        "difficulty": "",
+        "level": "",
+        "duration": 448,
+        "durationText": "07:28",
+        "pubdate": 1723980683
+       },
+       {
+        "bvid": "BV1uvy6Y7EEB",
+        "no": 7,
+        "name": "学会这套泄题级的上分思路，作文上55简直稳得要死",
+        "difficulty": "",
+        "level": "",
+        "duration": 885,
+        "durationText": "14:45",
+        "pubdate": 1729768166
+       },
+       {
+        "bvid": "BV1AHChYGEEp",
+        "no": 8,
+        "name": "一看就会！一个超变态但解决90%作文素材的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 654,
+        "durationText": "10:54",
+        "pubdate": 1735388743
+       },
+       {
+        "bvid": "BV16E66YWEjF",
+        "no": 9,
+        "name": "就这“一个字”，是我私藏的满分议论文的变态技巧",
+        "difficulty": "",
+        "level": "",
+        "duration": 884,
+        "durationText": "14:44",
+        "pubdate": 1735824932
+       },
+       {
+        "bvid": "BV1smfdYsE6y",
+        "no": 10,
+        "name": "这个窍门，将永久改变你“憋尿式”写作困难症",
+        "difficulty": "",
+        "level": "",
+        "duration": 946,
+        "durationText": "15:46",
+        "pubdate": 1737801018
+       },
+       {
+        "bvid": "BV17PN8enERe",
+        "no": 11,
+        "name": "【超绝升华法】帮不了你考满分，但58分绝没问题",
+        "difficulty": "",
+        "level": "",
+        "duration": 805,
+        "durationText": "13:25",
+        "pubdate": 1738931636
+       }
+      ]
+     },
+     {
+      "id": "sanyue-03",
+      "name": "作文诊断与避雷",
+      "count": 26,
+      "durationMin": 300,
+      "items": [
+       {
+        "bvid": "BV1wv4y1k7nz",
+        "no": 1,
+        "name": "千万避开这5个坑！！高考作文46改到56",
+        "difficulty": "",
+        "level": "",
+        "duration": 1218,
+        "durationText": "20:18",
+        "pubdate": 1674702000
+       },
+       {
+        "bvid": "BV1Yu41147FZ",
+        "no": 2,
+        "name": "作文的2大雷点，你踩过吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 559,
+        "durationText": "09:19",
+        "pubdate": 1683984870
+       },
+       {
+        "bvid": "BV1u94y1A7LP",
+        "no": 3,
+        "name": "高中踩到这个雷，你就会死得很惨。",
+        "difficulty": "",
+        "level": "",
+        "duration": 694,
+        "durationText": "11:34",
+        "pubdate": 1702726641
+       },
+       {
+        "bvid": "BV1yk4y1Q74u",
+        "no": 4,
+        "name": "这一招，让你作文逼格瞬间从46拽到56",
+        "difficulty": "",
+        "level": "",
+        "duration": 529,
+        "durationText": "08:49",
+        "pubdate": 1704974212
+       },
+       {
+        "bvid": "BV1ot421W7HW",
+        "no": 5,
+        "name": "一次说清，你的作文怎么从45到55",
+        "difficulty": "",
+        "level": "",
+        "duration": 721,
+        "durationText": "12:01",
+        "pubdate": 1706962253
+       },
+       {
+        "bvid": "BV1NT42127bq",
+        "no": 6,
+        "name": "【从40→56】我跟56分的作文到底差哪儿了？？？",
+        "difficulty": "",
+        "level": "",
+        "duration": 788,
+        "durationText": "13:08",
+        "pubdate": 1713003180
+       },
+       {
+        "bvid": "BV1Wm421T729",
+        "no": 7,
+        "name": "一个极变态，但爆破作文46分闭环怪圈的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 608,
+        "durationText": "10:08",
+        "pubdate": 1716674700
+       },
+       {
+        "bvid": "BV1HS411K7pf",
+        "no": 8,
+        "name": "这三个作文封杀词，千万千万不要再用！",
+        "difficulty": "",
+        "level": "",
+        "duration": 529,
+        "durationText": "08:49",
+        "pubdate": 1717241400
+       },
+       {
+        "bvid": "BV1kD421g7Tb",
+        "no": 9,
+        "name": "高考作文十宗罪，怒批一万篇作文后血的教训。",
+        "difficulty": "",
+        "level": "",
+        "duration": 797,
+        "durationText": "13:17",
+        "pubdate": 1717640100
+       },
+       {
+        "bvid": "BV1ti421i7Zp",
+        "no": 10,
+        "name": "一个极变态，但脱离作文46分囚徒困境的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 1148,
+        "durationText": "19:08",
+        "pubdate": 1718027137
+       },
+       {
+        "bvid": "BV1yn4y1X78Q",
+        "no": 11,
+        "name": "46分怪圈作文的两大毒瘤！99%的人都会踩雷",
+        "difficulty": "",
+        "level": "",
+        "duration": 799,
+        "durationText": "13:19",
+        "pubdate": 1719658800
+       },
+       {
+        "bvid": "BV17E421P7Tt",
+        "no": 12,
+        "name": "一个很变态，但杀死作文45分循环的思辨方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 632,
+        "durationText": "10:32",
+        "pubdate": 1720783800
+       },
+       {
+        "bvid": "BV1pz421B7ew",
+        "no": 13,
+        "name": "【为你改作】从46到56，专属于你的个性化路径",
+        "difficulty": "",
+        "level": "",
+        "duration": 861,
+        "durationText": "14:21",
+        "pubdate": 1723458187
+       },
+       {
+        "bvid": "BV11At2evEGs",
+        "no": 14,
+        "name": "【硬核干货】这个方法，把你48分作文硬拽上58。",
+        "difficulty": "",
+        "level": "",
+        "duration": 536,
+        "durationText": "08:56",
+        "pubdate": 1726957500
+       },
+       {
+        "bvid": "BV1zoCoYVEjk",
+        "no": 15,
+        "name": "听劝！！作文50分以下的同学千万停止做这件事",
+        "difficulty": "",
+        "level": "",
+        "duration": 568,
+        "durationText": "09:28",
+        "pubdate": 1729378800
+       },
+       {
+        "bvid": "BV1ph14YiEnq",
+        "no": 16,
+        "name": "打假！！是什么-为什么-怎么办是写作文最大的谎言。",
+        "difficulty": "",
+        "level": "",
+        "duration": 644,
+        "durationText": "10:44",
+        "pubdate": 1729939629
+       },
+       {
+        "bvid": "BV1BMDrYjEt5",
+        "no": 17,
+        "name": "避雷！！这是一直阻挡你写出55+作文的小丑行为",
+        "difficulty": "",
+        "level": "",
+        "duration": 574,
+        "durationText": "09:34",
+        "pubdate": 1731155691
+       },
+       {
+        "bvid": "BV1L7ByY9EmH",
+        "no": 18,
+        "name": "作文废人做到这3点，同学抢着传阅你的答题卡",
+        "difficulty": "",
+        "level": "",
+        "duration": 835,
+        "durationText": "13:55",
+        "pubdate": 1732360350
+       },
+       {
+        "bvid": "BV1Kzz8YTEkM",
+        "no": 19,
+        "name": "一点说清，你的废文怎么从46到56",
+        "difficulty": "",
+        "level": "",
+        "duration": 453,
+        "durationText": "07:33",
+        "pubdate": 1732803946
+       },
+       {
+        "bvid": "BV1Ydz2YbEoD",
+        "no": 20,
+        "name": "避雷！！作文50分以下的同学都被这个思维惯性害惨了",
+        "difficulty": "",
+        "level": "",
+        "duration": 740,
+        "durationText": "12:20",
+        "pubdate": 1733227402
+       },
+       {
+        "bvid": "BV1ffqhYWEBX",
+        "no": 21,
+        "name": "一次说清，作文怎么从万年46分到56分",
+        "difficulty": "",
+        "level": "",
+        "duration": 561,
+        "durationText": "09:21",
+        "pubdate": 1734014846
+       },
+       {
+        "bvid": "BV1XABFYsEka",
+        "no": 22,
+        "name": "别被困死在46！！这才是作文55+的关键门槛",
+        "difficulty": "",
+        "level": "",
+        "duration": 721,
+        "durationText": "12:01",
+        "pubdate": 1734267711
+       },
+       {
+        "bvid": "BV1aVcAeREHM",
+        "no": 23,
+        "name": "到底什么才是偷走你语文作文分数的真正凶手！",
+        "difficulty": "",
+        "level": "",
+        "duration": 474,
+        "durationText": "07:54",
+        "pubdate": 1736595233
+       },
+       {
+        "bvid": "BV1p2cue4EL6",
+        "no": 24,
+        "name": "它，九成九低分作文的，雷区。",
+        "difficulty": "",
+        "level": "",
+        "duration": 882,
+        "durationText": "14:42",
+        "pubdate": 1736661144
+       },
+       {
+        "bvid": "BV1oewAePEkF",
+        "no": 25,
+        "name": "【从45到55+】路子有点野，但很能搞作文。",
+        "difficulty": "",
+        "level": "",
+        "duration": 553,
+        "durationText": "09:13",
+        "pubdate": 1737194019
+       },
+       {
+        "bvid": "BV1wDfhYjEK5",
+        "no": 26,
+        "name": "会断送你高考作文的，自杀式思维。",
+        "difficulty": "",
+        "level": "",
+        "duration": 548,
+        "durationText": "09:08",
+        "pubdate": 1737545350
+       }
+      ]
+     },
+     {
+      "id": "sanyue-04",
+      "name": "真题与模考解析",
+      "count": 5,
+      "durationMin": 174,
+      "items": [
+       {
+        "bvid": "BV17M4y1Y745",
+        "no": 1,
+        "name": "2023全国甲卷作文深度解析：某些人的遮羞布，现在扯还来得及",
+        "difficulty": "",
+        "level": "",
+        "duration": 477,
+        "durationText": "07:57",
+        "pubdate": 1686231077
+       },
+       {
+        "bvid": "BV16c41137UN",
+        "no": 2,
+        "name": "2023全国新高考I卷作文：当孔子来到AI时代，“故事”自成力量",
+        "difficulty": "",
+        "level": "",
+        "duration": 665,
+        "durationText": "11:05",
+        "pubdate": 1686364200
+       },
+       {
+        "bvid": "BV1fu4y1d7KD",
+        "no": 3,
+        "name": "2023全国新高考2卷作文解析：人生是旷野，不是轨道",
+        "difficulty": "",
+        "level": "",
+        "duration": 427,
+        "durationText": "07:07",
+        "pubdate": 1686477600
+       },
+       {
+        "bvid": "BV1sf421D7Rt",
+        "no": 4,
+        "name": "【全网首发】2024高考作文最强最全解析，没有之一",
+        "difficulty": "",
+        "level": "",
+        "duration": 7949,
+        "durationText": "2:12:29",
+        "pubdate": 1717748377
+       },
+       {
+        "bvid": "BV1vvrDYjEbL",
+        "no": 5,
+        "name": "【超强解析】八省联考之后，赶紧避雷原来46分的死鬼写法",
+        "difficulty": "",
+        "level": "",
+        "duration": 931,
+        "durationText": "15:31",
+        "pubdate": 1736260416
+       }
+      ]
+     },
+     {
+      "id": "sanyue-05",
+      "name": "思辨命题精讲（上）",
+      "count": 27,
+      "durationMin": 562,
+      "items": [
+       {
+        "bvid": "BV1NJtJ6uE99",
+        "no": 1,
+        "name": "【作文55+】我们的目标是穿越沼泽，而不是和鳄鱼搏斗！其实鳄鱼不在外界，在心中。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1103,
+        "durationText": "18:23",
+        "pubdate": 1788346800
+       },
+       {
+        "bvid": "BV1GatC6EEAD",
+        "no": 2,
+        "name": "【作文55+】别装了，你不是怀才不遇，你是根本不配。。。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1179,
+        "durationText": "19:39",
+        "pubdate": 1788606000
+       },
+       {
+        "bvid": "BV16uYb6vEDQ",
+        "no": 3,
+        "name": "【安徽A10】逆袭，就是做对一件事——敢打破惯性！",
+        "difficulty": "",
+        "level": "",
+        "duration": 1112,
+        "durationText": "18:32",
+        "pubdate": 1788956364
+       },
+       {
+        "bvid": "BV1jcYu6gERP",
+        "no": 4,
+        "name": "【作文55+】对他人的期待是不是一种微妙的暴力？是。是对自己的暴力！",
+        "difficulty": "",
+        "level": "",
+        "duration": 1219,
+        "durationText": "20:19",
+        "pubdate": 1789050035
+       },
+       {
+        "bvid": "BV1r3Y96gEdd",
+        "no": 5,
+        "name": "【作文55+】无论卦象吉凶都敢去做的人，才有资格问天意！天意，就是我本意。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1070,
+        "durationText": "17:50",
+        "pubdate": 1789207200
+       },
+       {
+        "bvid": "BV165Y96MEYu",
+        "no": 6,
+        "name": "【作文55+】“我的枕头是麦穗做的，砸进去的眼泪，会在早春发芽。”",
+        "difficulty": "",
+        "level": "",
+        "duration": 886,
+        "durationText": "14:46",
+        "pubdate": 1789268400
+       },
+       {
+        "bvid": "BV1hHeJ6bETx",
+        "no": 7,
+        "name": "【作文55+】被审判过太多次就会失去做一切事的勇气...好累啊...",
+        "difficulty": "",
+        "level": "",
+        "duration": 810,
+        "durationText": "13:30",
+        "pubdate": 1789474377
+       },
+       {
+        "bvid": "BV1uDe16vEtc",
+        "no": 8,
+        "name": "【作文55+】当弱者道德绑架强者，你作为强者会怎么思考？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1407,
+        "durationText": "23:27",
+        "pubdate": 1789725600
+       },
+       {
+        "bvid": "BV1peeb6GEYR",
+        "no": 9,
+        "name": "【作文55+】不要走在我的前后...请走在我的身边，做我的朋友。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1237,
+        "durationText": "20:37",
+        "pubdate": 1789812155
+       },
+       {
+        "bvid": "BV139eB6nEDu",
+        "no": 10,
+        "name": "【作文55+】为离家近照顾小狗，放弃一本选择大专，值得吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1104,
+        "durationText": "18:24",
+        "pubdate": 1789911233
+       },
+       {
+        "bvid": "BV1jshn6vE6m",
+        "no": 11,
+        "name": "【作文55+】其实人的寿命只有一天，活过今天才会解锁明天～明天的烦恼算什么？！",
+        "difficulty": "",
+        "level": "",
+        "duration": 848,
+        "durationText": "14:08",
+        "pubdate": 1790161200
+       },
+       {
+        "bvid": "BV1buag6fELb",
+        "no": 12,
+        "name": "【作文55+】如果相逢的尽头是别离，那么相逢的意义是什么？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1263,
+        "durationText": "21:03",
+        "pubdate": 1790307459
+       },
+       {
+        "bvid": "BV1ryaa65EvY",
+        "no": 13,
+        "name": "【作文55+】孩子的痛苦被质疑蔑视，大人的痛苦被嘲笑漠视，人类真可怜啊...",
+        "difficulty": "",
+        "level": "",
+        "duration": 1305,
+        "durationText": "21:45",
+        "pubdate": 1790517185
+       },
+       {
+        "bvid": "BV1dAaZ6MEsW",
+        "no": 14,
+        "name": "【作文 55+】人在面对巨大幸福会突然变得胆小，抓住幸福比忍耐痛苦更需要勇气…",
+        "difficulty": "",
+        "level": "",
+        "duration": 1278,
+        "durationText": "21:18",
+        "pubdate": 1790760078
+       },
+       {
+        "bvid": "BV12LYN6VEEf",
+        "no": 15,
+        "name": "【作文55+】人生的标准答案？小时候老师就教过：“自己写自己的，不要东张西望”",
+        "difficulty": "",
+        "level": "",
+        "duration": 1343,
+        "durationText": "22:23",
+        "pubdate": 1790824553
+       },
+       {
+        "bvid": "BV1Wta26pEaV",
+        "no": 16,
+        "name": "【作文55+】刻舟求剑的楚国人好傻，湖中央掉下的剑，怎么能在原地找到？其实每个人都是楚国人...",
+        "difficulty": "",
+        "level": "",
+        "duration": 1489,
+        "durationText": "24:49",
+        "pubdate": 1790932631
+       },
+       {
+        "bvid": "BV1rtHv64EJZ",
+        "no": 17,
+        "name": "【作文55+】湖南联考你不当人！“三明治”题目完全看不懂？带你三步写出满分！",
+        "difficulty": "",
+        "level": "",
+        "duration": 1422,
+        "durationText": "23:42",
+        "pubdate": 1791018942
+       },
+       {
+        "bvid": "BV1qcHj6AEks",
+        "no": 18,
+        "name": "【作文55+】意识到自己不重要时，你会悄悄退场吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1093,
+        "durationText": "18:13",
+        "pubdate": 1791104533
+       },
+       {
+        "bvid": "BV18QHW63E4V",
+        "no": 19,
+        "name": "【作文55+】靠近你就靠近了痛苦，远离你就远离了幸福。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1238,
+        "durationText": "20:38",
+        "pubdate": 1791190760
+       },
+       {
+        "bvid": "BV1YXHD6xEzH",
+        "no": 20,
+        "name": "【作文55+】原谅原生家庭的伤害，究竟是放过童年的自己，还是背叛童年的自己？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1702,
+        "durationText": "28:22",
+        "pubdate": 1791457624
+       },
+       {
+        "bvid": "BV1DipG61EVB",
+        "no": 21,
+        "name": "【作文55+】过度的珍惜是一种挥霍，去挥霍和珍惜难道是同一件事吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1033,
+        "durationText": "17:13",
+        "pubdate": 1791643074
+       },
+       {
+        "bvid": "BV1fRpJ62EAJ",
+        "no": 22,
+        "name": "【作文55+】我能够抵挡一切，除了诱惑。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1425,
+        "durationText": "23:45",
+        "pubdate": 1791730712
+       },
+       {
+        "bvid": "BV18AJX6SEBd",
+        "no": 23,
+        "name": "【作文55+】短暂的陪伴，到底是奖励还是惩罚？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1396,
+        "durationText": "23:16",
+        "pubdate": 1792144726
+       },
+       {
+        "bvid": "BV1sQJz6zEe1",
+        "no": 24,
+        "name": "【作文55+】能通过考试就获得的东西，和天上掉馅饼有什么区别？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1639,
+        "durationText": "27:19",
+        "pubdate": 1792290600
+       },
+       {
+        "bvid": "BV1J1nq6fEGQ",
+        "no": 25,
+        "name": "【作文55+】命运会反复出题，直到你给出不同的答案。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1400,
+        "durationText": "23:20",
+        "pubdate": 1792584000
+       },
+       {
+        "bvid": "BV1vhn163Es9",
+        "no": 26,
+        "name": "【作文55+】一个选择自杀的人，是想开了，还是没想开呢？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1470,
+        "durationText": "24:30",
+        "pubdate": 1792670400
+       },
+       {
+        "bvid": "BV16Qn86rEPb",
+        "no": 27,
+        "name": "【作文55+】每天睁开眼，是多活了一天，还是少活了一天？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1272,
+        "durationText": "21:12",
+        "pubdate": 1792759242
+       }
+      ]
+     },
+     {
+      "id": "sanyue-06",
+      "name": "思辨命题精讲（下）",
+      "count": 27,
+      "durationMin": 677,
+      "items": [
+       {
+        "bvid": "BV1RYHM6MEVd",
+        "no": 1,
+        "name": "【作文55+】“生活给了我多少风雪，我就能够遇到多少春天。”",
+        "difficulty": "",
+        "level": "",
+        "duration": 1213,
+        "durationText": "20:13",
+        "pubdate": 1792854473
+       },
+       {
+        "bvid": "BV1JoxM64EGn",
+        "no": 2,
+        "name": "【作文55+】绊脚石和垫脚石的区别，在于你抬脚的高度。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1094,
+        "durationText": "18:14",
+        "pubdate": 1793111567
+       },
+       {
+        "bvid": "BV1ZGx76jESG",
+        "no": 3,
+        "name": "【作文55+】宏大的世界，真的可以稀释痛苦吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1301,
+        "durationText": "21:41",
+        "pubdate": 1793193975
+       },
+       {
+        "bvid": "BV1WLxv6gEMY",
+        "no": 4,
+        "name": "【作文55+】我生怕自己并非美玉，故而不敢加以刻苦琢磨，却又害怕自己是块美玉...",
+        "difficulty": "",
+        "level": "",
+        "duration": 1526,
+        "durationText": "25:26",
+        "pubdate": 1793355169
+       },
+       {
+        "bvid": "BV12Cxk6PExk",
+        "no": 5,
+        "name": "【作文55+】人们说笨鸟先飞，但懂得先飞的又怎么是笨鸟？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1472,
+        "durationText": "24:32",
+        "pubdate": 1793439640
+       },
+       {
+        "bvid": "BV1hYxJ6kEdT",
+        "no": 6,
+        "name": "【作文55+】如果你的父母职业低微，你是否愿意同学知道？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1763,
+        "durationText": "29:23",
+        "pubdate": 1793500200
+       },
+       {
+        "bvid": "BV1Wk4G6jEh6",
+        "no": 7,
+        "name": "【作文55+】先苦不一定后甜，但先甜一定甜到了～",
+        "difficulty": "",
+        "level": "",
+        "duration": 1258,
+        "durationText": "20:58",
+        "pubdate": 1793705451
+       },
+       {
+        "bvid": "BV1ki4b6sE35",
+        "no": 8,
+        "name": "【作文 55+】问汝平生功业，学士、硕士、骑士。。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1417,
+        "durationText": "23:37",
+        "pubdate": 1793879044
+       },
+       {
+        "bvid": "BV12k4q6pEVf",
+        "no": 9,
+        "name": "【作文55+】画地为牢，惩罚的是别人还是自己？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1683,
+        "durationText": "28:03",
+        "pubdate": 1793961746
+       },
+       {
+        "bvid": "BV11g4E6aEpN",
+        "no": 10,
+        "name": "【满分作文】你现在恐惧的一切事情，都是你三年级在校门口忘带的红领巾",
+        "difficulty": "",
+        "level": "",
+        "duration": 1303,
+        "durationText": "21:43",
+        "pubdate": 1794044991
+       },
+       {
+        "bvid": "BV14Z4s69EDx",
+        "no": 11,
+        "name": "【满分作文】正义会迟到不会缺席，但，迟到的正义还算是正义吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1389,
+        "durationText": "23:09",
+        "pubdate": 1794107030
+       },
+       {
+        "bvid": "BV14NWu6PE3x",
+        "no": 12,
+        "name": "【作文 55+】掌声和嘘声，本质都是噪声。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1502,
+        "durationText": "25:02",
+        "pubdate": 1794309938
+       },
+       {
+        "bvid": "BV1vYWR6kEBT",
+        "no": 13,
+        "name": "【满分作文】人这一生拿眼泪当阿拉丁神灯的次数是有限的。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1407,
+        "durationText": "23:27",
+        "pubdate": 1794483013
+       },
+       {
+        "bvid": "BV1ntWi6PEx2",
+        "no": 14,
+        "name": "【作文55+】没有天赋的人生，从一开始就被浪费了吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1512,
+        "durationText": "25:12",
+        "pubdate": 1794566699
+       },
+       {
+        "bvid": "BV1XTsG6pEgC",
+        "no": 15,
+        "name": "【作文 55+】茶要泡开了才好喝，人要想开了才好过，但茶泡久了会苦，人想多了会哭",
+        "difficulty": "",
+        "level": "",
+        "duration": 1855,
+        "durationText": "30:55",
+        "pubdate": 1794648873
+       },
+       {
+        "bvid": "BV1UtsE6AEhu",
+        "no": 16,
+        "name": "【满分作文】一路走来，没有敌人，全是老师。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1657,
+        "durationText": "27:37",
+        "pubdate": 1794712401
+       },
+       {
+        "bvid": "BV1nwsz6rEPK",
+        "no": 17,
+        "name": "【作文 55+】熟悉会滋生轻视，待人如初是一个伪命题吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1488,
+        "durationText": "24:48",
+        "pubdate": 1794913200
+       },
+       {
+        "bvid": "BV1GqsS6tEx6",
+        "no": 18,
+        "name": "【满分作文】成为一个平静的人，需要流多少眼泪？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1711,
+        "durationText": "28:31",
+        "pubdate": 1795086000
+       },
+       {
+        "bvid": "BV1ExyazDE6G",
+        "no": 19,
+        "name": "【满分作文】如果词不达意的话，那么表达的意义是什么？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1928,
+        "durationText": "32:08",
+        "pubdate": 1795255200
+       },
+       {
+        "bvid": "BV1VZygzJEVf",
+        "no": 20,
+        "name": "【满分作文】我太需要一场世俗意义的胜利了，来恢复少年心气。",
+        "difficulty": "",
+        "level": "",
+        "duration": 1643,
+        "durationText": "27:23",
+        "pubdate": 1795322386
+       },
+       {
+        "bvid": "BV1TKyrzxEcg",
+        "no": 21,
+        "name": "【作文55+】一吨铁和一吨棉花一样重，可痛苦怎么能被比较呢？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1288,
+        "durationText": "21:28",
+        "pubdate": 1795606200
+       },
+       {
+        "bvid": "BV1FW14zrE8c",
+        "no": 22,
+        "name": "【满分作文】20岁想看的风景到了60岁再看，还有意义吗？",
+        "difficulty": "",
+        "level": "",
+        "duration": 2085,
+        "durationText": "34:45",
+        "pubdate": 1795777200
+       },
+       {
+        "bvid": "BV11z1uziEB3",
+        "no": 23,
+        "name": "【作文55+】严苛的训练几乎要了我的命，失败羞辱恨意...这些黑色生命力才是真正的动力源泉",
+        "difficulty": "",
+        "level": "",
+        "duration": 1344,
+        "durationText": "22:24",
+        "pubdate": 1795873945
+       },
+       {
+        "bvid": "BV1gHkrztEDL",
+        "no": 24,
+        "name": "【作文55+】爱，是给出连自己都没有的东西。但是，没有的东西要怎么给呢？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1347,
+        "durationText": "22:27",
+        "pubdate": 1796295600
+       },
+       {
+        "bvid": "BV1T6ksz3E6Z",
+        "no": 25,
+        "name": "【满分作文】明月高悬独不照我和明月高悬不独照我，哪个更痛苦？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1235,
+        "durationText": "20:35",
+        "pubdate": 1796380881
+       },
+       {
+        "bvid": "BV16kCwzeEsV",
+        "no": 26,
+        "name": "【作文 55+】螃蟹被蒸时会嚼点姜丝，它只是觉得不舒服，以为吃点东西就好了...",
+        "difficulty": "",
+        "level": "",
+        "duration": 1636,
+        "durationText": "27:16",
+        "pubdate": 1796477564
+       },
+       {
+        "bvid": "BV1sqCBzCEry",
+        "no": 27,
+        "name": "【满分作文】“爱，是自爱者的盈余流动。”",
+        "difficulty": "",
+        "level": "",
+        "duration": 1568,
+        "durationText": "26:08",
+        "pubdate": 1796821232
+       }
+      ]
+     },
+     {
+      "id": "sanyue-07",
+      "name": "句模与文笔模板",
+      "count": 19,
+      "durationMin": 132,
+      "items": [
+       {
+        "bvid": "BV1hR4y1b7Kw",
+        "no": 1,
+        "name": "说的就是你！标题留到打铃才写？3个绝杀作文惊艳标题的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 438,
+        "durationText": "07:18",
+        "pubdate": 1675082180
+       },
+       {
+        "bvid": "BV1wc41137XB",
+        "no": 2,
+        "name": "说最后几天写不成考场字体的人睁眼看看",
+        "difficulty": "",
+        "level": "",
+        "duration": 869,
+        "durationText": "14:29",
+        "pubdate": 1685795903
+       },
+       {
+        "bvid": "BV1Sx4y1R7VL",
+        "no": 3,
+        "name": "这段炫技，硬狗了三年，躺赢考场。",
+        "difficulty": "",
+        "level": "",
+        "duration": 222,
+        "durationText": "03:42",
+        "pubdate": 1689597394
+       },
+       {
+        "bvid": "BV1TQ4y1E7QE",
+        "no": 4,
+        "name": "这段开头，硬狗三年，躺赢考场",
+        "difficulty": "",
+        "level": "",
+        "duration": 273,
+        "durationText": "04:33",
+        "pubdate": 1704453035
+       },
+       {
+        "bvid": "BV1SQ4y1j7CD",
+        "no": 5,
+        "name": "【句模本】这是一段开头结尾都能用的挺拽的话",
+        "difficulty": "",
+        "level": "",
+        "duration": 199,
+        "durationText": "03:19",
+        "pubdate": 1704803199
+       },
+       {
+        "bvid": "BV1ze4112714",
+        "no": 6,
+        "name": "【作文55必备】一个万能的作文分论点公式",
+        "difficulty": "",
+        "level": "",
+        "duration": 225,
+        "durationText": "03:45",
+        "pubdate": 1704894149
+       },
+       {
+        "bvid": "BV1ve411H7cL",
+        "no": 7,
+        "name": "【作文55+】一个比较万能的作文结尾模型",
+        "difficulty": "",
+        "level": "",
+        "duration": 281,
+        "durationText": "04:41",
+        "pubdate": 1705322309
+       },
+       {
+        "bvid": "BV11b4217763",
+        "no": 8,
+        "name": "【作文55+】什么？你装b只会写“xx说”？！",
+        "difficulty": "",
+        "level": "",
+        "duration": 278,
+        "durationText": "04:38",
+        "pubdate": 1724848200
+       },
+       {
+        "bvid": "BV1aftQeaEhY",
+        "no": 9,
+        "name": "这个结尾，用3步带你成为作文逼格大佬",
+        "difficulty": "",
+        "level": "",
+        "duration": 422,
+        "durationText": "07:02",
+        "pubdate": 1726748866
+       },
+       {
+        "bvid": "BV1ygxseYEGd",
+        "no": 10,
+        "name": "这10个高级替换词，爆改low味46分作文！",
+        "difficulty": "",
+        "level": "",
+        "duration": 263,
+        "durationText": "04:23",
+        "pubdate": 1727691603
+       },
+       {
+        "bvid": "BV1eMShYkEXU",
+        "no": 11,
+        "name": "你背的作文万能模板或许都是不能模板。。。",
+        "difficulty": "",
+        "level": "",
+        "duration": 360,
+        "durationText": "06:00",
+        "pubdate": 1730202461
+       },
+       {
+        "bvid": "BV1rGioYZEzw",
+        "no": 12,
+        "name": "一个嘎嘎猛的高逼格作文开头结尾",
+        "difficulty": "",
+        "level": "",
+        "duration": 399,
+        "durationText": "06:39",
+        "pubdate": 1733406972
+       },
+       {
+        "bvid": "BV194q6YTECV",
+        "no": 13,
+        "name": "10条万能高级起范儿破题句，背了就能用！！",
+        "difficulty": "",
+        "level": "",
+        "duration": 270,
+        "durationText": "04:30",
+        "pubdate": 1733835664
+       },
+       {
+        "bvid": "BV1qUkYYqEV2",
+        "no": 14,
+        "name": "二元思辨万能凑字大法！提高深度真的很easy",
+        "difficulty": "",
+        "level": "",
+        "duration": 404,
+        "durationText": "06:44",
+        "pubdate": 1734830486
+       },
+       {
+        "bvid": "BV1WCFxezEHG",
+        "no": 15,
+        "name": "这个55+句模，让呆板作文瞬间营造出“哲思感”",
+        "difficulty": "",
+        "level": "",
+        "duration": 560,
+        "durationText": "09:20",
+        "pubdate": 1738064235
+       },
+       {
+        "bvid": "BV1AcfKYCE3k",
+        "no": 16,
+        "name": "重启思辨：你绝不可能靠模板公式拿作文高分",
+        "difficulty": "",
+        "level": "",
+        "duration": 663,
+        "durationText": "11:03",
+        "pubdate": 1743593655
+       },
+       {
+        "bvid": "BV1quYKzjEWD",
+        "no": 17,
+        "name": "【万能句模】30秒写出杀疯考场的顶级文笔",
+        "difficulty": "",
+        "level": "",
+        "duration": 373,
+        "durationText": "06:13",
+        "pubdate": 1757167160
+       },
+       {
+        "bvid": "BV1sinzz9EAK",
+        "no": 18,
+        "name": "【作文55+】什么？你装b只会写“xx说“！？",
+        "difficulty": "",
+        "level": "",
+        "duration": 250,
+        "durationText": "04:10",
+        "pubdate": 1759155486
+       },
+       {
+        "bvid": "BV1JPfqBHEef",
+        "no": 19,
+        "name": "再也不想背素材！手把手教你“口水话整容术”，废话瞬间变金句",
+        "difficulty": "",
+        "level": "",
+        "duration": 1171,
+        "durationText": "19:31",
+        "pubdate": 1771843394
+       }
+      ]
+     },
+     {
+      "id": "sanyue-08",
+      "name": "万能素材与热点",
+      "count": 19,
+      "durationMin": 184,
+      "items": [
+       {
+        "bvid": "BV1dG4119718",
+        "no": 1,
+        "name": "日本核污水倒进作文，本来也不想讲，但真忍不住了。",
+        "difficulty": "",
+        "level": "",
+        "duration": 163,
+        "durationText": "02:43",
+        "pubdate": 1693699689
+       },
+       {
+        "bvid": "BV1wc411x7nS",
+        "no": 2,
+        "name": "【作文55+】一个让阅卷老师拍案叫绝的作文素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 388,
+        "durationText": "06:28",
+        "pubdate": 1705744218
+       },
+       {
+        "bvid": "BV1R6421T7Eg",
+        "no": 3,
+        "name": "【句模本】一个狗进100篇作文都用不烂的作文素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 458,
+        "durationText": "07:38",
+        "pubdate": 1707637852
+       },
+       {
+        "bvid": "BV1qXS2YoEAb",
+        "no": 4,
+        "name": "课本骗了你一千年！陶渊明就是个彻头彻尾的拽哥",
+        "difficulty": "",
+        "level": "",
+        "duration": 505,
+        "durationText": "08:25",
+        "pubdate": 1730630257
+       },
+       {
+        "bvid": "BV1Gnz5YPEPi",
+        "no": 5,
+        "name": "一组硬控阅卷人500秒的55+超万能作文素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 513,
+        "durationText": "08:33",
+        "pubdate": 1732626733
+       },
+       {
+        "bvid": "BV1VukJYoEeT",
+        "no": 6,
+        "name": "一个忒变态，但绝对秒杀80%作文素材的方法",
+        "difficulty": "",
+        "level": "",
+        "duration": 403,
+        "durationText": "06:43",
+        "pubdate": 1734439815
+       },
+       {
+        "bvid": "BV1ibcBehEGa",
+        "no": 7,
+        "name": "一个超绝55+思辨素材，从此告别思维卡壳！！",
+        "difficulty": "",
+        "level": "",
+        "duration": 477,
+        "durationText": "07:57",
+        "pubdate": 1736945060
+       },
+       {
+        "bvid": "BV1U5wjesEjn",
+        "no": 8,
+        "name": "嘘...这是一条学霸们背着你偷偷用的55+作文满分素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 592,
+        "durationText": "09:52",
+        "pubdate": 1737034580
+       },
+       {
+        "bvid": "BV1mERDYNEhB",
+        "no": 9,
+        "name": "一个嘎嘎猛用了作文超绝上55+的思维武器",
+        "difficulty": "",
+        "level": "",
+        "duration": 852,
+        "durationText": "14:12",
+        "pubdate": 1743811200
+       },
+       {
+        "bvid": "BV1uDxEzHEg6",
+        "no": 10,
+        "name": "【作文时评】鸡排哥的爆火也许是造神的不幸。",
+        "difficulty": "",
+        "level": "",
+        "duration": 222,
+        "durationText": "03:42",
+        "pubdate": 1759762577
+       },
+       {
+        "bvid": "BV1hLUWBgEqh",
+        "no": 11,
+        "name": "暴改土素材！！作文素材邪修大法",
+        "difficulty": "",
+        "level": "",
+        "duration": 467,
+        "durationText": "07:47",
+        "pubdate": 1763817189
+       },
+       {
+        "bvid": "BV15UFtzWE7Y",
+        "no": 12,
+        "name": "【热点素材】官媒点赞赵露思助农！娱乐明星到底能否写进作文素材？",
+        "difficulty": "",
+        "level": "",
+        "duration": 1458,
+        "durationText": "24:18",
+        "pubdate": 1770516300
+       },
+       {
+        "bvid": "BV1vdcbzhEDY",
+        "no": 13,
+        "name": "【满分素材】一个小众，但极具戏剧性的超万能素材",
+        "difficulty": "",
+        "level": "",
+        "duration": 818,
+        "durationText": "13:38",
+        "pubdate": 1770818508
+       },
+       {
+        "bvid": "BV1VZcLzXEx1",
+        "no": 14,
+        "name": "【万能素材】一例万用的小众人物素材——红衣侠女贺娇龙",
+        "difficulty": "",
+        "level": "",
+        "duration": 923,
+        "durationText": "15:23",
+        "pubdate": 1770976879
+       },
+       {
+        "bvid": "BV1hxZ9B7EBA",
+        "no": 15,
+        "name": "【2026春晚考点】含“机”量超高的春晚，居然蕴藏这么多高考抢分考点！！",
+        "difficulty": "",
+        "level": "",
+        "duration": 689,
+        "durationText": "11:29",
+        "pubdate": 1771408411
+       },
+       {
+        "bvid": "BV1MkZqBaEcC",
+        "no": 16,
+        "name": "【58分神文】苏北四市惊现《寻找属于自己的龙场》巅峰神作！普通考生也能借鉴，抄出满分范文！",
+        "difficulty": "",
+        "level": "",
+        "duration": 709,
+        "durationText": "11:49",
+        "pubdate": 1771549440
+       },
+       {
+        "bvid": "BV1s5fVB4Ew3",
+        "no": 17,
+        "name": "【满分素材】缺素材？找课文！把《庖丁解牛》写进作文，一刀即封神！",
+        "difficulty": "",
+        "level": "",
+        "duration": 498,
+        "durationText": "08:18",
+        "pubdate": 1771635900
+       },
+       {
+        "bvid": "BV1FYZoBgERb",
+        "no": 18,
+        "name": "不死记硬背？7分钟全会！《重返狼群》热点作文素材！",
+        "difficulty": "",
+        "level": "",
+        "duration": 457,
+        "durationText": "07:37",
+        "pubdate": 1771722000
+       },
+       {
+        "bvid": "BV1v2R7BjEfP",
+        "no": 19,
+        "name": "清北选手私藏的小众高级作文素材！一个视频榨干“川剧女王”田蔓莎",
+        "difficulty": "",
+        "level": "",
+        "duration": 425,
+        "durationText": "07:05",
+        "pubdate": 1777725200
+       }
+      ]
+     },
+     {
+      "id": "sanyue-09",
+      "name": "课本与名著人物素材",
+      "count": 11,
+      "durationMin": 82,
+      "items": [
+       {
+        "bvid": "BV1VuoXBjEeM",
+        "no": 1,
+        "name": "小众，但超万能的颠覆式戏剧性人物素材｜斯嘉丽",
+        "difficulty": "",
+        "level": "",
+        "duration": 491,
+        "durationText": "08:11",
+        "pubdate": 1777113783
+       },
+       {
+        "bvid": "BV1JJV36KEoY",
+        "no": 2,
+        "name": "小众强势素材！阅卷人究极偏爱的“白月光”式小人物｜堂吉柯德",
+        "difficulty": "",
+        "level": "",
+        "duration": 450,
+        "durationText": "07:30",
+        "pubdate": 1780135525
+       },
+       {
+        "bvid": "BV1Kc7p6XEgq",
+        "no": 3,
+        "name": "小众且极具张力的作文素材！爱借高利贷装x的十九世纪假名媛鼻祖｜包法利夫人",
+        "difficulty": "",
+        "level": "",
+        "duration": 450,
+        "durationText": "07:30",
+        "pubdate": 1782555403
+       },
+       {
+        "bvid": "BV1Xa3M6kEae",
+        "no": 4,
+        "name": "课本里top1封神素材！被嘲笑了一百年的“怨妇”｜祥林嫂",
+        "difficulty": "",
+        "level": "",
+        "duration": 390,
+        "durationText": "06:30",
+        "pubdate": 1784966286
+       },
+       {
+        "bvid": "BV1ZstV66EJo",
+        "no": 5,
+        "name": "把万千少女和阅卷人都钓成翘嘴的，野心家素材｜《红与黑》",
+        "difficulty": "",
+        "level": "",
+        "duration": 461,
+        "durationText": "07:41",
+        "pubdate": 1788271903
+       },
+       {
+        "bvid": "BV1tqeA65EpB",
+        "no": 6,
+        "name": "古希腊掌管小众素材的神｜奥德修斯",
+        "difficulty": "",
+        "level": "",
+        "duration": 526,
+        "durationText": "08:46",
+        "pubdate": 1789570492
+       },
+       {
+        "bvid": "BV1V9aN6WEPY",
+        "no": 7,
+        "name": "作文不敢批判怕“断头”？那就让孔乙己替你开口｜课本素材顶级用法",
+        "difficulty": "",
+        "level": "",
+        "duration": 384,
+        "durationText": "06:24",
+        "pubdate": 1790248076
+       },
+       {
+        "bvid": "BV1qMhd6PEK2",
+        "no": 8,
+        "name": "极具宿命感的小众作文素材｜俄耳甫斯的回头",
+        "difficulty": "",
+        "level": "",
+        "duration": 523,
+        "durationText": "08:43",
+        "pubdate": 1790416800
+       },
+       {
+        "bvid": "BV1ETpB6aE5G",
+        "no": 9,
+        "name": "莫比乌斯环｜一个高级意象，一组万能句模，轻松写出满分思辨金句",
+        "difficulty": "",
+        "level": "",
+        "duration": 341,
+        "durationText": "05:41",
+        "pubdate": 1791892800
+       },
+       {
+        "bvid": "BV1CtnJ67E33",
+        "no": 10,
+        "name": "顶级魅魔女主！把阅卷人迷得团团转的高分素材｜薛宝钗",
+        "difficulty": "",
+        "level": "",
+        "duration": 463,
+        "durationText": "07:43",
+        "pubdate": 1792409660
+       },
+       {
+        "bvid": "BV1HkCPzGEJ4",
+        "no": 11,
+        "name": "想批判又怕写“断头”小作文？让狂人为你发声｜课本用到极致",
+        "difficulty": "",
+        "level": "",
+        "duration": 427,
+        "durationText": "07:07",
+        "pubdate": 1796524200
+       }
+      ]
+     },
+     {
+      "id": "sanyue-10",
+      "name": "历史与现实人物素材",
+      "count": 29,
+      "durationMin": 206,
+      "items": [
+       {
+        "bvid": "BV16Go7B4EHF",
+        "no": 1,
+        "name": "一个轻松拿捏阅卷人的草根传奇作文素材——张雪",
+        "difficulty": "",
+        "level": "",
+        "duration": 529,
+        "durationText": "08:49",
+        "pubdate": 1777027723
+       },
+       {
+        "bvid": "BV1zw9iBKE4z",
+        "no": 2,
+        "name": "一个小众且高端的素材届“鼻祖级大佬”｜李贽",
+        "difficulty": "",
+        "level": "",
+        "duration": 465,
+        "durationText": "07:45",
+        "pubdate": 1777588200
+       },
+       {
+        "bvid": "BV152dcBKE2c",
+        "no": 3,
+        "name": "封神哲思金句｜用加缪的夏天，精准狙击2026红色主题热门考点",
+        "difficulty": "",
+        "level": "",
+        "duration": 249,
+        "durationText": "04:09",
+        "pubdate": 1778152390
+       },
+       {
+        "bvid": "BV1p85q6EE7J",
+        "no": 4,
+        "name": "新高考阅卷人必偏爱的素材：“土”素材的反差小众点｜少女冠军的脆弱",
+        "difficulty": "",
+        "level": "",
+        "duration": 371,
+        "durationText": "06:11",
+        "pubdate": 1778844826
+       },
+       {
+        "bvid": "BV14yLG6RECK",
+        "no": 5,
+        "name": "核弹级冷门作文素材！“臭名昭著”的法官女王｜金斯伯格",
+        "difficulty": "",
+        "level": "",
+        "duration": 496,
+        "durationText": "08:16",
+        "pubdate": 1778927504
+       },
+       {
+        "bvid": "BV1aBGt6PEdZ",
+        "no": 6,
+        "name": "用一个清北选手偷偷珍藏的文坛巨匠小众素材，盘活你的作文成绩！",
+        "difficulty": "",
+        "level": "",
+        "duration": 334,
+        "durationText": "05:34",
+        "pubdate": 1779441360
+       },
+       {
+        "bvid": "BV18wGz6tEGL",
+        "no": 7,
+        "name": "杀疯作文的小众极致BE美学！东晋第一疯批拽姐｜谢道韫",
+        "difficulty": "",
+        "level": "",
+        "duration": 390,
+        "durationText": "06:30",
+        "pubdate": 1779535390
+       },
+       {
+        "bvid": "BV1mV7k6LEzm",
+        "no": 8,
+        "name": "期末保命素材！阅卷人拍案叫绝的“真·核弹级大佬”｜奥本海默",
+        "difficulty": "",
+        "level": "",
+        "duration": 351,
+        "durationText": "05:51",
+        "pubdate": 1780659043
+       },
+       {
+        "bvid": "BV1TmEy69E4r",
+        "no": 9,
+        "name": "封神反差素材！她设计了国徽，却被八卦情史绑架了百年｜林徽因",
+        "difficulty": "",
+        "level": "",
+        "duration": 452,
+        "durationText": "07:32",
+        "pubdate": 1781267865
+       },
+       {
+        "bvid": "BV1BPMw6oE7U",
+        "no": 10,
+        "name": "一个夯到爆的小众素材！被“荡妇羞辱”千年的大唐女王｜鱼玄机",
+        "difficulty": "",
+        "level": "",
+        "duration": 559,
+        "durationText": "09:19",
+        "pubdate": 1783165043
+       },
+       {
+        "bvid": "BV1ttN761E2N",
+        "no": 11,
+        "name": "真·王“炸”巨佬作文素材！这一个中国人，顶两个钱学森",
+        "difficulty": "",
+        "level": "",
+        "duration": 435,
+        "durationText": "07:15",
+        "pubdate": 1783676518
+       },
+       {
+        "bvid": "BV1pUNd61EYf",
+        "no": 12,
+        "name": "杀疯满分作文的高能大女主！硬刚皇权的北魏权贵狠女",
+        "difficulty": "",
+        "level": "",
+        "duration": 517,
+        "durationText": "08:37",
+        "pubdate": 1784285357
+       },
+       {
+        "bvid": "BV1ctKP6AE79",
+        "no": 13,
+        "name": "狠戳阅卷人心窝子的催泪素材｜一个“村妇”的野心",
+        "difficulty": "",
+        "level": "",
+        "duration": 468,
+        "durationText": "07:48",
+        "pubdate": 1784372971
+       },
+       {
+        "bvid": "BV1pagv6eEaQ",
+        "no": 14,
+        "name": "女版霍去病，绝版作文素材｜13岁救下一座城，她才是真正的少女英雄主义！",
+        "difficulty": "",
+        "level": "",
+        "duration": 441,
+        "durationText": "07:21",
+        "pubdate": 1784889578
+       },
+       {
+        "bvid": "BV1H7GN6JEFj",
+        "no": 15,
+        "name": "听好了，我不是“邻家女孩”，我是规则本身｜王虹",
+        "difficulty": "",
+        "level": "",
+        "duration": 329,
+        "durationText": "05:29",
+        "pubdate": 1785496304
+       },
+       {
+        "bvid": "BV1Q93D6tEPw",
+        "no": 16,
+        "name": "魏晋态度一哥：皇帝来了靠边站，打铁说唱我在行～｜嵇康",
+        "difficulty": "",
+        "level": "",
+        "duration": 415,
+        "durationText": "06:55",
+        "pubdate": 1785639600
+       },
+       {
+        "bvid": "BV1zguG64Ept",
+        "no": 17,
+        "name": "怪胎？天才？异类？教研员点名要求背诵的王炸作文素材|张爱玲",
+        "difficulty": "",
+        "level": "",
+        "duration": 419,
+        "durationText": "06:59",
+        "pubdate": 1786190117
+       },
+       {
+        "bvid": "BV12Jum6TEMS",
+        "no": 18,
+        "name": "满分浓度100%的小众作文素材！甩了海明威，孤身赴战场的“硬女”",
+        "difficulty": "",
+        "level": "",
+        "duration": 350,
+        "durationText": "05:50",
+        "pubdate": 1786270199
+       },
+       {
+        "bvid": "BV19D8m6BE21",
+        "no": 19,
+        "name": "让作文思辨，疯狂长出血肉｜81岁，张赞英终于不再是谁的妻子。",
+        "difficulty": "",
+        "level": "",
+        "duration": 465,
+        "durationText": "07:45",
+        "pubdate": 1787398950
+       },
+       {
+        "bvid": "BV1Es8t6RE6P",
+        "no": 20,
+        "name": "风流？狂女？宰相？上官婉儿带你作文素材狂上55+！",
+        "difficulty": "",
+        "level": "",
+        "duration": 469,
+        "durationText": "07:49",
+        "pubdate": 1787491027
+       },
+       {
+        "bvid": "BV1vAtH6ZEX8",
+        "no": 21,
+        "name": "“想亲遍男人的嘴？”民国第一“疯批”作家｜丁玲到底有多“敢”！",
+        "difficulty": "",
+        "level": "",
+        "duration": 443,
+        "durationText": "07:23",
+        "pubdate": 1788092814
+       },
+       {
+        "bvid": "BV1XHeG6LEUB",
+        "no": 22,
+        "name": "小众怪诞素材！“忧郁男神”一哥｜卡夫卡",
+        "difficulty": "",
+        "level": "",
+        "duration": 545,
+        "durationText": "09:05",
+        "pubdate": 1789647805
+       },
+       {
+        "bvid": "BV1W2hE6kEy7",
+        "no": 23,
+        "name": "这，就是阅卷老师0秒给满分的顶级满分素材｜沙海里出了真精卫：殷玉珍",
+        "difficulty": "",
+        "level": "",
+        "duration": 380,
+        "durationText": "06:20",
+        "pubdate": 1790076866
+       },
+       {
+        "bvid": "BV1amaH6YEGN",
+        "no": 24,
+        "name": "作文素材的顶级时髦精！爱美这件事，哥认真了一辈子｜王尔德",
+        "difficulty": "",
+        "level": "",
+        "duration": 506,
+        "durationText": "08:26",
+        "pubdate": 1790686800
+       },
+       {
+        "bvid": "BV1XGpw6HESr",
+        "no": 25,
+        "name": "阅卷人超爱看的反差小众素材，平凡人物的不凡瞬间｜“药神”与“厨师”",
+        "difficulty": "",
+        "level": "",
+        "duration": 423,
+        "durationText": "07:03",
+        "pubdate": 1791284614
+       },
+       {
+        "bvid": "BV1rrnA6eEmQ",
+        "no": 26,
+        "name": "小众惊艳满分素材，藏在伍尔夫“一间属于自己的房间”里",
+        "difficulty": "",
+        "level": "",
+        "duration": 431,
+        "durationText": "07:11",
+        "pubdate": 1792496915
+       },
+       {
+        "bvid": "BV19gnd6vEi9",
+        "no": 27,
+        "name": "满分素材里更适合中国宝宝体质的“居里夫人”｜王贞仪",
+        "difficulty": "",
+        "level": "",
+        "duration": 399,
+        "durationText": "06:39",
+        "pubdate": 1793016000
+       },
+       {
+        "bvid": "BV12k13zGE3k",
+        "no": 28,
+        "name": "作文素材顶级魅魔！尼采为她发疯？弗洛伊德为她心碎？姐眼里只有野心",
+        "difficulty": "",
+        "level": "",
+        "duration": 427,
+        "durationText": "07:07",
+        "pubdate": 1795919400
+       },
+       {
+        "bvid": "BV1DjCFzCEgE",
+        "no": 29,
+        "name": "以一打十的冷门作文素材，“玫瑰杀手”报废一夫多妻制｜郑毓秀",
+        "difficulty": "",
+        "level": "",
+        "duration": 322,
+        "durationText": "05:22",
+        "pubdate": 1796731191
+       }
+      ]
+     },
+     {
+      "id": "sanyue-11",
+      "name": "记叙文故事写法",
+      "count": 2,
+      "durationMin": 24,
+      "items": [
+       {
+        "bvid": "BV17ZnT6uE3d",
+        "no": 1,
+        "name": "【初中记叙文】爆改“妈妈背我去医院“土素材，喜提满分作文！！",
+        "difficulty": "",
+        "level": "",
+        "duration": 995,
+        "durationText": "16:35",
+        "pubdate": 1792294495
+       },
+       {
+        "bvid": "BV1ZtHg6JEqo",
+        "no": 2,
+        "name": "【满分记叙文】“事实上，我有三个母亲。”",
+        "difficulty": "",
+        "level": "",
+        "duration": 473,
+        "durationText": "07:53",
+        "pubdate": 1792897851
+       }
+      ]
+     }
+    ]
+   },
+   "topics": [
+    {
+     "id": "t8079367",
+     "seasonId": 8079367,
+     "title": "高考冲刺100讲",
+     "count": 28,
+     "durationMin": 541,
+     "videos": [
+      {
+       "bvid": "BV1HdVa6wETo",
+       "title": "【作文55+】“如果事与愿违，坚持是否还有意义？”最后时刻，我的坚持就是意义！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/86c057d02bc6cfbd6d2018ebc9a13e815dac9d3f.jpg",
+       "duration": 932,
+       "durationText": "15:32",
+       "pubdate": 1780061289,
+       "views": 221197
+      },
+      {
+       "bvid": "BV1AgG26KEjf",
+       "title": "【王炸立意】“可以成为更烂的自己吗？”凭啥不行！作文56分和46分仅在这一念之差！",
+       "cover": "https://i2.hdslb.com/bfs/archive/24e2ac85b131e9d92a8052afe6a86233a2c5cc97.jpg",
+       "duration": 894,
+       "durationText": "14:54",
+       "pubdate": 1779890936,
+       "views": 214349
+      },
+      {
+       "bvid": "BV1ynGa6wEay",
+       "title": "【绝杀审题】“幸福是拥有苹果的时候只想苹果”？胡说！拒绝死板歌颂，实现立意自由！",
+       "cover": "https://i2.hdslb.com/bfs/archive/05cb82f42086839eaed51aa7d98c46f56dc6418f.jpg",
+       "duration": 914,
+       "durationText": "15:14",
+       "pubdate": 1779589080,
+       "views": 783061
+      },
+      {
+       "bvid": "BV1G7Lm6cEpy",
+       "title": "【作文拿捏55+】十分钟速通高分作文顶级意识：矛盾二分",
+       "cover": "https://i2.hdslb.com/bfs/archive/3743bf364d84300b5b8cf9ac00d2a9c0b51618b1.jpg",
+       "duration": 919,
+       "durationText": "15:19",
+       "pubdate": 1779280189,
+       "views": 152013
+      },
+      {
+       "bvid": "BV1FxLz6XEBZ",
+       "title": "只用一题就能弄透，你的作文怎么从45飞升55。",
+       "cover": "https://i2.hdslb.com/bfs/archive/670cfbb7539c343bd3b5469771bf671465d058d6.jpg",
+       "duration": 968,
+       "durationText": "16:08",
+       "pubdate": 1779198825,
+       "views": 84565
+      },
+      {
+       "bvid": "BV13HLL6MEvU",
+       "title": "【作文新玩法】“我偏要成为野草！”一次性揭秘作文从42到52超绝思辨魔法！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/24ebd6a3be76e0a1d3159de65fc6e716e2fbbf71.jpg",
+       "duration": 771,
+       "durationText": "12:51",
+       "pubdate": 1778986440,
+       "views": 543784
+      },
+      {
+       "bvid": "BV167LG6VEyK",
+       "title": "一招终结作文42低分瓶颈！杀死作文三大低分问题！降维打击再捞10分～",
+       "cover": "https://i0.hdslb.com/bfs/archive/6235551d9a800a4e116e3f19fe3af2f80180b1b5.jpg",
+       "duration": 989,
+       "durationText": "16:29",
+       "pubdate": 1778936700,
+       "views": 68816
+      },
+      {
+       "bvid": "BV1Bp576HEoq",
+       "title": "万字锐评炸裂高考2分神作《止战之殇》！谁都不能说一个根本不屑高分的作文很烂。",
+       "cover": "https://i2.hdslb.com/bfs/archive/185b5cf7244e9346d662727fc6092c947cb47535.jpg",
+       "duration": 738,
+       "durationText": "12:18",
+       "pubdate": 1778417846,
+       "views": 2347085
+      },
+      {
+       "bvid": "BV1fAR9BHEjh",
+       "title": "【作文必押题】2026长征胜利90周年！即便出题人避嫌都必考的超大大大热点！",
+       "cover": "https://i1.hdslb.com/bfs/archive/f86fe1380db2b8f628f23366c7ce72f9aefe1ca3.jpg",
+       "duration": 892,
+       "durationText": "14:52",
+       "pubdate": 1778331134,
+       "views": 906310
+      },
+      {
+       "bvid": "BV1aZRJB2Exk",
+       "title": "【作文新玩法】“你见识到外面社会的厉害了？”不！我的厉害无需任何定义！",
+       "cover": "https://i2.hdslb.com/bfs/archive/e37766dd6ac7e7b514aa20c5efc9dbcf1b9ff6d8.jpg",
+       "duration": 968,
+       "durationText": "16:08",
+       "pubdate": 1777992981,
+       "views": 1272186
+      },
+      {
+       "bvid": "BV1STRwBdEq6",
+       "title": "【深圳二模】“粒子加速器”啥玩意？？一个很变态但解决80%作文审题立意的方法",
+       "cover": "https://i1.hdslb.com/bfs/archive/5b8e39b7a8b0a7b50eb26155512868de5d3705ee.jpg",
+       "duration": 1363,
+       "durationText": "22:43",
+       "pubdate": 1777812298,
+       "views": 118519
+      },
+      {
+       "bvid": "BV1st9eB6ESh",
+       "title": "【广州二模】清北班必教的作文顶级焚决！拿捏高分思辨的本质：矛盾感",
+       "cover": "https://i2.hdslb.com/bfs/archive/258afb4d9a277cb8bd370502368fafb70da77ffa.jpg",
+       "duration": 1418,
+       "durationText": "23:38",
+       "pubdate": 1777554129,
+       "views": 137978
+      },
+      {
+       "bvid": "BV1VDoXBEEBo",
+       "title": "【佛山二模】难哭了！“牛皮糖”是什么鬼？高考遇到偏难怪的题的绝杀：制造矛盾",
+       "cover": "https://i0.hdslb.com/bfs/archive/9f2501de993e3b7403dfee4fc754e0fbc0e04c1c.jpg",
+       "duration": 1477,
+       "durationText": "24:37",
+       "pubdate": 1777169340,
+       "views": 79942
+      },
+      {
+       "bvid": "BV1tmdSBfEqQ",
+       "title": "【重庆康德二诊】高考超级大热点！每三道就考一道的命题重灾区：AI人工智能",
+       "cover": "https://i0.hdslb.com/bfs/archive/0710aa5ccfb04e74a6c4ab326f6e5c1a84c227c3.jpg",
+       "duration": 1575,
+       "durationText": "26:15",
+       "pubdate": 1776774060,
+       "views": 92749
+      },
+      {
+       "bvid": "BV1T7dHB2EpG",
+       "title": "【福建质检】“被”字有意思？放屁。“不被”的人生才爽翻了！",
+       "cover": "https://i2.hdslb.com/bfs/archive/af34406ea328ef83d841ec5ec8fe205913f63189.jpg",
+       "duration": 1552,
+       "durationText": "25:52",
+       "pubdate": 1776564000,
+       "views": 76605
+      },
+      {
+       "bvid": "BV1PWdHBkE6H",
+       "title": "【福建质检】“回忆总是美丽的？”题目都看不懂咋办？听懂这个技巧，高考作文55+稳了！",
+       "cover": "https://i1.hdslb.com/bfs/archive/c38c368c646d39abdd45d14ca5496708c2d60aa5.jpg",
+       "duration": 1517,
+       "durationText": "25:17",
+       "pubdate": 1776514045,
+       "views": 79447
+      },
+      {
+       "bvid": "BV18kdLBNEg1",
+       "title": "【T8二次联考】清北班必教的作文顶级意识！超高分思辨的本质：制造矛盾",
+       "cover": "https://i1.hdslb.com/bfs/archive/4951be28346210b2ea18bde11b3b59b2d56dcb8d.jpg",
+       "duration": 1310,
+       "durationText": "21:50",
+       "pubdate": 1776440235,
+       "views": 148749
+      },
+      {
+       "bvid": "BV1KhQGBGEvy",
+       "title": "【苏北七市二模】邪修技巧！热门考点“传统文化”如何写出创新神级立意？",
+       "cover": "https://i0.hdslb.com/bfs/archive/960c5c71c1e1792376cc41ce0373b2b85878fad9.jpg",
+       "duration": 1270,
+       "durationText": "21:10",
+       "pubdate": 1776174059,
+       "views": 67690
+      },
+      {
+       "bvid": "BV1MhD9BbExR",
+       "title": "【南昌一模】涉嫌泄题！不被抓进去的那种｜这是改过3000篇作文后私藏的满分密码",
+       "cover": "https://i2.hdslb.com/bfs/archive/a4d388fa70f3f8c9ebe396e5cbc8d68913d38529.jpg",
+       "duration": 1234,
+       "durationText": "20:34",
+       "pubdate": 1775993827,
+       "views": 95000
+      },
+      {
+       "bvid": "BV1kmDyBdEQw",
+       "title": "【高考作文押题】今年是马年，所以高考要考“骐骥驰骋”...",
+       "cover": "https://i1.hdslb.com/bfs/archive/a6c12f94dfc713e5e5a23566cb83768ccd2380c1.jpg",
+       "duration": 1223,
+       "durationText": "20:23",
+       "pubdate": 1775916553,
+       "views": 203727
+      },
+      {
+       "bvid": "BV1s5DTB9Eyj",
+       "title": "【作文55+】没素材？没思路？给你一个被清北班垄断的作文思辨术！！！",
+       "cover": "https://i0.hdslb.com/bfs/archive/4f2fb73cd3bf909588a1543a2a0d8982bd6c8f94.jpg",
+       "duration": 1328,
+       "durationText": "22:08",
+       "pubdate": 1775304599,
+       "views": 74236
+      },
+      {
+       "bvid": "BV1A29MBaEbN",
+       "title": "【南京盐城二模】井底之蛙难道是我的原罪？｜作文满分的唯一正道：精准切割矛盾，去伪存真",
+       "cover": "https://i1.hdslb.com/bfs/archive/5e5bcd33dd36b6f25b229b49ffc6edd0a780b6d9.jpg",
+       "duration": 937,
+       "durationText": "15:37",
+       "pubdate": 1775217699,
+       "views": 181203
+      },
+      {
+       "bvid": "BV1Ah9FB6EMk",
+       "title": "【成都二模】高考最新风向：难题情景化！如何破解低分诅咒？｜要“冗余设计”还是“破釜沉舟”？",
+       "cover": "https://i2.hdslb.com/bfs/archive/8166bfd785fbc143b3f797e9be58fa65d44ed744.jpg",
+       "duration": 1124,
+       "durationText": "18:44",
+       "pubdate": 1775136339,
+       "views": 74786
+      },
+      {
+       "bvid": "BV1jsAPzYEoP",
+       "title": "【湖南九校】26高考作文明牌押题！稳上55+！红色主题如何干翻平庸46分立意？",
+       "cover": "https://i2.hdslb.com/bfs/archive/aea720cad10bc4c57b4872d653a153ba737075ff.jpg",
+       "duration": 1086,
+       "durationText": "18:06",
+       "pubdate": 1774095697,
+       "views": 169366
+      },
+      {
+       "bvid": "BV1STw1zAEJi",
+       "title": "【广州一模】难到哭哭？撕开包装不过陈题滥调，甩开学校46怪圈思路才能成大佬！！",
+       "cover": "https://i1.hdslb.com/bfs/archive/f41ed98cdaac06991c39c0de0c5fe2793ad0aeaa.jpg",
+       "duration": 1302,
+       "durationText": "21:42",
+       "pubdate": 1773918487,
+       "views": 89088
+      },
+      {
+       "bvid": "BV1N1wtzVEMh",
+       "title": "【武汉三调】二元思辨老掉牙作文如何写出新意？超高分作文的本质：制造矛盾二分",
+       "cover": "https://i2.hdslb.com/bfs/archive/34d141e98cfc0992fb5d1809575b343554dcdf08.jpg",
+       "duration": 1024,
+       "durationText": "17:04",
+       "pubdate": 1773492508,
+       "views": 91244
+      },
+      {
+       "bvid": "BV16JPYzpELt",
+       "title": "【江南十校】史上最难！想“被看见”，怕“被定义”？算个屁！我要人生“自定义”！",
+       "cover": "https://i1.hdslb.com/bfs/archive/5048add4389bcf5fc45842d629972cc9f3abb8ed.jpg",
+       "duration": 1417,
+       "durationText": "23:37",
+       "pubdate": 1772875684,
+       "views": 198152
+      },
+      {
+       "bvid": "BV1XBPWzEE2Q",
+       "title": "【深圳一模】把全年级难哭的题？用这个方法，帮你成为碾压式第一的语文大佬（再菜也能听懂）",
+       "cover": "https://i2.hdslb.com/bfs/archive/c0c13004a4125d7bcf2bed5633a1227eadd0c065.jpg",
+       "duration": 1290,
+       "durationText": "21:30",
+       "pubdate": 1772794981,
+       "views": 108792
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

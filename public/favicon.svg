@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="数理复习">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="高中复习">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#FF8FB3" />
@@ -14,5 +14,5 @@
     font-weight="700"
     fill="#ffffff"
     text-anchor="middle"
-  >数理</text>
+  >高中</text>
 </svg>

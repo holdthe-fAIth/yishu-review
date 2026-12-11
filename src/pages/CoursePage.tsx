@@ -18,7 +18,9 @@ import { LevelTag } from '../components/LevelTag'
 import { Segmented, type SegmentedItem } from '../components/Segmented'
 import { ActionSheet, type ActionSheetItem } from '../components/Sheet'
 import { SubjectSwitch } from '../components/SubjectSwitch'
+import { TeacherSwitch } from '../components/TeacherSwitch'
 import { useToast } from '../components/Toast'
+import { APP_NAME } from '../config'
 import {
   DATA_GENERATED_AT,
   formatPubdate,
@@ -582,7 +584,10 @@ export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { state, settings, toggleDone, updateSettings } = useApp()
   const { play } = useJump()
   const { showToast } = useToast()
-  const subject = getSubject(settings.activeSubject)
+  const subject = getSubject(
+    settings.activeSubject,
+    settings.activeCourses[settings.activeSubject],
+  )
 
   const [view, setView] = useState<CourseView>('system')
   const [expanded, setExpanded] = useState<Set<string>>(() => {
@@ -645,9 +650,19 @@ export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
 
   const handleSubjectChange = useCallback(
     (subjectId: string) => {
+      // 切换科目后，课程（老师）由 getSubject 回退到该科目第一套课；已记录的科目选择保留
       updateSettings({ activeSubject: subjectId })
     },
     [updateSettings],
+  )
+
+  const handleTeacherChange = useCallback(
+    (courseId: string) => {
+      updateSettings({
+        activeCourses: { ...settings.activeCourses, [subject.info.id]: courseId },
+      })
+    },
+    [updateSettings, settings.activeCourses, subject.info.id],
   )
 
   const toggleModule = useCallback((id: string) => {
@@ -735,9 +750,9 @@ export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
     <div className="page cp-page">
       <header className="page-head cp-head">
         <div className="cp-head__text">
-          <h1 className="page-title">数理复习</h1>
+          <h1 className="page-title">{APP_NAME}</h1>
           <p className="page-subtitle">
-            {subject.info.up.name} · 高中{subject.info.name} · {subject.totalKp} 个知识点 ·{' '}
+            {subject.course.up.name} · 高中{subject.info.name} · {subject.totalKp} 个知识点 ·{' '}
             <span className="cp-head__updated">
               内容更新于 {DATA_GENERATED_AT.slice(0, 10)}
             </span>
@@ -750,6 +765,11 @@ export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
 
       <div className="cp-subject">
         <SubjectSwitch value={subject.info.id} onChange={handleSubjectChange} />
+        <TeacherSwitch
+          courses={subject.courses}
+          value={subject.course.id}
+          onChange={handleTeacherChange}
+        />
       </div>
 
       {/* 紧凑入口：只保留「继续复习」，总进度放在知识体系页 */}

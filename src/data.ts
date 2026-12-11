@@ -1,5 +1,6 @@
 import bundledRaw from '../data/courses.json'
 import type {
+  CourseInfo,
   CoursesData,
   FlatSystemItem,
   FlatTopicVideo,
@@ -10,48 +11,61 @@ import type {
 } from './types'
 
 /** 本地覆盖数据的 key（「检查内容更新」下载的新数据存这里，优先于内置数据） */
-export const DATA_OVERRIDE_KEY = 'yishu-review:courses:v3'
-const LEGACY_DATA_OVERRIDE_KEYS = ['yishu-review:courses:v2']
+export const DATA_OVERRIDE_KEY = 'yishu-review:courses:v4'
+/** v2 / v3 覆盖数据结构不兼容 v4，读到就清掉，避免 App 用错数据 */
+const LEGACY_DATA_OVERRIDE_KEYS = ['yishu-review:courses:v3', 'yishu-review:courses:v2']
 
 /** 校验任意来源的课程数据是否可用（内置 / 远程更新 / localStorage 覆盖） */
 export function isValidCoursesData(value: unknown): value is CoursesData {
   if (!value || typeof value !== 'object') return false
   const data = value as Partial<CoursesData>
-  if (typeof data.version !== 'number' || data.version < 3) return false
+  if (typeof data.version !== 'number' || data.version < 4) return false
   if (typeof data.generatedAt !== 'string' || !data.generatedAt) return false
   if (!Array.isArray(data.subjects) || data.subjects.length === 0) return false
 
   const subjectIds = new Set<string>()
+  const courseIds = new Set<string>()
   for (const subject of data.subjects) {
     if (!subject || typeof subject !== 'object') return false
     if (typeof subject.id !== 'string' || !subject.id) return false
     if (subjectIds.has(subject.id)) return false
     subjectIds.add(subject.id)
     if (typeof subject.name !== 'string' || !subject.name) return false
-    if (!subject.up || typeof subject.up !== 'object') return false
-    if (typeof subject.up.mid !== 'number' || typeof subject.up.name !== 'string') return false
+    // 每个科目至少 1 套课程
+    if (!Array.isArray(subject.courses) || subject.courses.length === 0) return false
 
-    const system = subject.systemCourse
-    if (!system || typeof system !== 'object') return false
-    if (typeof system.id !== 'string' || !Array.isArray(system.modules)) return false
-    if (system.modules.length === 0) return false
-    for (const module of system.modules) {
-      if (!module || typeof module.id !== 'string' || !Array.isArray(module.items)) return false
-      if (typeof module.name !== 'string' || typeof module.durationMin !== 'number') return false
-      for (const item of module.items) {
-        if (typeof item?.p !== 'undefined' && typeof item.p !== 'number') return false
-        if (typeof item?.bvid !== 'undefined' && typeof item.bvid !== 'string') return false
-        if (typeof item?.name !== 'string' || typeof item?.duration !== 'number') return false
+    for (const course of subject.courses) {
+      if (!course || typeof course !== 'object') return false
+      if (typeof course.id !== 'string' || !course.id) return false
+      // 课程 id 全局唯一（activeCourses 与搜索按 `${subjectId}:${courseId}` 定位）
+      if (courseIds.has(course.id)) return false
+      courseIds.add(course.id)
+      if (typeof course.name !== 'string' || !course.name) return false
+      if (!course.up || typeof course.up !== 'object') return false
+      if (typeof course.up.mid !== 'number' || typeof course.up.name !== 'string') return false
+
+      const system = course.systemCourse
+      if (!system || typeof system !== 'object') return false
+      if (typeof system.id !== 'string' || !Array.isArray(system.modules)) return false
+      if (system.modules.length === 0) return false
+      for (const module of system.modules) {
+        if (!module || typeof module.id !== 'string' || !Array.isArray(module.items)) return false
+        if (typeof module.name !== 'string' || typeof module.durationMin !== 'number') return false
+        for (const item of module.items) {
+          if (typeof item?.p !== 'undefined' && typeof item.p !== 'number') return false
+          if (typeof item?.bvid !== 'undefined' && typeof item.bvid !== 'string') return false
+          if (typeof item?.name !== 'string' || typeof item?.duration !== 'number') return false
+        }
       }
-    }
 
-    if (!Array.isArray(subject.topics)) return false
-    for (const topic of subject.topics) {
-      if (!topic || typeof topic.seasonId !== 'number' || !Array.isArray(topic.videos)) return false
-      if (typeof topic.id !== 'string' || typeof topic.title !== 'string') return false
-      for (const video of topic.videos) {
-        if (typeof video?.bvid !== 'string' || typeof video?.title !== 'string') return false
-        if (typeof video?.duration !== 'number') return false
+      if (!Array.isArray(course.topics)) return false
+      for (const topic of course.topics) {
+        if (!topic || typeof topic.seasonId !== 'number' || !Array.isArray(topic.videos)) return false
+        if (typeof topic.id !== 'string' || typeof topic.title !== 'string') return false
+        for (const video of topic.videos) {
+          if (typeof video?.bvid !== 'string' || typeof video?.title !== 'string') return false
+          if (typeof video?.duration !== 'number') return false
+        }
       }
     }
   }
@@ -60,7 +74,7 @@ export function isValidCoursesData(value: unknown): value is CoursesData {
 
 export function loadDataOverride(): CoursesData | null {
   try {
-    // v2 覆盖数据不兼容 v3 结构，清掉避免误用；App 会回退到内置 v3 数据
+    // v2/v3 覆盖数据不兼容 v4 结构，清掉避免误用；App 会回退到内置 v4 数据
     for (const key of LEGACY_DATA_OVERRIDE_KEYS) {
       try {
         window.localStorage.removeItem(key)
@@ -120,7 +134,15 @@ export const SUBJECT_BY_ID: Map<string, SubjectInfo> = new Map(
 export const DEFAULT_SUBJECT_ID = SUBJECTS[0]?.id ?? 'math'
 export const TOTAL_SUBJECTS = SUBJECTS.length
 
-/** 系统课知识点的存储 key：数学带分P；物理/独立视频带 BV */
+/** 科目默认课程（第一套课）id；数据异常时给空串兜底 */
+export function defaultCourseId(subjectId: string): string {
+  return SUBJECT_BY_ID.get(subjectId)?.courses[0]?.id ?? ''
+}
+
+/**
+ * 系统课知识点的存储 key（与 v3 完全一致，旧进度不迁移、不丢）：
+ * 带分P的（数学）`${subjectId}:s:${p}`；独立 BV 的（物理/语文）`${subjectId}:s:${bvid}`。
+ */
 export function systemKey(
   subjectId: string,
   item: { bvid: string; p?: number },
@@ -144,9 +166,16 @@ export function normalizeCover(url: string): string {
   return url.replace(/^http:\/\//, 'https://')
 }
 
-/** 一个科目拍平后的全部派生数据 */
+/** 一个「科目 × 一套课程」拍平后的全部派生数据（聚合口径都是当前课程） */
 export interface SubjectView {
+  /** 科目 */
   info: SubjectInfo
+  /** 当前老师这套课 */
+  course: CourseInfo
+  /** 该科目全部课程（顺序即切换顺序） */
+  courses: CourseInfo[]
+  courseIndex: number
+  hasMultipleCourses: boolean
   systemCourse: SystemCourse
   modules: ModuleInfo[]
   topics: TopicInfo[]
@@ -162,8 +191,12 @@ export interface SubjectView {
   totalSystemSeconds: number
 }
 
-function buildSubject(info: SubjectInfo): SubjectView {
-  const systemCourse = info.systemCourse
+function buildCourseView(
+  info: SubjectInfo,
+  course: CourseInfo,
+  courseIndex: number,
+): SubjectView {
+  const systemCourse = course.systemCourse
   const sharedBvid = systemCourse.bvid
 
   const systemItems: FlatSystemItem[] = systemCourse.modules.flatMap((module, moduleIndex) => {
@@ -174,6 +207,8 @@ function buildSubject(info: SubjectInfo): SubjectView {
         ...item,
         subjectId: info.id,
         subjectName: info.name,
+        courseId: course.id,
+        courseName: course.name,
         bvid,
         moduleId: module.id,
         moduleName: module.name,
@@ -183,12 +218,14 @@ function buildSubject(info: SubjectInfo): SubjectView {
     })
   })
 
-  const topicVideos: FlatTopicVideo[] = info.topics.flatMap((topic) =>
+  const topicVideos: FlatTopicVideo[] = course.topics.flatMap((topic) =>
     topic.videos.map((video) => ({
       ...video,
       cover: normalizeCover(video.cover),
       subjectId: info.id,
       subjectName: info.name,
+      courseId: course.id,
+      courseName: course.name,
       topicId: topic.id,
       topicTitle: topic.title,
       seasonId: topic.seasonId,
@@ -200,31 +237,89 @@ function buildSubject(info: SubjectInfo): SubjectView {
 
   return {
     info,
+    course,
+    courses: info.courses,
+    courseIndex,
+    hasMultipleCourses: info.courses.length > 1,
     systemCourse,
     modules: systemCourse.modules,
-    topics: info.topics,
+    topics: course.topics,
     systemItems,
     topicVideos,
     itemByKey: new Map(systemItems.map((item) => [item.key, item])),
     videoByKey: new Map(topicVideos.map((video) => [video.key, video])),
-    topicById: new Map(info.topics.map((topic) => [topic.id, topic])),
+    topicById: new Map(course.topics.map((topic) => [topic.id, topic])),
     totalKp: systemItems.length,
     totalModules: systemCourse.modules.length,
-    totalTopics: info.topics.length,
+    totalTopics: course.topics.length,
     totalTopicVideos: topicVideos.length,
     totalSystemSeconds,
   }
 }
 
-export const SUBJECT_VIEWS: SubjectView[] = SUBJECTS.map(buildSubject)
-export const SUBJECT_VIEW_BY_ID: Map<string, SubjectView> = new Map(
-  SUBJECT_VIEWS.map((subject) => [subject.info.id, subject]),
+/**
+ * 所有「科目 × 课程」视图拍平（搜索 / 全量统计聚合用）。
+ * 注意：不是「每个科目一个」，需要科目列表时用 `SUBJECTS` / `SUBJECT_SUMMARIES`。
+ */
+export const SUBJECT_VIEWS: SubjectView[] = SUBJECTS.flatMap((subject) =>
+  subject.courses.map((course, courseIndex) => buildCourseView(subject, course, courseIndex)),
 )
 
-/** 按 id 取科目；id 失效时回退到第一个科目 */
-export function getSubject(id?: string): SubjectView {
-  return (id ? SUBJECT_VIEW_BY_ID.get(id) : undefined) ?? SUBJECT_VIEWS[0]
+/** `${subjectId}:${courseId}` → 课程视图 */
+export const COURSE_VIEW_BY_KEY: Map<string, SubjectView> = new Map(
+  SUBJECT_VIEWS.map((view) => [`${view.info.id}:${view.course.id}`, view]),
+)
+
+/** 科目 → 该科目第一套课的视图（未记录课程 / 课程失效时的兜底） */
+export const SUBJECT_VIEW_BY_ID: Map<string, SubjectView> = new Map(
+  SUBJECT_VIEWS.filter((view) => view.courseIndex === 0).map((view) => [view.info.id, view]),
+)
+
+/**
+ * 按 id 取「科目 × 课程」视图：
+ * 科目 id 缺失 / 失效 → 第一个科目；课程 id 缺失 / 失效 → 该科目第一套课。
+ */
+export function getSubject(subjectId?: string, courseId?: string): SubjectView {
+  const subject = subjectId ? SUBJECT_BY_ID.get(subjectId) : undefined
+  const target = subject ?? SUBJECTS[0]
+  const course =
+    (courseId ? target.courses.find((item) => item.id === courseId) : undefined) ??
+    target.courses[0]
+  return COURSE_VIEW_BY_KEY.get(`${target.id}:${course.id}`) ?? SUBJECT_VIEWS[0]
 }
+
+/** 按 `${subjectId}:${courseId}` 精确取课程视图；没有时返回 undefined */
+export function getCourseView(subjectId: string, courseId: string): SubjectView | undefined {
+  return COURSE_VIEW_BY_KEY.get(`${subjectId}:${courseId}`)
+}
+
+/** 科目聚合统计（跨该科目全部课程求和），我的页「关于」用 */
+export interface SubjectSummary {
+  info: SubjectInfo
+  courses: CourseInfo[]
+  totalKp: number
+  totalModules: number
+  totalTopics: number
+  totalTopicVideos: number
+  totalSystemSeconds: number
+}
+
+export const SUBJECT_SUMMARIES: SubjectSummary[] = SUBJECTS.map((info) => {
+  const views = SUBJECT_VIEWS.filter((view) => view.info.id === info.id)
+  return {
+    info,
+    courses: info.courses,
+    totalKp: views.reduce((sum, view) => sum + view.totalKp, 0),
+    totalModules: views.reduce((sum, view) => sum + view.totalModules, 0),
+    totalTopics: views.reduce((sum, view) => sum + view.totalTopics, 0),
+    totalTopicVideos: views.reduce((sum, view) => sum + view.totalTopicVideos, 0),
+    totalSystemSeconds: views.reduce((sum, view) => sum + view.totalSystemSeconds, 0),
+  }
+})
+
+export const SUBJECT_SUMMARY_BY_ID: Map<string, SubjectSummary> = new Map(
+  SUBJECT_SUMMARIES.map((summary) => [summary.info.id, summary]),
+)
 
 export const ALL_SYSTEM_ITEMS: FlatSystemItem[] = SUBJECT_VIEWS.flatMap(
   (subject) => subject.systemItems,

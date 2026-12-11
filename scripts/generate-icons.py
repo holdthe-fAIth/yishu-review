@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Generate the "数理复习" app icon: PWA icons + Android legacy launcher icons.
+# Generate the "高中复习" app icon: PWA icons + Android legacy launcher icons.
 # Usage: python scripts/generate-icons.py
 from __future__ import annotations
 
@@ -14,17 +14,22 @@ ANDROID_RES = os.path.join(ROOT, "android", "app", "src", "main", "res")
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 FONT_CANDIDATES = [
+    # Windows（主开发机）
     r"C:\Windows\Fonts\msyhbd.ttc",
     r"C:\Windows\Fonts\msyh.ttc",
     r"C:\Windows\Fonts\simhei.ttf",
     r"C:\Windows\Fonts\arialbd.ttf",
+    # Linux / Android 手机 proot 环境
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/system/fonts/NotoSansCJK-Regular.ttc",
 ]
 FONT_PATH = next((p for p in FONT_CANDIDATES if os.path.exists(p)), None)
 
 # 粉（数学）→ 蓝（物理）
 C1 = (255, 143, 179)  # #FF8FB3
 C2 = (0, 174, 236)  # #00AEEC
-GLYPHS = "\u6570\u7406"  # 数理
+GLYPHS = "\u9ad8\u4e2d"  # 高中（App 名：高中复习）
 GAP_RATIO = 0.03
 
 

@@ -8,6 +8,8 @@ export interface StudyRecord {
   groupName: string
   subjectId: string
   subjectName: string
+  /** 所属课程 / 老师（v4 多课程；单课程科目也带，便于学习日历区分） */
+  courseName: string
   kind: 'system' | 'topic'
   /** 完成时间（毫秒时间戳） */
   at: number
@@ -28,6 +30,7 @@ export function buildStudyRecords(done: Record<string, DoneEntry>): StudyRecord[
         groupName: system.moduleName,
         subjectId: system.subjectId,
         subjectName: system.subjectName,
+        courseName: system.courseName,
         kind: 'system',
         at: entry.at,
         duration: system.duration,
@@ -43,6 +46,7 @@ export function buildStudyRecords(done: Record<string, DoneEntry>): StudyRecord[
         groupName: topic.topicTitle,
         subjectId: topic.subjectId,
         subjectName: topic.subjectName,
+        courseName: topic.courseName,
         kind: 'topic',
         at: entry.at,
         duration: topic.duration,

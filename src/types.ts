@@ -1,4 +1,4 @@
-/** ============ courses.json 数据结构（v3 多科目） ============ */
+/** ============ courses.json 数据结构（v4 科目 → 多套课程） ============ */
 
 export interface UpInfo {
   mid: number
@@ -67,40 +67,56 @@ export interface TopicInfo {
   videos: TopicVideo[]
 }
 
-/** 一个科目：自己的 UP 主、系统课和专题合集 */
-export interface SubjectInfo {
+/**
+ * 一套课程 = 一个 B站 UP 主的内容。
+ * math/physics 各 1 套；chinese 2 套（茉莉老师 / 叁月聚粮），对应 UI 上的老师切换。
+ */
+export interface CourseInfo {
+  /** 全局唯一：'yishu' | 'huangfuren' | 'moli' | 'sanyue' */
   id: string
+  /** 显示名：'一数' | '黄夫人' | '茉莉老师' | '叁月聚粮' */
   name: string
   up: UpInfo
   systemCourse: SystemCourse
   topics: TopicInfo[]
 }
 
+/** 一个科目：至少 1 套课程；顺序即默认 / 切换顺序 */
+export interface SubjectInfo {
+  id: string
+  name: string
+  courses: CourseInfo[]
+}
+
 export interface CoursesData {
-  version: number
+  version: 4
   generatedAt: string
   subjects: SubjectInfo[]
 }
 
 /** ============ 前端派生结构 ============ */
 
-/** 拍平后的系统课知识点（带科目/模块信息 + 存储 key） */
+/** 拍平后的系统课知识点（带科目/课程/模块信息 + 存储 key） */
 export interface FlatSystemItem extends Omit<SystemItem, 'bvid'> {
   subjectId: string
   subjectName: string
+  courseId: string
+  courseName: string
   /** 实际用于跳转的 BV 号（已解析继承关系） */
   bvid: string
   moduleId: string
   moduleName: string
   moduleIndex: number
-  /** `${subjectId}:s:...` */
+  /** `${subjectId}:s:...`（与 v3 相同，旧进度不丢） */
   key: string
 }
 
-/** 拍平后的专题视频（带科目/合集信息 + 存储 key） */
+/** 拍平后的专题视频（带科目/课程/合集信息 + 存储 key） */
 export interface FlatTopicVideo extends TopicVideo {
   subjectId: string
   subjectName: string
+  courseId: string
+  courseName: string
   topicId: string
   topicTitle: string
   seasonId: number
@@ -140,11 +156,13 @@ export interface Settings {
   updateUrl: string
   /** 当前科目 id；旧数据没有时默认数学 */
   activeSubject: string
+  /** 每个科目当前选中的课程（老师）id；缺省 / 失效时回退该科目第一套课 */
+  activeCourses: Record<string, string>
 }
 
 export interface AppState {
   v: 1
-  /** key：数学 `math:s:${p}`；物理 `physics:s:${bvid}`；专题 `${subjectId}:t:${seasonId}:${bvid}` */
+  /** key：数学 `math:s:${p}`；独立 BV `${subjectId}:s:${bvid}`；专题 `${subjectId}:t:${seasonId}:${bvid}` */
   done: Record<string, DoneEntry>
   pending?: PendingItem
   settings: Settings
