@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -42,7 +50,14 @@ import {
   topicStat,
   type ModuleStat,
 } from '../lib/progress'
-import { isTopicComplete, orderItems, orderTopicVideos, orderTopics } from '../lib/sort'
+import {
+  isModuleComplete,
+  isTopicComplete,
+  orderItems,
+  orderModuleStats,
+  orderTopicVideos,
+  orderTopics,
+} from '../lib/sort'
 import { useApp } from '../store/AppStore'
 import type { DoneEntry, FlatSystemItem, FlatTopicVideo, PlayTarget } from '../types'
 import './CoursePage.css'
@@ -175,7 +190,7 @@ interface SystemCardProps {
   onMenu: (menu: CardMenuState) => void
 }
 
-function SystemCard({
+const SystemCard = memo(function SystemCard({
   item,
   moduleName,
   colors,
@@ -262,7 +277,7 @@ function SystemCard({
       </div>
     </article>
   )
-}
+})
 
 /* ============================== 模块折叠分组 ============================== */
 
@@ -279,77 +294,101 @@ interface SystemModuleProps {
   onMenu: (menu: CardMenuState) => void
 }
 
-function SystemModule({
-  subject,
-  stat,
-  expanded,
-  done,
-  sortCompletedLast,
-  onToggleModule,
-  onToggleDone,
-  onPlay,
-  onMenu,
-}: SystemModuleProps) {
-  const module = stat.module
-  // 配色必须用模块的原始下标（stat.index），它在列表排序后不会变
-  const colors = useMemo(() => moduleColor(stat.index), [stat.index])
-  // 模块内：未学在前、已学在后（稳定排序，未学内容相对顺序不变）
-  const items = useMemo(
-    () =>
-      orderItems(
-        subject.systemItems.filter((item) => item.moduleId === module.id),
-        done,
-        sortCompletedLast,
-      ),
-    [subject.systemItems, module.id, done, sortCompletedLast],
-  )
-  const donePercent = percent(stat.ratio)
-  const complete = stat.total > 0 && stat.done >= stat.total
-  const gridId = `cp-module-${module.id}`
-
-  return (
-    <section className={`cp-module ${expanded ? 'is-open' : ''}`}>
-      <div className="cp-module__panel card">
-        <button
-          type="button"
-          className="cp-module__head"
-          onClick={() => onToggleModule(module.id)}
-          aria-expanded={expanded}
-          aria-controls={gridId}
-        >
-          <span className="cp-module__name">{module.name}</span>
-          <span className={`cp-module__count ${complete ? 'is-complete' : ''}`.trim()}>
-            {complete ? '✓ ' : ''}
-            {stat.done}/{stat.total}
-          </span>
-          <ChevronDownIcon
-            size={16}
-            className={`cp-module__chevron ${expanded ? 'is-open' : ''}`}
-          />
-        </button>
-        <div className="cp-module__bar progress-bar" aria-hidden="true">
-          <div className="progress-bar__fill" style={{ width: `${donePercent}%` }} />
-        </div>
-      </div>
-      {expanded ? (
-        <div className="cp-grid" id={gridId} role="group" aria-label={`${module.name}知识点`}>
-          {items.map((item) => (
-            <SystemCard
-              key={item.key}
-              item={item}
-              moduleName={module.name}
-              colors={colors}
-              done={Boolean(done[item.key])}
-              onToggleDone={onToggleDone}
-              onPlay={onPlay}
-              onMenu={onMenu}
-            />
-          ))}
-        </div>
-      ) : null}
-    </section>
-  )
+/**
+ * 模块级 memo：打勾只会让「被打勾的那个模块」重渲染，其余模块直接跳过。
+ *
+ * done 的引用每次打勾都会换新（比引用就等于没 memo），所以这里改为逐个比对本模块自己的知识点：
+ * 卡片打勾状态、模块完成数、进度条都只取决于这些 key，全都没变就可以安全复用上一次的渲染结果。
+ */
+function areSystemModulePropsEqual(prev: SystemModuleProps, next: SystemModuleProps): boolean {
+  if (
+    prev.subject !== next.subject ||
+    prev.stat.module !== next.stat.module ||
+    prev.expanded !== next.expanded ||
+    prev.sortCompletedLast !== next.sortCompletedLast ||
+    prev.onToggleModule !== next.onToggleModule ||
+    prev.onToggleDone !== next.onToggleDone ||
+    prev.onPlay !== next.onPlay ||
+    prev.onMenu !== next.onMenu
+  ) {
+    return false
+  }
+  const items = next.subject.itemsByModuleId.get(next.stat.module.id) ?? []
+  for (const item of items) {
+    if (Boolean(prev.done[item.key]) !== Boolean(next.done[item.key])) return false
+  }
+  return true
 }
+
+const SystemModule = memo(
+  function SystemModule({
+    subject,
+    stat,
+    expanded,
+    done,
+    sortCompletedLast,
+    onToggleModule,
+    onToggleDone,
+    onPlay,
+    onMenu,
+  }: SystemModuleProps) {
+    const module = stat.module
+    // 配色必须用模块的原始下标（stat.index），它在列表排序后不会变
+    const colors = useMemo(() => moduleColor(stat.index), [stat.index])
+    // 模块内：未学在前、已学在后（稳定排序，未学内容相对顺序不变）
+    const items = useMemo(
+      () => orderItems(subject.itemsByModuleId.get(module.id) ?? [], done, sortCompletedLast),
+      [subject.itemsByModuleId, module.id, done, sortCompletedLast],
+    )
+    const donePercent = percent(stat.ratio)
+    const complete = isModuleComplete(stat)
+    const gridId = `cp-module-${module.id}`
+
+    return (
+      <section className={`cp-module ${expanded ? 'is-open' : ''}`}>
+        <div className="cp-module__panel card">
+          <button
+            type="button"
+            className="cp-module__head"
+            onClick={() => onToggleModule(module.id)}
+            aria-expanded={expanded}
+            aria-controls={gridId}
+          >
+            <span className="cp-module__name">{module.name}</span>
+            <span className={`cp-module__count ${complete ? 'is-complete' : ''}`.trim()}>
+              {complete ? '✓ ' : ''}
+              {stat.done}/{stat.total}
+            </span>
+            <ChevronDownIcon
+              size={16}
+              className={`cp-module__chevron ${expanded ? 'is-open' : ''}`}
+            />
+          </button>
+          <div className="cp-module__bar progress-bar" aria-hidden="true">
+            <div className="progress-bar__fill" style={{ width: `${donePercent}%` }} />
+          </div>
+        </div>
+        {expanded ? (
+          <div className="cp-grid" id={gridId} role="group" aria-label={`${module.name}知识点`}>
+            {items.map((item) => (
+              <SystemCard
+                key={item.key}
+                item={item}
+                moduleName={module.name}
+                colors={colors}
+                done={Boolean(done[item.key])}
+                onToggleDone={onToggleDone}
+                onPlay={onPlay}
+                onMenu={onMenu}
+              />
+            ))}
+          </div>
+        ) : null}
+      </section>
+    )
+  },
+  areSystemModulePropsEqual,
+)
 
 /* ============================== 专题课卡片 ============================== */
 
@@ -362,7 +401,7 @@ interface TopicVideoCardProps {
   onMenu: (menu: CardMenuState) => void
 }
 
-function TopicVideoCard({
+const TopicVideoCard = memo(function TopicVideoCard({
   video,
   colors,
   done,
@@ -455,7 +494,7 @@ function TopicVideoCard({
       </div>
     </article>
   )
-}
+})
 
 /* ============================== 专题课视图 ============================== */
 
@@ -483,8 +522,8 @@ function TopicView({
 }: TopicViewProps) {
   // 合集 tab：全部刷完的合集排到最后，未刷完的保持原始顺序
   const topics = useMemo(
-    () => orderTopics(subject.topics, subject.info.id, done, sortCompletedLast),
-    [subject.topics, subject.info.id, done, sortCompletedLast],
+    () => orderTopics(subject.topics, subject, done, sortCompletedLast),
+    [subject, done, sortCompletedLast],
   )
   // 合集主题色固定按「原始下标」取，tab 重排后颜色不跟着换
   const topicColors = useMemo(() => {
@@ -501,12 +540,12 @@ function TopicView({
     () =>
       activeTopic
         ? orderTopicVideos(
-            subject.topicVideos.filter((video) => video.topicId === activeTopic.id),
+            subject.videosByTopicId.get(activeTopic.id) ?? [],
             done,
             sortCompletedLast,
           )
         : [],
-    [activeTopic, subject.topicVideos, done, sortCompletedLast],
+    [activeTopic, subject.videosByTopicId, done, sortCompletedLast],
   )
 
   return (
@@ -515,7 +554,7 @@ function TopicView({
         {topics.map((topic) => {
           const stat = topicStat(subject, done, topic.seasonId)
           const active = topic.id === activeTopic?.id
-          const complete = isTopicComplete(topic, subject.info.id, done)
+          const complete = isTopicComplete(topic, subject, done)
           return (
             <button
               key={topic.id}
@@ -563,23 +602,6 @@ function TopicView({
 
 /* ============================== 页面 ============================== */
 
-/** 模块是否已全部学完 */
-function isModuleComplete(stat: ModuleStat): boolean {
-  return stat.total > 0 && stat.done >= stat.total
-}
-
-/**
- * 系统课模块列表排序（v2）：
- * 全部学完的模块排到最后；未学完的保持原始复习顺序。
- * 注意 stat.index 仍是原始模块下标，配色 / 展开状态都用它，不受列表排序影响。
- */
-function orderModuleStats(stats: ModuleStat[], enabled: boolean): ModuleStat[] {
-  if (!enabled) return stats
-  return [...stats].sort(
-    (a, b) => Number(isModuleComplete(a)) - Number(isModuleComplete(b)),
-  )
-}
-
 export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { state, settings, toggleDone, updateSettings } = useApp()
   const { play } = useJump()
@@ -601,8 +623,7 @@ export function CoursePage({ onOpenSearch }: { onOpenSearch: () => void }) {
   // 选中合集按 id 记录：tab 排序后不会选错合集
   const [topicId, setTopicId] = useState<string>(
     () =>
-      orderTopics(subject.topics, subject.info.id, state.done, settings.sortCompletedLast)[0]
-        ?.id ??
+      orderTopics(subject.topics, subject, state.done, settings.sortCompletedLast)[0]?.id ??
       subject.topics[0]?.id ??
       '',
   )

@@ -13,6 +13,8 @@ export interface StudyRecord {
   kind: 'system' | 'topic'
   /** 完成时间（毫秒时间戳） */
   at: number
+  /** 完成日期（本地 YYYY-MM-DD）；按天筛选时直接比对，不用每次再 new Date */
+  dateKey: string
   duration: number
   durationText: string
 }
@@ -22,6 +24,7 @@ export function buildStudyRecords(done: Record<string, DoneEntry>): StudyRecord[
   const records: StudyRecord[] = []
   for (const [key, entry] of Object.entries(done)) {
     if (!entry?.at) continue
+    const dateKey = localDateKey(entry.at)
     const system = SYSTEM_ITEM_BY_KEY.get(key)
     if (system) {
       records.push({
@@ -33,6 +36,7 @@ export function buildStudyRecords(done: Record<string, DoneEntry>): StudyRecord[
         courseName: system.courseName,
         kind: 'system',
         at: entry.at,
+        dateKey,
         duration: system.duration,
         durationText: system.durationText,
       })
@@ -49,6 +53,7 @@ export function buildStudyRecords(done: Record<string, DoneEntry>): StudyRecord[
         courseName: topic.courseName,
         kind: 'topic',
         at: entry.at,
+        dateKey,
         duration: topic.duration,
         durationText: topic.durationText,
       })
@@ -84,7 +89,7 @@ export interface StudyDay {
 export function groupRecordsByDay(records: StudyRecord[]): StudyDay[] {
   const map = new Map<string, StudyDay>()
   for (const record of records) {
-    const date = localDateKey(record.at)
+    const date = record.dateKey
     let day = map.get(date)
     if (!day) {
       const d = new Date(record.at)
@@ -228,25 +233,5 @@ export function formatDayTitle(date: string): string {
 
 /** 从学习记录里筛出某一天的全部记录（保持传入顺序：时间倒序） */
 export function recordsForDate(records: StudyRecord[], date: string): StudyRecord[] {
-  return records.filter((record) => localDateKey(record.at) === date)
-}
-
-/** 最近 N 天每天的学习量（用于「本周/今天」统计） */
-export function studySummary(done: Record<string, DoneEntry>, now = Date.now()) {
-  const records = buildStudyRecords(done)
-  const startOfToday = new Date(now)
-  startOfToday.setHours(0, 0, 0, 0)
-  const dayStart = startOfToday.getTime()
-  const weekStart = dayStart - 6 * 86_400_000
-  const counts = { today: 0, week: 0, total: records.length, todayMinutes: 0 }
-  let todaySeconds = 0
-  for (const record of records) {
-    if (record.at >= dayStart) {
-      counts.today += 1
-      todaySeconds += record.duration
-    }
-    if (record.at >= weekStart) counts.week += 1
-  }
-  counts.todayMinutes = Math.round(todaySeconds / 60)
-  return counts
+  return records.filter((record) => record.dateKey === date)
 }

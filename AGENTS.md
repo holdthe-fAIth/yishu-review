@@ -73,6 +73,7 @@ src/
 │  ├─ history.ts             # 学习日历 / 每日记录 / 热力统计（带科目）
 │  ├─ sort.ts                # 已学内容排到最后（按 key）
 │  ├─ progress.ts            # 课程进度 / 模块进度 / 连续打卡 / 全科目统计
+│  ├─ search.ts              # 跨科目搜索（首次搜索时建一次小写索引，之后只做子串匹配）
 │  └─ format.ts              # 时长/日期/百分比格式化
 ├─ components/               # SubjectSwitch / TeacherSwitch / Cover / ProgressRing / CheckButton / Sheet / Toast / TabBar / ReturnPromptBar / UpdateBanner / Icons / Segmented / LevelTag
 ├─ pages/                    # CoursePage / KnowledgePage / MinePage / SearchPage（各自 CSS）
@@ -136,13 +137,14 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
    - `App.tsx` 给课程页/知识体系页的 `key` 是 `${subject.info.id}:${course.id}`：切老师会整体重挂载（展开状态、专题合集选择等全部重建）。
 3. **进度口径**
    - 课程页「继续复习」、知识体系页总进度环/模块列表 = **当前科目 + 当前课程**（`getSubject` 视图的 `totalKp` 等）。
-   - 我的页三张统计卡、学习日历、累计时长 = **全部科目合计**（`watchedCount` / `watchedSeconds` / `streakDays`）；模块完成率条形图跟随科目+老师切换。
+   - 我的页三张统计卡、学习日历、累计时长 = **全部科目合计**（`done` 条数 / `watchedSeconds` / `streakDays`）；模块完成率条形图跟随科目+老师切换。
    - 所有进度都是派生态，不落库；只存 `done` 的 key + 打勾时间。
+   - 视图里已预计算好索引（`itemsByModuleId` / `videosByTopicId` / `videosBySeasonId`），渲染时直接取，**不要再对 `systemItems` / `topicVideos` 做全量 filter**。
 4. **pending + 返回浮条**：跳转前写 `pending{key,name,at}`；`ReturnPromptBar` 监听 `visibilitychange/focus/pageshow`（APK 加 `appStateChange`），离开 ≥30s 弹浮条；打勾/忽略都会清 pending。
 5. **本地状态**：`yishu-review:state:v1`（唯一 key）。`done` 的 key 规则见第 3 节；`settings` 含 `activeSubject` + `activeCourses`。旧 `s:` / `t:` 在 `normalizeState` 里迁移为 `math:`，导入旧 JSON 也兼容；`activeCourses` 在 `sanitizeActiveCourses` 里只保留 string 值。
 6. **内容更新 / 数据覆盖**：`src/lib/updates.ts` + `src/data.ts`。PWA 默认拉同源 `data/courses.json`；APK 默认拉 `src/config.ts` 的 Pages 地址（`raw.githubusercontent.com` 国内不可用）。远程数据校验通过后写 `localStorage` 的 **`yishu-review:courses:v4`** 并刷新；旧 `:v3` / `:v2` 覆盖数据不兼容 v4，`loadDataOverride` 会清掉并回退内置；「恢复内置数据」清除覆盖。`isValidCoursesData` 只接受 `version >= 4` 的科目/课程结构。
 7. **已学排后**：`src/lib/sort.ts`，由设置 `sortCompletedLast` 控制；学完的模块排到列表末尾后由 `CoursePage` 自动收起（只处理「未完成 → 完成」瞬间，手动展开不误关）。
-8. **搜索**：搜全部课程的 `ALL_SYSTEM_ITEMS` + `ALL_TOPIC_VIDEOS`，结果标签「科目 · 老师 · 模块」。
+8. **搜索**：`src/lib/search.ts` 的 `searchAll()` 搜全部课程的 `ALL_SYSTEM_ITEMS` + `ALL_TOPIC_VIDEOS`（首次搜索建一次小写索引），难度筛选与 60 条上限在 `SearchPage`；结果标签「科目 · 老师 · 模块」。
 9. **响应式布局**：手机 480px 单列底部 tab；≥720px 框架放宽、卡片 3 列；≥900×600 横屏底部 tab 变左侧导航栏、内容 1120px、卡片最多 4 列。规则在 `src/index.css` 和各页 CSS 的 media query。
 10. **发布**：`git push origin main` → GitHub Actions 自动部署 Pages（工作流里 `VITE_BASE=/仓库名/`）；APK 用 `pnpm build:apk`。
 

@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ALL_SYSTEM_ITEMS,
-  ALL_TOPIC_VIDEOS,
   COURSE_VIEW_BY_KEY,
   TOTAL_KP,
   TOTAL_TOPIC_VIDEOS,
@@ -11,6 +9,7 @@ import {
 } from '../data'
 import { useApp } from '../store/AppStore'
 import { useJump } from '../lib/jump'
+import { searchAll, type SearchHit } from '../lib/search'
 import { LevelTag, normalizeLevel } from '../components/LevelTag'
 import { ArrowLeftIcon, CloseIcon, SearchIcon } from '../components/Icons'
 import { GeneratedCover, RemoteCover } from '../components/Cover'
@@ -24,10 +23,6 @@ interface SearchPageProps {
 }
 
 type LevelFilter = '全部' | '基础' | '中档' | '拔高'
-
-type SearchResult =
-  | { kind: 'system'; item: FlatSystemItem }
-  | { kind: 'topic'; video: FlatTopicVideo }
 
 const LEVEL_FILTERS: LevelFilter[] = ['全部', '基础', '中档', '拔高']
 
@@ -58,29 +53,15 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
 
   const keyword = query.trim().toLowerCase()
 
-  const results = useMemo<SearchResult[]>(() => {
+  const results = useMemo<SearchHit[]>(() => {
     if (!keyword) return []
-    const systemResults: SearchResult[] = ALL_SYSTEM_ITEMS.filter(
-      (item) =>
-        item.name.toLowerCase().includes(keyword) ||
-        item.moduleName.toLowerCase().includes(keyword) ||
-        item.subjectName.toLowerCase().includes(keyword) ||
-        item.courseName.toLowerCase().includes(keyword),
-    ).map((item) => ({ kind: 'system', item }))
-    const topicResults: SearchResult[] = ALL_TOPIC_VIDEOS.filter(
-      (video) =>
-        video.title.toLowerCase().includes(keyword) ||
-        video.topicTitle.toLowerCase().includes(keyword) ||
-        video.subjectName.toLowerCase().includes(keyword) ||
-        video.courseName.toLowerCase().includes(keyword),
-    ).map((video) => ({ kind: 'topic', video }))
-
-    let merged = [...systemResults, ...topicResults]
+    let merged = searchAll(keyword)
     if (level !== '全部') {
-      merged = merged.filter((result) => {
-        if (result.kind !== 'system') return false
-        return normalizeLevel(result.item.level, result.item.difficulty) === level
-      })
+      merged = merged.filter(
+        (result) =>
+          result.kind === 'system' &&
+          normalizeLevel(result.item.level, result.item.difficulty) === level,
+      )
     }
     return merged.slice(0, 60)
   }, [keyword, level])

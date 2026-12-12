@@ -12,7 +12,7 @@ import {
 import { formatHoursLabel, percent } from '../lib/format'
 import { useJump } from '../lib/jump'
 import { moduleStats, totalSystemProgress } from '../lib/progress'
-import { orderItems, orderModules } from '../lib/sort'
+import { orderItems, orderModuleStats } from '../lib/sort'
 import { useApp } from '../store/AppStore'
 import type { FlatSystemItem } from '../types'
 
@@ -53,31 +53,27 @@ export function KnowledgePage() {
    * 模块顺序：全部学完的模块排到最后（受设置项 sortCompletedLast 控制）。
    * moduleStats 的 index 对应原始顺序，排序后仍按 index 取回原始 stat。
    */
-  const orderedStats = useMemo(() => {
-    const statByIndex = new Map(stats.map((stat) => [stat.index, stat]))
-    const ordered = orderModules(
-      stats.map((stat) => ({ ...stat.module, index: stat.index })),
-      subject,
-      state.done,
-      settings.sortCompletedLast,
-    )
-    return ordered.flatMap((module) => {
-      const stat = statByIndex.get(module.index)
-      return stat ? [stat] : []
-    })
-  }, [stats, subject, state.done, settings.sortCompletedLast])
+  const orderedStats = useMemo(
+    () => orderModuleStats(stats, settings.sortCompletedLast),
+    [stats, settings.sortCompletedLast],
+  )
 
-  /** 每个模块展开后的 chip 顺序：已打勾的排到末尾，未学保持原顺序 */
+  /**
+   * 每个模块展开后的 chip 顺序：已打勾的排到末尾，未学保持原顺序。
+   * 只准备「已展开」的模块 —— 收起状态的模块不渲染 chip，没必要每次打勾都重排一遍。
+   */
   const chipsByModule = useMemo(() => {
     const map = new Map<number, ChipRow[]>()
     for (const stat of stats) {
-      const rows: ChipRow[] = subject.systemItems
-        .filter((item) => item.moduleId === stat.module.id)
-        .map((item) => ({ ...item, done: Boolean(state.done[item.key]) }))
+      if (!expanded.has(stat.index)) continue
+      const rows: ChipRow[] = (subject.itemsByModuleId.get(stat.module.id) ?? []).map((item) => ({
+        ...item,
+        done: Boolean(state.done[item.key]),
+      }))
       map.set(stat.index, orderItems(rows, state.done, settings.sortCompletedLast))
     }
     return map
-  }, [stats, subject, state.done, settings.sortCompletedLast])
+  }, [stats, expanded, subject, state.done, settings.sortCompletedLast])
 
   const allExpanded = expanded.size >= subject.totalModules
   const watchedLabel =

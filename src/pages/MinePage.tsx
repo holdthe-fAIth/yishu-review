@@ -41,7 +41,7 @@ import {
   type CalendarCell,
   type StudyRecord,
 } from '../lib/history'
-import { moduleStats, streakDays, watchedCount, watchedSeconds } from '../lib/progress'
+import { moduleStats, streakDays, watchedSeconds } from '../lib/progress'
 import {
   applyDataUpdate,
   checkContentUpdate,
@@ -192,11 +192,10 @@ export function MinePage() {
   )
   const allDays = useMemo(() => groupRecordsByDay(records), [records])
 
-  const doneCount = Object.keys(state.done).length
-  const videoCount = watchedCount(state.done)
-  const secondsWatched = watchedSeconds(state.done)
-  const duration = splitDurationLabel(secondsWatched)
-  const streak = streakDays(state.done)
+  const doneCount = useMemo(() => Object.keys(state.done).length, [state.done])
+  const secondsWatched = useMemo(() => watchedSeconds(state.done), [state.done])
+  const duration = useMemo(() => splitDurationLabel(secondsWatched), [secondsWatched])
+  const streak = useMemo(() => streakDays(state.done), [state.done])
   const remoteUpdate = updateInfo?.remote ?? null
   const sourcePreview = resolveUpdateUrl({ ...settings, updateUrl: urlDraft })
   const sourceLabel = settings.updateUrl.trim() || resolveUpdateUrl(settings) || '未设置'
@@ -355,7 +354,7 @@ export function MinePage() {
             <VideoIcon size={16} />
           </span>
           <p className="m-stat__num">
-            {formatCount(videoCount)}
+            {formatCount(doneCount)}
             <i>个</i>
           </p>
           <p className="m-stat__label">已看视频</p>

@@ -184,6 +184,12 @@ export interface SubjectView {
   itemByKey: Map<string, FlatSystemItem>
   videoByKey: Map<string, FlatTopicVideo>
   topicById: Map<string, TopicInfo>
+  /** 模块 id → 该模块的知识点（模块 id 唯一，由 verify:data 保证） */
+  itemsByModuleId: Map<string, FlatSystemItem[]>
+  /** 合集 id → 该合集的视频（省掉渲染时反复 filter 整个 course） */
+  videosByTopicId: Map<string, FlatTopicVideo[]>
+  /** seasonId → 该合集的视频（seasonId 唯一，由 verify:data 保证） */
+  videosBySeasonId: Map<number, FlatTopicVideo[]>
   totalKp: number
   totalModules: number
   totalTopics: number
@@ -199,9 +205,11 @@ function buildCourseView(
   const systemCourse = course.systemCourse
   const sharedBvid = systemCourse.bvid
 
-  const systemItems: FlatSystemItem[] = systemCourse.modules.flatMap((module, moduleIndex) => {
+  const systemItems: FlatSystemItem[] = []
+  const itemsByModuleId = new Map<string, FlatSystemItem[]>()
+  systemCourse.modules.forEach((module, moduleIndex) => {
     const moduleBvid = module.bvid ?? sharedBvid
-    return module.items.map((item) => {
+    const items = module.items.map((item) => {
       const bvid = item.bvid ?? moduleBvid ?? ''
       return {
         ...item,
@@ -216,10 +224,15 @@ function buildCourseView(
         key: systemKey(info.id, { bvid, p: item.p }, sharedBvid),
       }
     })
+    itemsByModuleId.set(module.id, items)
+    for (const item of items) systemItems.push(item)
   })
 
-  const topicVideos: FlatTopicVideo[] = course.topics.flatMap((topic) =>
-    topic.videos.map((video) => ({
+  const topicVideos: FlatTopicVideo[] = []
+  const videosByTopicId = new Map<string, FlatTopicVideo[]>()
+  const videosBySeasonId = new Map<number, FlatTopicVideo[]>()
+  for (const topic of course.topics) {
+    const videos = topic.videos.map((video) => ({
       ...video,
       cover: normalizeCover(video.cover),
       subjectId: info.id,
@@ -230,8 +243,11 @@ function buildCourseView(
       topicTitle: topic.title,
       seasonId: topic.seasonId,
       key: topicKey(info.id, topic.seasonId, video.bvid),
-    })),
-  )
+    }))
+    videosByTopicId.set(topic.id, videos)
+    videosBySeasonId.set(topic.seasonId, videos)
+    for (const video of videos) topicVideos.push(video)
+  }
 
   const totalSystemSeconds = systemItems.reduce((sum, item) => sum + item.duration, 0)
 
@@ -249,6 +265,9 @@ function buildCourseView(
     itemByKey: new Map(systemItems.map((item) => [item.key, item])),
     videoByKey: new Map(topicVideos.map((video) => [video.key, video])),
     topicById: new Map(course.topics.map((topic) => [topic.id, topic])),
+    itemsByModuleId,
+    videosByTopicId,
+    videosBySeasonId,
     totalKp: systemItems.length,
     totalModules: systemCourse.modules.length,
     totalTopics: course.topics.length,
