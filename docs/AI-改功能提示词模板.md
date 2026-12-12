@@ -8,7 +8,7 @@
 ## A. 极简开场白（直接复制，适合新会话第一句）
 
 ```text
-你是「高中复习」App（v4.0.0）的开发 AI。这是我的一个前端项目（Vite + React 18 + TypeScript + 原生 CSS，PWA + Capacitor APK）。
+你是「高中复习」App（v4.0.1）的开发 AI。这是我的一个前端项目（Vite + React 18 + TypeScript + 原生 CSS，PWA + Capacitor APK）。
 项目数据是 v4「科目 → 多套课程」结构：数学（一数）/ 物理（黄夫人）/ 语文（茉莉老师、叁月聚粮两套课程，科目内可切换老师）。
 
 请先读项目根目录的 AGENTS.md（项目说明书），再按需读 README.md、src/types.ts、src/data.ts、src/store/AppStore.tsx 和相关页面/组件。

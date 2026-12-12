@@ -1,4 +1,4 @@
-# 高中复习 · 数学 + 物理 + 语文（v4.0.0）
+# 高中复习 · 数学 + 物理 + 语文（v4.0.1）
 
 > B 站风格的「高中复习」进度本：把一数的数学、黄夫人的物理、茉莉老师 / 叁月聚粮的语文整理成知识体系，点知识点 → 深链跳 B站 App 播放对应视频 → 看完切回来 → 底部浮条一键打勾 → 卡片、模块、科目 / 老师进度与学习日历实时联动。
 >
@@ -102,11 +102,11 @@ APK 不进仓库（`.gitignore` 忽略 `*.apk`），需要时自己打包：
 pnpm build:apk   # = scripts/build-apk.ps1：vite build → cap sync → gradlew assembleDebug → 复制到根目录
 ```
 
-打包产物：**`yishu-review-4.0.0-debug.apk`**（项目根目录，约 4–5 MB）。**v4 尚未打包**，发布前需执行一次 `pnpm build:apk` 并在手机上覆盖安装、真机验证跳转分P。
+打包产物：**`yishu-review-4.0.1-debug.apk`**（项目根目录，约 4 MB），已附在 GitHub Release `v4.0.1`。改动 App 功能或版本号后需重新执行 `pnpm build:apk`，并在手机上覆盖安装、真机验证跳转分P。
 
 | 项 | 值 |
 | --- | --- |
-| 包名 / 版本 | `com.yishu.review` / versionCode **8**, versionName **4.0.0** |
+| 包名 / 版本 | `com.yishu.review` / versionCode **9**, versionName **4.0.1** |
 | 兼容 | Android 5.1+（minSdk 22，targetSdk 34） |
 | 签名 | Android Debug（v1+v2，可安装，不可上架应用商店） |
 | 能力 | Web 资源全部内置、断网可用；**点知识点直接唤起 B站 App**（`@capacitor/app-launcher`）；从 B站 切回来弹打勾浮条；支持数学 / 物理 / 语文三科目、语文内切换老师、平板横屏与全部 v4 功能 |
@@ -366,6 +366,7 @@ yishu-review/
 | **v3.0.0** | 新增**物理科目（黄夫人）**：36 模块 / 444 知识点 + 2 专题合集 / 89 视频；数学/物理一级切换；旧数学进度自动迁移；跨科目搜索、学习日历、统计与模块完成率；数据升级 v3 多科目结构；黄夫人物理抓取脚本 |
 | **v3.1.0** | 改名「数理复习」+ 粉蓝「数理」图标（PWA / Android / favicon）；课程页删除重复的总进度卡，只保留紧凑「继续复习」；平板 ≥720px 三列、≥900×600 横屏左侧导航栏 + 最宽 1120px 内容 + 最多 4 列卡片 |
 | **v4.0.0** | 改名「高中复习」、版本 4.0.0（APK versionCode 8）；新增**语文科目**：茉莉老师 5 模块 / 44 知识点 + 叁月聚粮 11 模块 / 191 知识点 + 1 专题 28 视频；数据升级 v4「科目 → 多套课程」结构，科目内可切换老师（`activeCourses`，旧进度不丢）；**修复 B站 App 深链分P 0 基导致的集数错位**（网页 `?p=` 保持 1 基、深链 `page = p - 1`，校准点 `play-links.ts` 的 `DEEP_PAGE_OFFSET = -1`）；远程覆盖数据升级 `yishu-review:courses:v4`（清掉旧 v3/v2）；新增 `verify:jump`（7 项）/ `verify:chinese` 并接入 `pnpm check` 与 CI；PWA / Android 图标重新生成为「高中」；数学专题数据刷新为 7 合集 / 323 视频 |
+| **v4.0.1** | 纯性能优化，行为不变（APK versionCode 9）。课程视图预计算模块 / 合集索引（`itemsByModuleId` / `videosByTopicId` / `videosBySeasonId`），进度统计与渲染不再全量 `filter`；模块排序改稳定分区；课程页模块分组改 `React.memo` + 逐项比对 `done`，打勾只重渲染被改的模块；新增 `src/lib/search.ts` 小写索引，搜索每次按键只做子串匹配；知识体系页只为已展开模块准备 chip；学习记录预存 `dateKey`；我的页统计 `useMemo`；清理无引用导出（净减约 30 行） |
 
 ### 验收结果
 
@@ -382,6 +383,14 @@ yishu-review/
 - 数据：`generatedAt = 2026-12-11T03:10:54.300Z`（version 4）
 - **真机跳转验收（2026-12-11，小米 Xiaomi 2410CRP4CC / Android 17，哔哩哔哩 App）**：直接打开深链实测 `page=0` → 第 1 个分P「一数指南」、`page=3` → 第 4 个分P「一本通介绍」、`page=5` → 第 6 个分P「子集的概念」→ **B站 App 分P 确认为 0 基**，`DEEP_PAGE_OFFSET = -1` 正确；用修好的构建在手机上点击「集合 → 子集的概念（p=6）」网页打开 `?p=6` 且标题为「集合】2子集的概念（易）」、点击「函数 → 引导课（p=18）」打开 `?p=18` 且标题为「函数】1引导课：高中为什么用f(x)」；语文独立 BV 点「材料啥都看不懂，作文次次满分」打开对应 BV 页面。旧 APK v3.1.0 复现了差一集现象（点「不等式解法梳理」p=3 实际打开第 4 个分P）。详细记录：[docs/v4-语文与跳转说明.md](docs/v4-语文与跳转说明.md)
 - 待办：**APK 未打包**（`pnpm build:apk` 产出 `yishu-review-4.0.0-debug.apk` 后覆盖安装验证）；**线上 Pages 仍是 v3.1 版**，需 push 后等 Actions 部署才生效
+
+**v4.0.1（2026-12-12 实测）**：
+- `pnpm check` 通过（copy-data + tsc + `verify:data` 153 项 + `verify:jump` 7 项 + `verify:chinese` + 含 Service Worker 的标准 PWA 构建）
+- `pnpm verify:ui`：**105 项全过**（完整构建，含 manifest / Service Worker / 离线打开），无 console 报错
+- 性能（Edge headless 480×900@2x，生产构建）：数学打勾（194 张卡片全展开）7.38 → 1.13 ms；物理打勾（444 张卡片全展开）32.94 → 16.63 ms；知识体系「收起全部」10.55 → 3.11 ms；我的页切科目 2.26 → 0.80 ms；纯计算路径 2–49x（模块排序 0.2649 → 0.0054 ms、搜索匹配 ~0.32 → 0.03 ms）
+- 剩余开销在浏览器合成 / 绘制（CPU profile 中 JS 仅约 3%），未改动任何样式与交互
+- APK：`pnpm build:apk` 产出 `yishu-review-4.0.1-debug.apk`（versionCode 9，4.0 MB），与 3.1.0 / 4.0.0 同一 debug 证书，可覆盖安装；已附到 GitHub Release `v4.0.1`
+- 数据：`generatedAt` 未变（2026-12-11T03:10:54.300Z，version 4）
 
 ---
 

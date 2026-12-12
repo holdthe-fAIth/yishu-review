@@ -1,7 +1,7 @@
 {
   "name": "yishu-review",
   "private": true,
-  "version": "4.0.0",
+  "version": "4.0.1",
   "license": "MIT",
   "type": "module",
   "description": "高中复习 · 数学/物理/语文目录型进度本：一数数学、黄夫人物理、茉莉老师/叁月聚粮语文（点知识点跳 B站 App，看完回来一键打勾；支持学习日历、内容更新、发布时间提示）",

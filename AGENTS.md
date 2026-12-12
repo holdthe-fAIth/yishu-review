@@ -1,4 +1,4 @@
-# AGENTS.md · 「高中复习」项目说明书（v4.0.0）
+# AGENTS.md · 「高中复习」项目说明书（v4.0.1）
 
 > 给**任何接手本项目的 AI / 开发者**：先读这个文件，再动手。它包含项目结构、v4 数据模型、核心机制、开发命令、验收方式、发布流程、踩过的坑和已知遗留。
 > 项目不依赖任何特定 AI 或对话——仓库是唯一事实来源。换电脑、换 AI、开新会话，读完这份 + README + 相关源码即可继续开发。
@@ -7,7 +7,7 @@
 
 ## 1. 项目是什么
 
-- **名称**：高中复习（v4.0.0）。仓库名 `yishu-review`、Android 包名 `com.yishu.review` 是历史遗留，**不改名**（改名会导致覆盖安装丢进度）。
+- **名称**：高中复习（v4.0.1）。仓库名 `yishu-review`、Android 包名 `com.yishu.review` 是历史遗留，**不改名**（改名会导致覆盖安装丢进度）。
 - **定位**：把 B站 4 位 UP 主的高中视频整理成「知识体系 + 打勾进度本」的 App；**不是播放器**，App 内不放视频。
   - 数学：一数（mid `14229967`）24 模块 / 194 知识点 + 7 专题合集 / 323 视频
   - 物理：黄夫人（mid `23630128`）36 / 444 + 2 / 89
@@ -63,7 +63,7 @@ public/data/courses.json     # 构建时由 data 复制（同源内容更新用�
 src/
 ├─ data.ts                   # 科目/课程接入、派生视图、key、远程覆盖、主题色、SUBJECT_SUMMARIES
 ├─ types.ts                  # 所有类型（v4 科目→多课程、State/Settings/PlayTarget）
-├─ config.ts                 # APP_NAME='高中复习'、APP_VERSION='4.0.0'、默认更新源、阈值常量
+├─ config.ts                 # APP_NAME='高中复习'、APP_VERSION='4.0.1'、默认更新源、阈值常量
 ├─ store/AppStore.tsx        # useReducer + Context + localStorage（唯一状态入口 + 旧 key 迁移 + activeCourses）
 ├─ lib/
 │  ├─ play-links.ts          # 网页 ?p=(1基) / App 深链 ?page=(0基) 换算；DEEP_PAGE_OFFSET 唯一校准点
@@ -229,14 +229,14 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 - [ ] 平板 1024×768：左侧导航栏、课程卡片 3 列；1280×800：4 列
 - [ ] UI 改动：`pnpm verify:ui` 全过（100+ 项，本机 `SKIP_PWA=1` 时 100 项全过、跳过 5 项 PWA；完整构建预计 105 项）
 - [ ] 真机 DEEP_PAGE_OFFSET 校准记录写入 `docs/v4-语文与跳转说明.md`
-- [ ] APK：`pnpm build:apk` 产出 `yishu-review-4.0.0-debug.apk`（versionCode 8）并覆盖安装验证
+- [ ] APK：`pnpm build:apk` 产出 `yishu-review-4.0.1-debug.apk`（versionCode 9）并覆盖安装验证
 - [ ] README / 版本号 / 验收记录同步更新
 
 ## 12. 发布与版本
 
-- 版本号：**4.0.0**（`package.json`、`src/config.ts` 的 `APP_VERSION`、`android/app/build.gradle` 的 `versionCode 8` / `versionName "4.0.0"` 保持一致）。
+- 版本号：**4.0.1**（`package.json`、`src/config.ts` 的 `APP_VERSION`、`android/app/build.gradle` 的 `versionCode 9` / `versionName "4.0.1"` 保持一致）。
 - 线上：push `main` 自动部署 Pages（约 1–2 分钟）。
-- APK：`pnpm build:apk` → 根目录 `yishu-review-4.0.0-debug.apk`（与旧版同 debug 签名，可覆盖安装，进度保留）。**v4 发布前必须重新打包**（旧 3.1.0 APK 不含语文/老师切换/跳转修复）。
+- APK：`pnpm build:apk` → 根目录 `yishu-review-4.0.1-debug.apk`（与旧版同 debug 签名，可覆盖安装，进度保留）。**改过 App 功能或版本号就要重新打包**，并把 APK + `.sha256` 附到对应 tag 的 GitHub Release。
 - 数据：`pnpm fetch:data` 更新数学、`pnpm fetch:physics` 更新物理（都会写 `data/courses.json` 和 `public/data/`）；语文按第 8 节手动流程；`refresh-data.yml` 每周自动刷数学+物理。
 - 自检：`pnpm check` 已含 `verify:data` + `verify:jump` + `verify:chinese`；UI 改动另跑 `pnpm verify:ui`（本机配合 `SKIP_PWA=1`，100 项全过）。
 - 提交信息用 `feat/fix/docs/chore/refactor` 前缀，一条 commit 一件事。
@@ -244,7 +244,7 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 ## 13. 已知遗留（v4 发布前确认）
 
 1. **真机 DEEP_PAGE_OFFSET 已校准（2026-12-11）**：小米 Xiaomi 2410CRP4CC / Android 17 上实测 B站 App 分P 为 **0 基**（`page=0`=第 1 个分P、`page=3`=第 4 个、`page=5`=第 6 个），`DEEP_PAGE_OFFSET = -1` 正确；修好的构建点集合/函数/语文三处均对准。记录见 `docs/v4-语文与跳转说明.md`。换 B站 版本/机型后仍可能变，重测方法见该文档。
-2. **APK 4.0.0 未打包**：代码已就绪，需在维护者机器上 `pnpm build:apk` 并覆盖安装验收（含真机跳转）。
+2. **APK 4.0.1 已打包并附到 GitHub Release v4.0.1**（含 `.sha256`）；真机覆盖安装与跳转仍需在手机上确认。
 3. **语文数据刷新未接入 `refresh-data.yml`**：目前手动 fetch + build + 合并进 `courses.json`。
 4. **数字需随数据刷新同步**：数学专题视频数会随 B站 合集更新（当前 323），`fetch:data` 后要同步 `scripts/verify-data.mjs` 的期望值（否则 verify 会报错）以及 README / 本文件的数字。
 5. **含 Service Worker 的标准 PWA 构建本机无法验证**：proot 环境只能用 `VITE_DISABLE_PWA=1` 构建 + `SKIP_PWA=1` 跑 100 项验收；标准 `pnpm build` 与完整 105 项由 CI / Windows 机器负责。
