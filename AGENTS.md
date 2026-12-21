@@ -244,7 +244,7 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 
 1. **真机 DEEP_PAGE_OFFSET 已校准（2026-12-11）**：小米 Xiaomi 2410CRP4CC / Android 17 上实测 B站 App 分P 为 **0 基**（`page=0`=第 1 个分P、`page=3`=第 4 个、`page=5`=第 6 个），`DEEP_PAGE_OFFSET = -1` 正确；修好的构建点集合/函数/语文三处均对准。记录见 `docs/v4-语文与跳转说明.md`。换 B站 版本/机型后仍可能变，重测方法见该文档。
 2. **APK 4.0.2 已打包**（`yishu-review-4.0.2.apk`，约 1.0 MB，versionCode 10，debug 签名可覆盖安装）；真机覆盖安装、启动与 B站 跳转仍需在手机上确认（R8 已保留 `com.getcapacitor.**` / `com.capacitorjs.plugins.**`）。
-3. **线上 Pages 数据落后**：2026-12-14 / 12-21 两次 `refresh-data.yml` 自动提交未触发 Pages 部署（`GITHUB_TOKEN` 推送不触发工作流），线上仍是 12-12 构建；下次 push 后自动部署最新数据。
+3. **自动刷数据不会触发 Pages 部署**：`refresh-data.yml` 用 `GITHUB_TOKEN` 提交的数据更新不会触发 `deploy-pages.yml`（GitHub 限制），线上数据要等下一次人工 push；v4.0.2 已 push 并部署，线上为 12-21 数据。以后可在 refresh 工作流里显式触发部署或改用 PAT。
 4. **语文数据刷新未接入 `refresh-data.yml`**：目前手动 fetch + build + 合并进 `courses.json`。
 5. **数字需随数据刷新同步**：数学专题视频数会随 B站 合集更新（当前 323），`fetch:data` 后要同步 `scripts/verify-data.mjs` 的期望值（否则 verify 会报错）以及 README / 本文件的数字。
 6. **含 Service Worker 的标准 PWA 构建本机无法验证**：proot 环境只能用 `VITE_DISABLE_PWA=1` 构建 + `SKIP_PWA=1` 跑 100 项验收；标准 `pnpm build` 与完整 105 项由 CI / Windows 机器负责。

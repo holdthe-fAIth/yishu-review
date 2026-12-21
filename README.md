@@ -402,6 +402,7 @@ yishu-review/
 - 源码：`src/` 7863 → 3691 行（TS/TSX 5242 → 3241、CSS 2621 → 450；有效代码 6610 → 3207 行，-51.5%）；dist 主 JS 466.8 → 458.1 KB（含 262 KB 内联数据；压缩后 gzip 145.5 KB）、CSS 32.2 → 31.6 KB；PWA 预缓存 952 → 783 KiB（`data/courses.json` 压紧 426 → 262 KB）
 - APK：`pnpm build:apk` 产出 `yishu-review-4.0.2.apk`（versionCode 10，**1.02 MB** / 1,073,170 字节，较 4.0.1 的 4.14 MB **-74%**，SHA256 `9a143294af4ae3a5d5ca437e667ad50cd04a822330fa663909e3aacb0bc6c802`），与旧版同一 debug 证书（`2141cba4…feb6`），可覆盖安装
 - 说明：本地 `targetSdk 34` 下 release 构建的 R8 规则已保留 `com.getcapacitor.**` / `com.capacitorjs.plugins.**`；**真机安装与 B站 跳转仍需在手机上确认**
+- 发布（2026-12-21）：已 push `main` 并打 tag `v4.0.2`、发布 GitHub Release（APK + `.sha256` + LICENSE + NOTICE）；`Verify` / `Deploy PWA` 工作流均成功，线上 <https://holdthe-faith.github.io/yishu-review/> 为 v4.0.2 构建（`assets/index-DgA63lRg.js`）且 `data/courses.json` 已更新到 2026-12-21
 
 ---
 
