@@ -1,10 +1,6 @@
 export type NormalizedLevel = '基础' | '中档' | '拔高' | ''
 
-const LEVEL_CLASS: Record<string, string> = {
-  基础: 'is-basic',
-  中档: 'is-mid',
-  拔高: 'is-hard',
-}
+const LEVEL_CLASS: Record<string, string> = { 基础: 'is-basic', 中档: 'is-mid', 拔高: 'is-hard' }
 
 /** 数据里 level 字段为主；缺失时从 difficulty 文案推断 */
 export function normalizeLevel(level: string, difficulty = ''): NormalizedLevel {
@@ -16,17 +12,9 @@ export function normalizeLevel(level: string, difficulty = ''): NormalizedLevel 
   return ''
 }
 
-interface LevelTagProps {
-  level: string
-  difficulty?: string
-  className?: string
-}
-
 /** 难度标签：基础=绿 / 中档=橙 / 拔高=红 */
-export function LevelTag({ level, difficulty = '', className = '' }: LevelTagProps) {
+export function LevelTag({ level, difficulty = '' }: { level: string; difficulty?: string }) {
   const normalized = normalizeLevel(level, difficulty)
   if (!normalized) return null
-  return (
-    <span className={`tag-level ${LEVEL_CLASS[normalized]} ${className}`.trim()}>{normalized}</span>
-  )
+  return <span className={`tag-level ${LEVEL_CLASS[normalized]}`}>{normalized}</span>
 }

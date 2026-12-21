@@ -3,7 +3,6 @@ import { CheckIcon } from './Icons'
 interface CheckButtonProps {
   done: boolean
   onToggle: () => void
-  /** 视觉圆点尺寸 */
   size?: number
   /** on-cover：封面上的深色底；light：白底卡片上用 */
   variant?: 'on-cover' | 'light'
@@ -11,10 +10,7 @@ interface CheckButtonProps {
   className?: string
 }
 
-/**
- * 卡片右上角的「打勾」热区（A 版关键：和卡片主体跳转完全分开）
- * 自带 stopPropagation，点它绝不会触发跳转。
- */
+/** 卡片右上角打勾热区：stopPropagation，点它绝不触发跳转 */
 export function CheckButton({
   done,
   onToggle,
@@ -23,18 +19,17 @@ export function CheckButton({
   label,
   className = '',
 }: CheckButtonProps) {
-  const hotSize = size + 16
-
+  const stop = (event: { stopPropagation: () => void }) => event.stopPropagation()
   return (
     <button
       type="button"
       className={`check-btn check-btn--${variant} ${done ? 'is-done' : ''} ${className}`.trim()}
-      style={{ width: hotSize, height: hotSize }}
+      style={{ width: size + 16, height: size + 16 }}
       aria-label={label ?? (done ? '取消完成' : '标记完成')}
       aria-pressed={done}
-      onPointerDown={(event) => event.stopPropagation()}
-      onMouseDown={(event) => event.stopPropagation()}
-      onTouchStart={(event) => event.stopPropagation()}
+      onPointerDown={stop}
+      onMouseDown={stop}
+      onTouchStart={stop}
       onClick={(event) => {
         event.stopPropagation()
         event.preventDefault()

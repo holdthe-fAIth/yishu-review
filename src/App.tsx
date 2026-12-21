@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { AppProvider, useApp } from './store/AppStore'
 import { ToastProvider } from './components/Toast'
 import { JumpProvider } from './lib/jump'
@@ -17,28 +17,22 @@ function AppShell() {
   const [tab, setTab] = useState<TabKey>('course')
   const [searchOpen, setSearchOpen] = useState(false)
 
-  const openSearch = useCallback(() => setSearchOpen(true), [])
-  const closeSearch = useCallback(() => setSearchOpen(false), [])
-
   // 课程页 / 知识体系页按「科目 + 老师课程」重挂载：切老师后展开状态、合集选择全部重建
-  const activeView = getSubject(
-    settings.activeSubject,
-    settings.activeCourses[settings.activeSubject],
-  )
-  const activeKey = `${activeView.info.id}:${activeView.course.id}`
+  const view = getSubject(settings.activeSubject, settings.activeCourses[settings.activeSubject])
+  const activeKey = `${view.info.id}:${view.course.id}`
 
   return (
     <div className="app">
       <div className="app__frame">
         <main className="screen" key={tab}>
-          {tab === 'course' ? <CoursePage key={activeKey} onOpenSearch={openSearch} /> : null}
+          {tab === 'course' ? <CoursePage key={activeKey} onOpenSearch={() => setSearchOpen(true)} /> : null}
           {tab === 'knowledge' ? <KnowledgePage key={activeKey} /> : null}
           {tab === 'mine' ? <MinePage /> : null}
         </main>
         <UpdateBanner />
         <ReturnPromptBar />
         <TabBar tab={tab} onChange={setTab} />
-        <SearchPage open={searchOpen} onClose={closeSearch} />
+        <SearchPage open={searchOpen} onClose={() => setSearchOpen(false)} />
       </div>
     </div>
   )

@@ -1,308 +1,53 @@
-/* ============================================================
-   课程首页（A 版 · 目录型）
-   class 统一加 cp- 前缀，避免与其他页面样式冲突。
-   颜色 / 圆角 / 阴影全部走 index.css 的 CSS 变量，暗色自动适配。
-   ============================================================ */
+/* 课程首页（class 统一 cp- 前缀；颜色 / 圆角 / 阴影走 index.css 变量） */
+.cp-page { padding-bottom: 10px; }
+.cp-head { padding-bottom: 12px; }
+.cp-head__text { min-width: 0; }
+.cp-head__updated { white-space: nowrap; }
+.cp-subject { display: flex; flex-direction: column; gap: 8px; padding: 0 0 10px; }
+.cp-continue { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 0 4px; }
+.cp-continue__btn { flex: none; padding: 8px 16px; border-radius: 999px; font-size: 13px; }
+.cp-continue__hint { min-width: 0; overflow: hidden; color: var(--text-2); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.cp-seg { padding: 12px 0; }
 
-.cp-page {
-  padding-bottom: 10px;
-}
+/* 系统课：模块折叠 */
+.cp-modules { display: flex; flex-direction: column; gap: 12px; }
+.cp-module { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cp-module__panel { overflow: hidden; }
+.cp-module__head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px 9px; text-align: left; }
+.cp-module__head:active { opacity: 0.62; }
+.cp-module__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.cp-module__count { flex: none; color: var(--text-2); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cp-module__count.is-complete { color: var(--green); }
+.cp-module__chevron { flex: none; color: var(--text-2); transition: transform 0.2s ease; }
+.cp-module__chevron.is-open { transform: rotate(180deg); }
+.cp-module__bar { margin: 0 14px 12px; }
 
-.cp-head {
-  padding-bottom: 12px;
-}
+/* 2 列卡片网格（系统课 / 专题课共用） */
+.cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.cp-card { position: relative; display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 6px 6px 9px; overflow: hidden; text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.cp-card:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.cp-card__cover { position: relative; min-width: 0; }
+.cp-card__check { position: absolute; top: 0; right: 0; z-index: 3; }
+.cp-card__body { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 0 3px; }
+.cp-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; transition: color 0.18s ease; }
+.cp-card__meta { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 18px; }
+.cp-card__views { display: inline-flex; align-items: center; gap: 3px; color: var(--text-2); font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cp-card__pubdate { flex: none; margin-left: auto; padding-left: 4px; color: var(--text-2); font-size: 11px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cp-card.is-done .cp-card__title { color: var(--text-2); }
+.cp-card.is-done::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--pink); }
+.cp-card .cover__img { -webkit-user-drag: none; user-select: none; }
 
-.cp-head__text {
-  min-width: 0;
-}
-
-/* 页头「内容更新于 YYYY-MM-DD」：跟在副标题后面，尽量不拆行 */
-.cp-head__updated {
-  white-space: nowrap;
-}
-
-/* 一级科目切换（数学 / 物理 / 语文）+ 二级老师切换（语文两套课），上下排 */
-.cp-subject {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 0 10px;
-}
-
-/* ---------------- 紧凑「继续复习」入口（总进度在知识体系页） ---------------- */
-
-.cp-continue {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 0 0 4px;
-}
-
-.cp-continue__btn {
-  flex: none;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-}
-
-.cp-continue__hint {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--text-2);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ---------------- 分段控件 ---------------- */
-
-.cp-seg {
-  padding: 12px 0;
-}
-
-/* ---------------- 系统课：模块折叠 ---------------- */
-
-.cp-modules {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cp-module {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.cp-module__panel {
-  overflow: hidden;
-}
-
-.cp-module__head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 14px 9px;
-  text-align: left;
-}
-
-.cp-module__head:active {
-  opacity: 0.62;
-}
-
-.cp-module__name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.cp-module__count {
-  flex: none;
-  color: var(--text-2);
-  font-size: 12px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 模块全部学完：计数变绿 + 勾，提示它已被排到后面 */
-.cp-module__count.is-complete {
-  color: var(--green);
-}
-
-.cp-module__chevron {
-  flex: none;
-  color: var(--text-2);
-  transition: transform 0.2s ease;
-}
-
-.cp-module__chevron.is-open {
-  transform: rotate(180deg);
-}
-
-.cp-module__bar {
-  margin: 0 14px 12px;
-}
-
-/* ---------------- 2 列卡片网格（系统课 / 专题课共用） ---------------- */
-
-.cp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  min-width: 0;
-}
-
-/* ---------------- 卡片 ---------------- */
-
-.cp-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  padding: 6px 6px 9px;
-  overflow: hidden;
-  text-align: left;
-  cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: manipulation;
-}
-
-.cp-card:focus-visible {
-  outline: 2px solid var(--pink);
-  outline-offset: 2px;
-}
-
-.cp-card__cover {
-  position: relative;
-  min-width: 0;
-}
-
-/* 右上角打勾热区：绝对定位，独立于卡片主体跳转 */
-.cp-card__check {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 3;
-}
-
-.cp-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  padding: 0 3px;
-}
-
-.cp-card__title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  transition: color 0.18s ease;
-}
-
-.cp-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  min-height: 18px;
-}
-
-.cp-card__views {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--text-2);
-  font-size: 11px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* v2：标题下「发布时间」次要文本（如「3 年前」），靠右放，不挤占左侧标签/播放量 */
-.cp-card__pubdate {
-  flex: none;
-  margin-left: auto;
-  padding-left: 4px;
-  color: var(--text-2);
-  font-size: 11px;
-  line-height: 1;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 已完成：标题变灰 + 卡片底部一条满格粉线 */
-.cp-card.is-done .cp-card__title {
-  color: var(--text-2);
-}
-
-.cp-card.is-done::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--pink);
-}
-
-.cp-card .cover__img {
-  -webkit-user-drag: none;
-  user-select: none;
-}
-
-/* ---------------- 专题课：横滑合集 tab ---------------- */
-
-.cp-topic {
-  min-width: 0;
-}
-
-.cp-tabs {
-  display: flex;
-  gap: 8px;
-  /* 全宽横滑：左右各借一点页面内边距，滑到边缘时不会被 12px 内边距截断 */
-  margin: 0 calc(-1 * var(--page-x)) 12px;
-  padding: 1px var(--page-x) 2px;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: var(--page-x);
-}
-
-.cp-tab {
-  flex: none;
-  /* 标题较长（如「高中数学大合集」）时先截断，不允许单个 tab 撑破 480px 容器 */
-  max-width: min(74vw, 300px);
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.cp-tab__title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cp-tab__count {
-  flex: none;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.72;
-}
-
-/* 合集全部刷完：计数变绿 + 勾（它已被排到 tab 末尾） */
-.cp-tab.is-complete:not(.is-active) .cp-tab__count {
-  color: var(--green);
-  opacity: 1;
-}
-
-/* ---------------- 平板：更宽的卡片网格 ---------------- */
+/* 专题课：横滑合集 tab */
+.cp-topic { min-width: 0; }
+.cp-tabs { display: flex; gap: 8px; margin: 0 calc(-1 * var(--page-x)) 12px; padding: 1px var(--page-x) 2px; overscroll-behavior-x: contain; scroll-padding-inline: var(--page-x); }
+.cp-tab { flex: none; max-width: min(74vw, 300px); gap: 6px; white-space: nowrap; }
+.cp-tab__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cp-tab__count { flex: none; font-size: 11px; font-variant-numeric: tabular-nums; opacity: 0.72; }
+.cp-tab.is-complete:not(.is-active) .cp-tab__count { color: var(--green); opacity: 1; }
 
 @media (min-width: 720px) {
-  .cp-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
+  .cp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 }
-
 @media (min-width: 1100px) {
-  .cp-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
+  .cp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }

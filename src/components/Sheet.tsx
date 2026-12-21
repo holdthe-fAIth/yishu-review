@@ -14,22 +14,17 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
     if (!open) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previous
-    }
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    function onKeyDown(event: KeyboardEvent) {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
 
   if (!open) return null
-
   return createPortal(
     <div className="sheet-root" role="dialog" aria-modal="true" aria-label={title}>
       <div className="sheet-backdrop" onClick={onClose} />
@@ -47,19 +42,21 @@ export interface ActionSheetItem {
   key: string
   label: string
   icon?: ReactNode
-  danger?: boolean
   onClick: () => void
 }
 
-interface ActionSheetProps {
+/** 长按卡片弹出的操作菜单 */
+export function ActionSheet({
+  open,
+  title,
+  items,
+  onClose,
+}: {
   open: boolean
   title?: string
   items: ActionSheetItem[]
   onClose: () => void
-}
-
-/** 长按卡片弹出的操作菜单 */
-export function ActionSheet({ open, title, items, onClose }: ActionSheetProps) {
+}) {
   return (
     <Sheet open={open} onClose={onClose} title={title}>
       <div className="action-list">
@@ -67,7 +64,7 @@ export function ActionSheet({ open, title, items, onClose }: ActionSheetProps) {
           <button
             key={item.key}
             type="button"
-            className={`action-list__item ${item.danger ? 'action-list__item--danger' : ''}`}
+            className="action-list__item"
             onClick={() => {
               onClose()
               item.onClick()

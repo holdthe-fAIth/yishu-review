@@ -1,12 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  COURSE_VIEW_BY_KEY,
-  TOTAL_KP,
-  TOTAL_TOPIC_VIDEOS,
-  moduleChar,
-  moduleColor,
-  topicGradient,
-} from '../data'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { COURSE_VIEW_BY_KEY, TOTAL_KP, TOTAL_TOPIC_VIDEOS, moduleChar, moduleColor, topicGradient } from '../data'
 import { useApp } from '../store/AppStore'
 import { useJump } from '../lib/jump'
 import { searchAll, type SearchHit } from '../lib/search'
@@ -17,77 +10,66 @@ import { CheckButton } from '../components/CheckButton'
 import type { FlatSystemItem, FlatTopicVideo } from '../types'
 import './SearchPage.css'
 
-interface SearchPageProps {
-  open: boolean
-  onClose: () => void
-}
-
 type LevelFilter = '全部' | '基础' | '中档' | '拔高'
-
 const LEVEL_FILTERS: LevelFilter[] = ['全部', '基础', '中档', '拔高']
 
-/** 全屏搜索页：跨科目搜索系统课知识点 + 专题视频，支持难度筛选 */
-export function SearchPage({ open, onClose }: SearchPageProps) {
+function ResultRow(props: {
+  cover: ReactNode; title: string; meta: ReactNode; done: boolean; label: string
+  onToggle: () => void; onPlay: () => void
+}) {
+  return (
+    <li className="search-result">
+      <button type="button" className="search-result__main pressable" onClick={props.onPlay}>
+        <div className="search-result__cover">{props.cover}</div>
+        <div className="search-result__info">
+          <div className="search-result__title">{props.title}</div>
+          <div className="search-result__meta">{props.meta}</div>
+        </div>
+      </button>
+      <CheckButton variant="light" done={props.done} onToggle={props.onToggle} label={props.label} />
+    </li>
+  )
+}
+
+/** 全屏搜索页：跨科目搜索知识点 + 专题视频，支持难度筛选 */
+export function SearchPage({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { state, toggleDone } = useApp()
   const { play } = useJump()
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState<LevelFilter>('全部')
   const inputRef = useRef<HTMLInputElement>(null)
+  const keyword = query.trim().toLowerCase()
 
   useEffect(() => {
     if (!open) return
     setQuery('')
     setLevel('全部')
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 80)
-    return () => window.clearTimeout(timer)
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
-    }
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 80)
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
-
-  const keyword = query.trim().toLowerCase()
 
   const results = useMemo<SearchHit[]>(() => {
     if (!keyword) return []
-    let merged = searchAll(keyword)
-    if (level !== '全部') {
-      merged = merged.filter(
-        (result) =>
-          result.kind === 'system' &&
-          normalizeLevel(result.item.level, result.item.difficulty) === level,
-      )
-    }
-    return merged.slice(0, 60)
+    const hits = searchAll(keyword)
+    const filtered = level === '全部'
+      ? hits
+      : hits.filter((hit) => hit.kind === 'system' && normalizeLevel(hit.item.level, hit.item.difficulty) === level)
+    return filtered.slice(0, 60)
   }, [keyword, level])
 
   if (!open) return null
 
-  const jumpToSystem = (item: FlatSystemItem) => {
-    play({
-      kind: 'system',
-      key: item.key,
-      name: item.name,
-      bvid: item.bvid,
-      p: item.p,
-      subtitle: item.moduleName,
-    })
+  const jumpSystem = (item: FlatSystemItem) => {
+    play({ kind: 'system', key: item.key, name: item.name, bvid: item.bvid, p: item.p, subtitle: item.moduleName })
     onClose()
   }
-
-  const jumpToTopic = (video: FlatTopicVideo) => {
-    play({
-      kind: 'topic',
-      key: video.key,
-      name: video.title,
-      bvid: video.bvid,
-      subtitle: video.topicTitle,
-    })
+  const jumpTopic = (video: FlatTopicVideo) => {
+    play({ kind: 'topic', key: video.key, name: video.title, bvid: video.bvid, subtitle: video.topicTitle })
     onClose()
   }
 
@@ -99,21 +81,10 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
         </button>
         <div className="search-page__input-wrap">
           <SearchIcon size={16} />
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索知识点 / 专题视频"
-            aria-label="搜索知识点或专题视频"
-            enterKeyHint="search"
-          />
+          <input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)}
+            placeholder="搜索知识点 / 专题视频" aria-label="搜索知识点或专题视频" enterKeyHint="search" />
           {query ? (
-            <button
-              type="button"
-              className="search-page__clear"
-              onClick={() => setQuery('')}
-              aria-label="清空搜索"
-            >
+            <button type="button" className="search-page__clear" onClick={() => setQuery('')} aria-label="清空搜索">
               <CloseIcon size={14} />
             </button>
           ) : null}
@@ -122,13 +93,8 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
 
       <div className="search-page__filters hscroll">
         {LEVEL_FILTERS.map((item) => (
-          <button
-            key={item}
-            type="button"
-            className={`chip ${level === item ? 'is-active' : ''}`}
-            onClick={() => setLevel(item)}
-            aria-pressed={level === item}
-          >
+          <button key={item} type="button" className={`chip ${level === item ? 'is-active' : ''}`.trim()}
+            onClick={() => setLevel(item)} aria-pressed={level === item}>
             {item === '全部' ? '全部难度' : item}
           </button>
         ))}
@@ -151,86 +117,47 @@ export function SearchPage({ open, onClose }: SearchPageProps) {
               if (result.kind === 'system') {
                 const { item } = result
                 const gradient = moduleColor(item.moduleIndex)
+                const done = Boolean(state.done[item.key])
                 return (
-                  <li key={`s-${item.key}`} className="search-result">
-                    <button
-                      type="button"
-                      className="search-result__main pressable"
-                      onClick={() => jumpToSystem(item)}
-                    >
-                      <div className="search-result__cover">
-                        <GeneratedCover
-                          char={moduleChar(item.moduleName)}
-                          from={gradient.from}
-                          to={gradient.to}
-                          durationText={item.durationText}
-                        />
-                      </div>
-                      <div className="search-result__info">
-                        <div className="search-result__title">{item.name}</div>
-                        <div className="search-result__meta">
-                          <span>
-                            {item.subjectName} · {item.courseName} · {item.moduleName}
-                          </span>
-                          {item.no ? <span>第 {item.no} 讲</span> : null}
-                          <LevelTag level={item.level} difficulty={item.difficulty} />
-                        </div>
-                      </div>
-                    </button>
-                    <CheckButton
-                      variant="light"
-                      done={Boolean(state.done[item.key])}
-                      onToggle={() => toggleDone(item.key)}
-                      label={`${state.done[item.key] ? '取消' : '标记'}完成：${item.name}`}
-                    />
-                  </li>
+                  <ResultRow
+                    key={`s-${item.key}`}
+                    cover={<GeneratedCover char={moduleChar(item.moduleName)} from={gradient.from} to={gradient.to} durationText={item.durationText} />}
+                    title={item.name}
+                    meta={
+                      <>
+                        <span>{item.subjectName} · {item.courseName} · {item.moduleName}</span>
+                        {item.no ? <span>第 {item.no} 讲</span> : null}
+                        <LevelTag level={item.level} difficulty={item.difficulty} />
+                      </>
+                    }
+                    done={done}
+                    label={`${done ? '取消' : '标记'}完成：${item.name}`}
+                    onToggle={() => toggleDone(item.key)}
+                    onPlay={() => jumpSystem(item)}
+                  />
                 )
               }
-
               const { video } = result
-              // 按 `${subjectId}:${courseId}` 反查课程视图，取合集原始下标决定主题色
-              const topicIndex =
-                COURSE_VIEW_BY_KEY.get(
-                  `${video.subjectId}:${video.courseId}`,
-                )?.topics.findIndex((topic) => topic.seasonId === video.seasonId) ?? -1
+              // 按课程视图里合集的原始下标取主题色
+              const view = COURSE_VIEW_BY_KEY.get(`${video.subjectId}:${video.courseId}`)
+              const topicIndex = view?.topics.findIndex((topic) => topic.seasonId === video.seasonId) ?? -1
               const gradient = topicGradient(Math.max(0, topicIndex))
+              const done = Boolean(state.done[video.key])
               return (
-                <li key={`t-${video.key}`} className="search-result">
-                  <button
-                    type="button"
-                    className="search-result__main pressable"
-                    onClick={() => jumpToTopic(video)}
-                  >
-                    <div className="search-result__cover">
-                      <RemoteCover
-                        src={video.cover}
-                        alt={video.title}
-                        fallbackChar={video.topicTitle.charAt(0)}
-                        from={gradient.from}
-                        to={gradient.to}
-                        durationText={
-                          video.partCount && video.partCount > 1
-                            ? `${video.partCount} 讲`
-                            : video.durationText
-                        }
-                      />
-                    </div>
-                    <div className="search-result__info">
-                      <div className="search-result__title">{video.title}</div>
-                      <div className="search-result__meta">
-                        <span>
-                          {video.subjectName} · {video.courseName} · 专题 · {video.topicTitle}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                  <CheckButton
-                    variant="light"
-                    done={Boolean(state.done[video.key])}
-                    onToggle={() => toggleDone(video.key)}
-                    label={`${state.done[video.key] ? '取消' : '标记'}完成：${video.title}`}
-                  />
-                </li>
+                <ResultRow
+                  key={`t-${video.key}`}
+                  cover={
+                    <RemoteCover src={video.cover} alt={video.title} fallbackChar={video.topicTitle.charAt(0)}
+                      from={gradient.from} to={gradient.to}
+                      durationText={video.partCount && video.partCount > 1 ? `${video.partCount} 讲` : video.durationText} />
+                  }
+                  title={video.title}
+                  meta={<span>{video.subjectName} · {video.courseName} · 专题 · {video.topicTitle}</span>}
+                  done={done}
+                  label={`${done ? '取消' : '标记'}完成：${video.title}`}
+                  onToggle={() => toggleDone(video.key)}
+                  onPlay={() => jumpTopic(video)}
+                />
               )
             })}
           </ul>

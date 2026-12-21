@@ -7,8 +7,10 @@ android {
         applicationId "com.yishu.review"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 9
-        versionName "4.0.1"
+        versionCode 10
+        versionName "4.0.2"
+        // App 只有中文 / 英文兜底：裁掉 appcompat 等库里的其余语言资源，缩小 resources.arsc
+        resourceConfigurations += ['zh', 'en']
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -18,8 +20,11 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 压缩 + 资源裁剪；仍用 debug 签名，可与旧版覆盖安装并保留进度
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

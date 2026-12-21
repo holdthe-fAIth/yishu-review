@@ -1,4 +1,4 @@
-# AGENTS.md · 「高中复习」项目说明书（v4.0.1）
+# AGENTS.md · 「高中复习」项目说明书（v4.0.2）
 
 > 给**任何接手本项目的 AI / 开发者**：先读这个文件，再动手。它包含项目结构、v4 数据模型、核心机制、开发命令、验收方式、发布流程、踩过的坑和已知遗留。
 > 项目不依赖任何特定 AI 或对话——仓库是唯一事实来源。换电脑、换 AI、开新会话，读完这份 + README + 相关源码即可继续开发。
@@ -7,7 +7,7 @@
 
 ## 1. 项目是什么
 
-- **名称**：高中复习（v4.0.1）。仓库名 `yishu-review`、Android 包名 `com.yishu.review` 是历史遗留，**不改名**（改名会导致覆盖安装丢进度）。
+- **名称**：高中复习（v4.0.2）。仓库名 `yishu-review`、Android 包名 `com.yishu.review` 是历史遗留，**不改名**（改名会导致覆盖安装丢进度）。
 - **定位**：把 B站 4 位 UP 主的高中视频整理成「知识体系 + 打勾进度本」的 App；**不是播放器**，App 内不放视频。
   - 数学：一数（mid `14229967`）24 模块 / 194 知识点 + 7 专题合集 / 323 视频
   - 物理：黄夫人（mid `23630128`）36 / 444 + 2 / 89
@@ -59,11 +59,11 @@ data/
 ├─ courses.json              # v4 生产数据：数学 24/194/7/323、物理 36/444/2/89、语文 16/235(44+191)/1/28
 ├─ chinese-raw.json          # 语文原始抓取缓存（两位老师全部合集，可复现/核对）
 └─ chinese-subject.json      # 语文科目对象（build 脚本产物，已合并进 courses.json）
-public/data/courses.json     # 构建时由 data 复制（同源内容更新用，git 忽略）
+public/data/courses.json     # 构建时由 data 压缩复制（同源内容更新用，git 忽略）
 src/
 ├─ data.ts                   # 科目/课程接入、派生视图、key、远程覆盖、主题色、SUBJECT_SUMMARIES
 ├─ types.ts                  # 所有类型（v4 科目→多课程、State/Settings/PlayTarget）
-├─ config.ts                 # APP_NAME='高中复习'、APP_VERSION='4.0.1'、默认更新源、阈值常量
+├─ config.ts                 # APP_NAME='高中复习'、APP_VERSION='4.0.2'、默认更新源
 ├─ store/AppStore.tsx        # useReducer + Context + localStorage（唯一状态入口 + 旧 key 迁移 + activeCourses）
 ├─ lib/
 │  ├─ play-links.ts          # 网页 ?p=(1基) / App 深链 ?page=(0基) 换算；DEEP_PAGE_OFFSET 唯一校准点
@@ -71,14 +71,13 @@ src/
 │  ├─ jump.tsx               # 跳转 + pending + 确认弹窗
 │  ├─ updates.ts             # 检查内容更新 / 应用远程数据
 │  ├─ history.ts             # 学习日历 / 每日记录 / 热力统计（带科目）
-│  ├─ sort.ts                # 已学内容排到最后（按 key）
-│  ├─ progress.ts            # 课程进度 / 模块进度 / 连续打卡 / 全科目统计
+│  ├─ progress.ts            # 模块/课程进度、连续打卡、累计时长 + 已学排后（原 sort.ts 已并入）
 │  ├─ search.ts              # 跨科目搜索（首次搜索时建一次小写索引，之后只做子串匹配）
 │  └─ format.ts              # 时长/日期/百分比格式化
-├─ components/               # SubjectSwitch / TeacherSwitch / Cover / ProgressRing / CheckButton / Sheet / Toast / TabBar / ReturnPromptBar / UpdateBanner / Icons / Segmented / LevelTag
+├─ components/               # Segmented(含 CourseSwitches) / Cover / ProgressRing / CheckButton / Sheet(含 ActionSheet) / Toast / TabBar / ReturnPromptBar / UpdateBanner / Icons / LevelTag
 ├─ pages/                    # CoursePage / KnowledgePage / MinePage / SearchPage（各自 CSS）
 ├─ App.tsx                   # 3 tab 壳 + Providers（按「科目:课程」key 重挂载课程/知识体系页）
-├─ index.css                 # 设计 token + 全局/共享组件样式（暗色变量）
+├─ index.css                 # 设计 token + 全局/共享组件样式（一行一条规则的紧凑写法，暗色变量）
 └─ main.tsx                  # 入口（浏览器注册 SW；APK 内跳过）
 scripts/                     # 数据抓取/校验、跳转校验、e2e、截图、APK 打包、图标生成
 android/                     # Capacitor Android 工程（build/ 等已 gitignore）
@@ -125,15 +124,15 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 
 1. **B站 跳转：网页 `?p=` 1 基、App 深链 `?page=` 0 基**（v4 修复点）
    - `src/lib/play-links.ts` 是**唯一换算处**：`WEB_PAGE_BASE = 1`、`DEEP_PAGE_OFFSET = -1`；`buildPlayLinks()` 同时生成 `deep`（`bilibili://video/{bvid}?page={p-1}`）和 `web`（`https://www.bilibili.com/video/{bvid}?p={p}`）；`buildAndroidIntent()` 的 intent 数据段用深链 page（0 基），`S.browser_fallback_url` 用网页 p（1 基）。
-   - `src/lib/bilibili.ts` 转导出这些函数，并保留旧名 `PAGE_OFFSET = DEEP_PAGE_OFFSET` 兼容；**不要在其他文件里再写 offset**。
+   - `src/lib/bilibili.ts` 转导出这些函数；**不要在其他文件里再写 offset**。
    - 独立 BV（物理/语文知识点、所有专题视频）不带任何 page；数学系统课分P必须带。
    - 真机校准：`bilibili://video/BV147411K7xu?page=0` 是合集第 1 个分P、`?page=1` 是第 2 个分P → 保持 `-1`（数据里首个知识点是 `p=2`，对应 `page=1`）；若 `?page=1` 才是第 1 个分P → 改 `0`；改完跑 `pnpm verify:jump` + 3 个不同模块真机验收。诊断入口「我的 → 测试 B站 跳转」会显示「第 N 分P → page=N-1、网页 ?p=N」。
    - Android intent / APK `@capacitor/app-launcher` 细节见 `bilibili.ts` 注释：`canOpenUrl` 只接受包名；APK 里直接 `openUrl(深链)` 并按 `completed` 判断，失败降级；Android 11+ 需要 Manifest `<queries>`。
 2. **科目 → 多套课程（老师）**
    - `src/data.ts`：`getSubject(subjectId?, courseId?)` 返回「科目 × 当前课程」视图 `SubjectView`（聚合口径都是当前课程）；课程 id 缺失/失效回退该科目第一套课。
-   - `SUBJECT_VIEWS` = 所有「科目 × 课程」拍平（搜索/统计用）；`COURSE_VIEW_BY_KEY`（`${subjectId}:${courseId}` → 视图）；`SUBJECT_VIEW_BY_ID`（科目 → 第一套课视图）；`SUBJECT_SUMMARIES`（科目跨课程聚合，我的页「关于」用）。
+   - `SUBJECT_VIEWS` = 所有「科目 × 课程」拍平（搜索/统计用）；`COURSE_VIEW_BY_KEY`（`${subjectId}:${courseId}` → 视图）；`SUBJECT_SUMMARIES`（科目跨课程聚合，我的页「关于」用）。
    - `settings.activeCourses: Record<subjectId, courseId>` 记住每个科目选中的老师；旧 state 没有该字段时 normalize 补 `{}`，失效 id 读取时回退第一套。
-   - `TeacherSwitch`（复用 `Segmented`，`size='sm'`）在科目有 >1 套课时才渲染；课程页 / 知识体系页 / 我的页（模块完成率）三处都挂。
+   - `CourseSwitches`（`components/Segmented.tsx`，复用 `Segmented`，老师切换 `size='sm'`）在科目有 >1 套课时才渲染老师行；课程页 / 知识体系页 / 我的页（模块完成率）三处共用，选中状态直接写回 `settings`。
    - `App.tsx` 给课程页/知识体系页的 `key` 是 `${subject.info.id}:${course.id}`：切老师会整体重挂载（展开状态、专题合集选择等全部重建）。
 3. **进度口径**
    - 课程页「继续复习」、知识体系页总进度环/模块列表 = **当前科目 + 当前课程**（`getSubject` 视图的 `totalKp` 等）。
@@ -143,7 +142,7 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 4. **pending + 返回浮条**：跳转前写 `pending{key,name,at}`；`ReturnPromptBar` 监听 `visibilitychange/focus/pageshow`（APK 加 `appStateChange`），离开 ≥30s 弹浮条；打勾/忽略都会清 pending。
 5. **本地状态**：`yishu-review:state:v1`（唯一 key）。`done` 的 key 规则见第 3 节；`settings` 含 `activeSubject` + `activeCourses`。旧 `s:` / `t:` 在 `normalizeState` 里迁移为 `math:`，导入旧 JSON 也兼容；`activeCourses` 在 `sanitizeActiveCourses` 里只保留 string 值。
 6. **内容更新 / 数据覆盖**：`src/lib/updates.ts` + `src/data.ts`。PWA 默认拉同源 `data/courses.json`；APK 默认拉 `src/config.ts` 的 Pages 地址（`raw.githubusercontent.com` 国内不可用）。远程数据校验通过后写 `localStorage` 的 **`yishu-review:courses:v4`** 并刷新；旧 `:v3` / `:v2` 覆盖数据不兼容 v4，`loadDataOverride` 会清掉并回退内置；「恢复内置数据」清除覆盖。`isValidCoursesData` 只接受 `version >= 4` 的科目/课程结构。
-7. **已学排后**：`src/lib/sort.ts`，由设置 `sortCompletedLast` 控制；学完的模块排到列表末尾后由 `CoursePage` 自动收起（只处理「未完成 → 完成」瞬间，手动展开不误关）。
+7. **已学排后**：`src/lib/progress.ts`（`orderItems` / `orderModuleStats` / `orderTopics`，稳定的「未完成在前、已完成在后」分区），由设置 `sortCompletedLast` 控制；学完的模块排到列表末尾后由 `CoursePage` 自动收起（只处理「未完成 → 完成」瞬间，手动展开不误关）。
 8. **搜索**：`src/lib/search.ts` 的 `searchAll()` 搜全部课程的 `ALL_SYSTEM_ITEMS` + `ALL_TOPIC_VIDEOS`（首次搜索建一次小写索引），难度筛选与 60 条上限在 `SearchPage`；结果标签「科目 · 老师 · 模块」。
 9. **响应式布局**：手机 480px 单列底部 tab；≥720px 框架放宽、卡片 3 列；≥900×600 横屏底部 tab 变左侧导航栏、内容 1120px、卡片最多 4 列。规则在 `src/index.css` 和各页 CSS 的 media query。
 10. **发布**：`git push origin main` → GitHub Actions 自动部署 Pages（工作流里 `VITE_BASE=/仓库名/`）；APK 用 `pnpm build:apk`。
@@ -165,10 +164,10 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 **加一位老师（同一科目多一套课程）**
 1. 在 `data/courses.json` 对应科目 `courses[]` 追加 `CourseInfo`（id 全局唯一，`up` 填写，`systemCourse.modules` 完整，`topics` 可为空）。
 2. 跑 `pnpm verify:data`；需要精确计数时在 `scripts/verify-data.mjs` 的期望表里补该课程。
-3. UI 无需改代码：`hasMultipleCourses` 为 true 时 `TeacherSwitch` 自动出现，`activeCourses` 自动记住选择。
+3. UI 无需改代码：该科目 `courses.length > 1` 时 `CourseSwitches` 自动出现老师切换，`activeCourses` 自动记住选择。
 
 **加一个新科目**
-1. `data/courses.json` `subjects[]` 追加科目（至少 1 套课程，`version: 4` 不变）；`SubjectSwitch` 读取 `SUBJECTS` 自动渲染。
+1. `data/courses.json` `subjects[]` 追加科目（至少 1 套课程，`version: 4` 不变）；`CourseSwitches` 读取 `SUBJECTS` 自动渲染。
 2. `scripts/verify-data.mjs` 的 `SUBJECT_EXPECTATIONS` / `CHINESE_EXPECTATION` 补校验。
 3. 存储 key 用 `${subjectId}:…` 前缀；如果该科目是独立 BV，用 `${subjectId}:s:${bvid}`，不要复用 `math:s:{p}`。
 4. 数据由抓取脚本产出时，遵循「只写入自己的科目，保留其他科目原样」（参考 `fetch-data.mjs` / `fetch-physics.mjs` 的 `extras` 处理）。
@@ -229,14 +228,14 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 - [ ] 平板 1024×768：左侧导航栏、课程卡片 3 列；1280×800：4 列
 - [ ] UI 改动：`pnpm verify:ui` 全过（100+ 项，本机 `SKIP_PWA=1` 时 100 项全过、跳过 5 项 PWA；完整构建预计 105 项）
 - [ ] 真机 DEEP_PAGE_OFFSET 校准记录写入 `docs/v4-语文与跳转说明.md`
-- [ ] APK：`pnpm build:apk` 产出 `yishu-review-4.0.1-debug.apk`（versionCode 9）并覆盖安装验证
+- [ ] APK：`pnpm build:apk` 产出 `yishu-review-4.0.2.apk`（versionCode 10，release + R8 + 资源裁剪，debug 签名）并覆盖安装验证
 - [ ] README / 版本号 / 验收记录同步更新
 
 ## 12. 发布与版本
 
-- 版本号：**4.0.1**（`package.json`、`src/config.ts` 的 `APP_VERSION`、`android/app/build.gradle` 的 `versionCode 9` / `versionName "4.0.1"` 保持一致）。
-- 线上：push `main` 自动部署 Pages（约 1–2 分钟）。
-- APK：`pnpm build:apk` → 根目录 `yishu-review-4.0.1-debug.apk`（与旧版同 debug 签名，可覆盖安装，进度保留）。**改过 App 功能或版本号就要重新打包**，并把 APK + `.sha256` 附到对应 tag 的 GitHub Release。
+- 版本号：**4.0.2**（`package.json`、`src/config.ts` 的 `APP_VERSION`、`android/app/build.gradle` 的 `versionCode 10` / `versionName "4.0.2"` 保持一致）。
+- 线上：push `main` 自动部署 Pages（约 1–2 分钟）。注意 `refresh-data.yml` 用 `GITHUB_TOKEN` 自动提交的数据不会触发 `deploy-pages.yml`，下次人工 push 才会把最新数据带上线。
+- APK：`pnpm build:apk` → 根目录 `yishu-review-4.0.2.apk`（release 构建：R8 + shrinkResources + 仅 zh/en 资源 + 剔除 PWA 专用资源；仍用 debug 证书签名，可与旧版覆盖安装、进度保留；脚本会打印 SHA256）。**改过 App 功能或版本号就要重新打包**，并把 APK + `.sha256` 附到对应 tag 的 GitHub Release。
 - 数据：`pnpm fetch:data` 更新数学、`pnpm fetch:physics` 更新物理（都会写 `data/courses.json` 和 `public/data/`）；语文按第 8 节手动流程；`refresh-data.yml` 每周自动刷数学+物理。
 - 自检：`pnpm check` 已含 `verify:data` + `verify:jump` + `verify:chinese`；UI 改动另跑 `pnpm verify:ui`（本机配合 `SKIP_PWA=1`，100 项全过）。
 - 提交信息用 `feat/fix/docs/chore/refactor` 前缀，一条 commit 一件事。
@@ -244,7 +243,8 @@ pnpm build:apk           # 打 Android APK（需要 .tools 便携 JDK/SDK，见 
 ## 13. 已知遗留（v4 发布前确认）
 
 1. **真机 DEEP_PAGE_OFFSET 已校准（2026-12-11）**：小米 Xiaomi 2410CRP4CC / Android 17 上实测 B站 App 分P 为 **0 基**（`page=0`=第 1 个分P、`page=3`=第 4 个、`page=5`=第 6 个），`DEEP_PAGE_OFFSET = -1` 正确；修好的构建点集合/函数/语文三处均对准。记录见 `docs/v4-语文与跳转说明.md`。换 B站 版本/机型后仍可能变，重测方法见该文档。
-2. **APK 4.0.1 已打包并附到 GitHub Release v4.0.1**（含 `.sha256`）；真机覆盖安装与跳转仍需在手机上确认。
-3. **语文数据刷新未接入 `refresh-data.yml`**：目前手动 fetch + build + 合并进 `courses.json`。
-4. **数字需随数据刷新同步**：数学专题视频数会随 B站 合集更新（当前 323），`fetch:data` 后要同步 `scripts/verify-data.mjs` 的期望值（否则 verify 会报错）以及 README / 本文件的数字。
-5. **含 Service Worker 的标准 PWA 构建本机无法验证**：proot 环境只能用 `VITE_DISABLE_PWA=1` 构建 + `SKIP_PWA=1` 跑 100 项验收；标准 `pnpm build` 与完整 105 项由 CI / Windows 机器负责。
+2. **APK 4.0.2 已打包**（`yishu-review-4.0.2.apk`，约 1.0 MB，versionCode 10，debug 签名可覆盖安装）；真机覆盖安装、启动与 B站 跳转仍需在手机上确认（R8 已保留 `com.getcapacitor.**` / `com.capacitorjs.plugins.**`）。
+3. **线上 Pages 数据落后**：2026-12-14 / 12-21 两次 `refresh-data.yml` 自动提交未触发 Pages 部署（`GITHUB_TOKEN` 推送不触发工作流），线上仍是 12-12 构建；下次 push 后自动部署最新数据。
+4. **语文数据刷新未接入 `refresh-data.yml`**：目前手动 fetch + build + 合并进 `courses.json`。
+5. **数字需随数据刷新同步**：数学专题视频数会随 B站 合集更新（当前 323），`fetch:data` 后要同步 `scripts/verify-data.mjs` 的期望值（否则 verify 会报错）以及 README / 本文件的数字。
+6. **含 Service Worker 的标准 PWA 构建本机无法验证**：proot 环境只能用 `VITE_DISABLE_PWA=1` 构建 + `SKIP_PWA=1` 跑 100 项验收；标准 `pnpm build` 与完整 105 项由 CI / Windows 机器负责。

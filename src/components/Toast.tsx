@@ -1,12 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 interface ToastApi {
@@ -16,29 +8,24 @@ interface ToastApi {
 const ToastContext = createContext<ToastApi | null>(null)
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [message, setMessage] = useState<string | null>(null)
-  const [tick, setTick] = useState(0)
-
-  const showToast = useCallback((text: string) => {
-    setMessage(text)
-    setTick((n) => n + 1)
-  }, [])
-
+  const [toast, setToast] = useState<{ text: string; id: number } | null>(null)
+  const showToast = useCallback(
+    (text: string) => setToast((prev) => ({ text, id: (prev?.id ?? 0) + 1 })),
+    [],
+  )
   useEffect(() => {
-    if (!message) return
-    const timer = window.setTimeout(() => setMessage(null), 2400)
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), 2400)
     return () => window.clearTimeout(timer)
-  }, [message, tick])
-
+  }, [toast])
   const value = useMemo<ToastApi>(() => ({ showToast }), [showToast])
-
   return (
     <ToastContext.Provider value={value}>
       {children}
-      {message
+      {toast
         ? createPortal(
-            <div className="toast" role="status" aria-live="polite" key={tick}>
-              {message}
+            <div className="toast" role="status" aria-live="polite" key={toast.id}>
+              {toast.text}
             </div>,
             document.body,
           )

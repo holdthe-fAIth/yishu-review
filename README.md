@@ -1,4 +1,4 @@
-# 高中复习 · 数学 + 物理 + 语文（v4.0.1）
+# 高中复习 · 数学 + 物理 + 语文（v4.0.2）
 
 > B 站风格的「高中复习」进度本：把一数的数学、黄夫人的物理、茉莉老师 / 叁月聚粮的语文整理成知识体系，点知识点 → 深链跳 B站 App 播放对应视频 → 看完切回来 → 底部浮条一键打勾 → 卡片、模块、科目 / 老师进度与学习日历实时联动。
 >
@@ -99,16 +99,17 @@ ssh -tt -o StrictHostKeyChecking=no -R 80:localhost:4173 serveo.net
 APK 不进仓库（`.gitignore` 忽略 `*.apk`），需要时自己打包：
 
 ```bash
-pnpm build:apk   # = scripts/build-apk.ps1：vite build → cap sync → gradlew assembleDebug → 复制到根目录
+pnpm build:apk   # = scripts/build-apk.ps1：vite build → cap sync → 剔除 PWA 专用文件 → gradlew assembleRelease（R8 + 资源裁剪）→ 复制到根目录
 ```
 
-打包产物：**`yishu-review-4.0.1-debug.apk`**（项目根目录，约 4 MB），已附在 GitHub Release `v4.0.1`。改动 App 功能或版本号后需重新执行 `pnpm build:apk`，并在手机上覆盖安装、真机验证跳转分P。
+打包产物：**`yishu-review-4.0.2.apk`**（项目根目录，约 1.0 MB；旧版 4.0.1 debug 包约 4.1 MB）。改动 App 功能或版本号后需重新执行 `pnpm build:apk`，并在手机上覆盖安装、真机验证跳转分P。
 
 | 项 | 值 |
 | --- | --- |
-| 包名 / 版本 | `com.yishu.review` / versionCode **9**, versionName **4.0.1** |
+| 包名 / 版本 | `com.yishu.review` / versionCode **10**, versionName **4.0.2** |
 | 兼容 | Android 5.1+（minSdk 22，targetSdk 34） |
-| 签名 | Android Debug（v1+v2，可安装，不可上架应用商店） |
+| 签名 | Android Debug 证书（release 构建也用同一 debug keystore 签名，v1+v2，可覆盖安装，不可上架应用商店） |
+| 体积优化 | release 构建开启 R8 压缩 + `shrinkResources`；只保留 zh/en 资源；splash 由 11 张 PNG 换成 XML layer-list；APK 内剔除 PWA 专用的 data/、sw.js、workbox、图标、manifest；`public/data/courses.json` 输出为紧凑 JSON |
 | 能力 | Web 资源全部内置、断网可用；**点知识点直接唤起 B站 App**（`@capacitor/app-launcher`）；从 B站 切回来弹打勾浮条；支持数学 / 物理 / 语文三科目、语文内切换老师、平板横屏与全部 v4 功能 |
 
 **安装**：电脑微信「文件传输助手」发送 APK → 手机微信打开 → 用其他应用打开 → 安装；首次允许「安装未知来源应用」，小米/华为等可能需临时关闭「纯净模式」。
@@ -254,7 +255,7 @@ App：设置里「内容更新源」（留空 = PWA 同源 / APK 默认 Pages �
 独立 BV（物理 / 语文 / 专题视频）：不带任何 page 参数
 ```
 
-- **唯一校准点**：[src/lib/play-links.ts](src/lib/play-links.ts) 里的 `WEB_PAGE_BASE = 1` 与 `DEEP_PAGE_OFFSET = -1`；`buildPlayLinks()` 生成深链和网页兜底，`buildAndroidIntent()` 生成 Android intent。`src/lib/bilibili.ts` 保留旧名 `PAGE_OFFSET = DEEP_PAGE_OFFSET` 做兼容。
+- **唯一校准点**：[src/lib/play-links.ts](src/lib/play-links.ts) 里的 `WEB_PAGE_BASE = 1` 与 `DEEP_PAGE_OFFSET = -1`；`buildPlayLinks()` 生成深链和网页兜底，`buildAndroidIntent()` 生成 Android intent。`src/lib/bilibili.ts` 转导出这些函数。
 - **为什么不能共用同一个 page 值**：网页版 `?p=` 和 App 深链 `?page=` 的起算点不同（差 1）。如果两处共用数据里的 `p`，则网页对、App 永远晚一集；反过来则 App 对、网页错一集。所以链接生成必须分开：`intent://…video/{bvid}?page={深链值}` 的数据段用 0 基，`S.browser_fallback_url` 用 1 基网页地址。
 - **真机校准**（换 B站 版本 / 换机型可重测）：
   1. 手机上打开 `bilibili://video/BV147411K7xu?page=0`，应是合集**第 1 个分P**；
@@ -324,7 +325,7 @@ yishu-review/
 │  ├─ e2e-check.mjs            # Edge headless 功能验收（pnpm verify:ui，支持 SKIP_PWA=1）
 │  ├─ screenshot.mjs           # 视觉验收截图 6 张（pnpm screenshot）
 │  ├─ cdp.mjs                  # 零依赖 CDP 客户端
-│  ├─ copy-data.mjs            # data/courses.json → public/data/
+│  ├─ copy-data.mjs            # data/courses.json 压缩后写到 public/data/（供 PWA 同源检查更新）
 │  ├─ build-apk.ps1            # 一键打包 APK（pnpm build:apk）
 │  ├─ generate-icons.py        # PWA / Android 图标生成（当前字形「高中」）
 │  └─ generate-android-icons.py # Android 图标生成
@@ -338,11 +339,11 @@ yishu-review/
 │  │  ├─ bilibili.ts           # 深链 / intent / APK AppLauncher / 跳转诊断
 │  │  ├─ jump.tsx              # 跳转 + pending 确认
 │  │  ├─ updates.ts            # 检查内容更新 / 应用覆盖数据
-│  │  ├─ history.ts            # 学习时间表 / 打卡热力图数据（带科目）
-│  │  ├─ sort.ts               # 已学内容排到最后（按科目/课程 key）
-│  │  ├─ progress.ts           # 当前课程进度 / 连续打卡 / 全科目统计
-│  │  └─ format.ts
-│  ├─ components/              # SubjectSwitch / TeacherSwitch(新增) / Cover / ProgressRing / CheckButton / Sheet / Toast / TabBar / ReturnPromptBar / UpdateBanner / Icons / Segmented / LevelTag
+│  │  ├─ history.ts            # 学习日历 / 每日记录 / 热力统计（带科目）
+│  │  ├─ progress.ts           # 模块/课程进度、连续打卡、累计时长 + 已学排后（原 sort.ts 已并入）
+│  │  ├─ search.ts             # 跨科目搜索（首次搜索建小写索引）
+│  │  └─ format.ts             # 时长 / 日期 / 百分比格式化
+│  ├─ components/              # Segmented(含 CourseSwitches 科目+老师切换) / Cover / ProgressRing / CheckButton / Sheet(含 ActionSheet) / Toast / TabBar / ReturnPromptBar / UpdateBanner / Icons / LevelTag
 │  └─ pages/                   # CoursePage / KnowledgePage / MinePage / SearchPage（各自 CSS）
 ├─ docs/                       # 需求模板 / AI 提示词模板 / A 版设计提示词 / v4 语文与跳转说明
 ├─ android/                    # Capacitor Android 工程（APK）
@@ -367,6 +368,7 @@ yishu-review/
 | **v3.1.0** | 改名「数理复习」+ 粉蓝「数理」图标（PWA / Android / favicon）；课程页删除重复的总进度卡，只保留紧凑「继续复习」；平板 ≥720px 三列、≥900×600 横屏左侧导航栏 + 最宽 1120px 内容 + 最多 4 列卡片 |
 | **v4.0.0** | 改名「高中复习」、版本 4.0.0（APK versionCode 8）；新增**语文科目**：茉莉老师 5 模块 / 44 知识点 + 叁月聚粮 11 模块 / 191 知识点 + 1 专题 28 视频；数据升级 v4「科目 → 多套课程」结构，科目内可切换老师（`activeCourses`，旧进度不丢）；**修复 B站 App 深链分P 0 基导致的集数错位**（网页 `?p=` 保持 1 基、深链 `page = p - 1`，校准点 `play-links.ts` 的 `DEEP_PAGE_OFFSET = -1`）；远程覆盖数据升级 `yishu-review:courses:v4`（清掉旧 v3/v2）；新增 `verify:jump`（7 项）/ `verify:chinese` 并接入 `pnpm check` 与 CI；PWA / Android 图标重新生成为「高中」；数学专题数据刷新为 7 合集 / 323 视频 |
 | **v4.0.1** | 纯性能优化，行为不变（APK versionCode 9）。课程视图预计算模块 / 合集索引（`itemsByModuleId` / `videosByTopicId` / `videosBySeasonId`），进度统计与渲染不再全量 `filter`；模块排序改稳定分区；课程页模块分组改 `React.memo` + 逐项比对 `done`，打勾只重渲染被改的模块；新增 `src/lib/search.ts` 小写索引，搜索每次按键只做子串匹配；知识体系页只为已展开模块准备 chip；学习记录预存 `dateKey`；我的页统计 `useMemo`；清理无引用导出（净减约 30 行） |
+| **v4.0.2** | 重构瘦身版，功能不变（APK versionCode 10，**APK 4.14 MB → 1.02 MB**）。`src/` 源码 7863 → 3691 行（有效代码 6610 → 3207 行，约 -51%）；CSS 2621 → 450 行（一行一条规则，删 4 个未用类）；合并 `sort.ts` → `progress.ts`、`SubjectSwitch`+`TeacherSwitch` → `CourseSwitches`，卡片/弹层/列表行抽共用组件，图标压缩为 19 个；`public/data/courses.json` 输出为紧凑 JSON（426 → 262 KB）；APK 改 release 构建（R8 + shrinkResources + zh/en 资源裁剪 + splash 改 XML layer-list + 剔除 PWA 专用资源），仍用 debug 证书签名可覆盖安装 |
 
 ### 验收结果
 
@@ -391,6 +393,15 @@ yishu-review/
 - 剩余开销在浏览器合成 / 绘制（CPU profile 中 JS 仅约 3%），未改动任何样式与交互
 - APK：`pnpm build:apk` 产出 `yishu-review-4.0.1-debug.apk`（versionCode 9，4.0 MB），与 3.1.0 / 4.0.0 同一 debug 证书，可覆盖安装；已附到 GitHub Release `v4.0.1`
 - 数据：`generatedAt` 未变（2026-12-11T03:10:54.300Z，version 4）
+
+**v4.0.2（2026-12-21 实测）**：
+- `pnpm check` 通过（copy-data + tsc + `verify:data` 153 项 + `verify:jump` 7 项 + `verify:chinese` + 含 Service Worker 的标准 PWA 构建）
+- `pnpm verify:ui`：**105 项全过**（完整构建，含 manifest / Service Worker / 离线打开），无 console 报错
+- 剔除 PWA 专用文件后的 APK Web 资源单独用 `SKIP_PWA=1` 跑验收：**100 项全过**，无 console 报错
+- `pnpm screenshot` 13 张（手机 480 / 平板 1024 / 暗色 / 搜索 / 专题）视觉正常
+- 源码：`src/` 7863 → 3691 行（TS/TSX 5242 → 3241、CSS 2621 → 450；有效代码 6610 → 3207 行，-51.5%）；dist 主 JS 466.8 → 458.1 KB（含 262 KB 内联数据；压缩后 gzip 145.5 KB）、CSS 32.2 → 31.6 KB；PWA 预缓存 952 → 783 KiB（`data/courses.json` 压紧 426 → 262 KB）
+- APK：`pnpm build:apk` 产出 `yishu-review-4.0.2.apk`（versionCode 10，**1.02 MB** / 1,073,170 字节，较 4.0.1 的 4.14 MB **-74%**，SHA256 `9a143294af4ae3a5d5ca437e667ad50cd04a822330fa663909e3aacb0bc6c802`），与旧版同一 debug 证书（`2141cba4…feb6`），可覆盖安装
+- 说明：本地 `targetSdk 34` 下 release 构建的 R8 规则已保留 `com.getcapacitor.**` / `com.capacitorjs.plugins.**`；**真机安装与 B站 跳转仍需在手机上确认**
 
 ---
 

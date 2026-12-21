@@ -6,36 +6,20 @@ interface ProgressRingProps {
   value: number
   size?: number
   stroke?: number
-  /** 不传则用粉→蓝渐变 */
-  color?: string
-  trackColor?: string
-  className?: string
   children?: ReactNode
   label?: string
 }
 
-/** SVG 进度环：hero 大环 / 知识体系模块小环共用 */
-export function ProgressRing({
-  value,
-  size = 96,
-  stroke = 8,
-  color,
-  trackColor,
-  className = '',
-  children,
-  label,
-}: ProgressRingProps) {
-  const rawId = useId()
-  const gradientId = `ring-grad-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+/** SVG 进度环：hero 大环 / 知识体系模块小环共用（粉→粉渐变描边） */
+export function ProgressRing({ value, size = 96, stroke = 8, children, label }: ProgressRingProps) {
+  const gradientId = `ring-grad-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const ratio = clamp(value, 0, 1)
   const radius = Math.max(0.5, (size - stroke) / 2)
   const center = size / 2
   const circumference = 2 * Math.PI * radius
-  const dashOffset = circumference * (1 - ratio)
-
   return (
     <div
-      className={`ring ${className}`.trim()}
+      className="ring"
       style={{ width: size, height: size }}
       role="img"
       aria-label={label ?? `完成 ${Math.round(ratio * 100)}%`}
@@ -47,25 +31,18 @@ export function ProgressRing({
             <stop offset="100%" stopColor="#FFA6C1" />
           </linearGradient>
         </defs>
-        <circle
-          cx={center}
-          cy={center}
-          r={radius}
-          fill="none"
-          stroke={trackColor ?? 'var(--line)'}
-          strokeWidth={stroke}
-        />
+        <circle cx={center} cy={center} r={radius} fill="none" stroke="var(--line)" strokeWidth={stroke} />
         {ratio > 0 ? (
           <circle
             cx={center}
             cy={center}
             r={radius}
             fill="none"
-            stroke={color ?? `url(#${gradientId})`}
+            stroke={`url(#${gradientId})`}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={circumference}
-            strokeDashoffset={dashOffset}
+            strokeDashoffset={circumference * (1 - ratio)}
             transform={`rotate(-90 ${center} ${center})`}
             style={{ transition: 'stroke-dashoffset .3s ease' }}
           />

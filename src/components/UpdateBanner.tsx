@@ -10,10 +10,7 @@ import {
 } from '../lib/updates'
 import { useToast } from './Toast'
 
-/**
- * 启动时自动检查内容更新（每天最多一次）：
- * 发现新数据 → 顶部浮条提示，点「更新」写入本地并刷新。
- */
+/** 启动时自动检查内容更新（每天最多一次）：发现新数据 → 顶部浮条提示 */
 export function UpdateBanner() {
   const { settings } = useApp()
   const { showToast } = useToast()
@@ -34,18 +31,13 @@ export function UpdateBanner() {
 
   const remote = result?.remote
   if (!remote) return null
-
   return createPortal(
     <div className="update-bar" role="dialog" aria-label="内容更新">
       <div className="update-bar__text">
         发现新内容 <span>（{remote.generatedAt.slice(0, 10)} 更新）</span>
       </div>
       <div className="update-bar__actions">
-        <button
-          type="button"
-          className="update-bar__later"
-          onClick={() => setResult(null)}
-        >
+        <button type="button" className="update-bar__later" onClick={() => setResult(null)}>
           稍后
         </button>
         <button
